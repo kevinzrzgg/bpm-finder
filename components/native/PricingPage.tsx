@@ -78,8 +78,12 @@ function PlansSection({ section, strings, analyzeCta }: { section: PageSection; 
                 ))}
               </ul>
               <div className="plan-cta">
-                <a className="btn btn-primary only-monthly" href="/api/pay/checkout?plan=pro" data-shipsite-checkout data-product="pro">Start Pro monthly</a>
-                <a className="btn btn-primary only-annual" href="/api/pay/checkout?plan=pro-annual" data-shipsite-checkout data-product="pro-annual">Start Pro yearly</a>
+                {/* Free-first launch: checkout is not connected yet, so the paid plans
+                    show coming soon with nothing to buy today. When the owner connects
+                    sign-in and payments, restore this card's two buy anchors (monthly /
+                    yearly) as documented in .shipsite/plan/owner-accounts.md, pay CTA;
+                    the pre-removal markup is in this file's git history. */}
+                <p className="plan-soon">{strings.planComingSoon}</p>
               </div>
             </article>
           ) : null}
@@ -97,7 +101,9 @@ function PlansSection({ section, strings, analyzeCta }: { section: PageSection; 
                 ))}
               </ul>
               <div className="plan-cta">
-                <a className="btn btn-primary" href="/api/pay/checkout?plan=pro-lifetime" data-shipsite-checkout data-product="pro-lifetime">Buy Pro Lifetime</a>
+                {/* Same free-first state; restore this card's buy anchor with
+                    payments (owner-accounts.md, pay CTA). */}
+                <p className="plan-soon">{strings.planComingSoon}</p>
               </div>
             </article>
           ) : null}

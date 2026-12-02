@@ -4,8 +4,9 @@ import { useState, type ReactNode } from "react";
 import type { UiStrings } from "../../lib/ui-strings";
 
 // Monthly/annual switch for the Pro plan card. Both price sets are rendered
-// into the HTML; this toggle only switches which one is visible, so the
-// checkout anchors for both billing periods always exist in the page.
+// into the HTML; this toggle only switches which one is visible. While
+// checkout is not connected the card shows a coming-soon note instead of
+// buy buttons; the buttons come back when sign-in and payments land.
 export function BillingToggle({ strings, children }: { strings: UiStrings; children: ReactNode }) {
   const [billing, setBilling] = useState<"month" | "annual">("month");
   return (

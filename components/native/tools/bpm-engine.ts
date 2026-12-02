@@ -315,20 +315,31 @@ async function tempoAndPhase(
   // Onset frames are integers, so the comb grid alone floors near the frame
   // width. Refine the period from the parabolic peak times of strong onsets
   // near the winning period; keep the sweep value when too few are found.
+  const combScore = (P: number): number => {
+    let s = -Infinity;
+    for (let q = 0; q < 24; q++) {
+      const v = pulseVal(env, P, (q / 24) * P, 0.09);
+      if (v > s) s = v;
+    }
+    return s;
+  };
   const refined = refinePeriod(env, bestP, fps, mono, sr);
-  if (refined > 0) bestP = refined;
-  // Fine rescan: the comb sweep's resolution is one envelope frame, which
-  // floors the period for any input. Rescore periods within 1% of the winner
-  // against a linearly interpolated envelope, where the autocorrelation of a
-  // steady grid peaks at its exact period, whatever the attacks look like.
-  {
-    const m = env.length;
-    const envAt = (x: number): number => {
-      const i = Math.floor(x);
-      if (i < 0 || i >= m - 1) return 0;
-      const f = x - i;
-      return env[i] * (1 - f) + env[i + 1] * f;
-    };
+  const sweepP = bestP;
+  if (refined > 0 && combScore(refined) >= 0.9 * combScore(sweepP)) {
+    // The onset fit holds as a grid, and it is the sharper estimator: a
+    // least-squares slope over onset times resolves ~1e-3 of a frame where
+    // the comb's argmax resolves ~0.02, so it sets the period and the rescan
+    // below is skipped — a coarser polish must not overwrite a sharper read.
+    bestP = refined;
+  } else {
+    // Fine rescan: polish the sweep winner within 1% with the phase-aligned
+    // pulse comb, re-optimising the phase coarsely at each candidate. (A
+    // lag-product autocorrelation cannot do this: on a frame-quantised onset
+    // train with a non-integer period it is flat between neighbouring frames
+    // — every lag splits each pulse pair's weight across the two adjacent
+    // frames — so its "peak" is set by window edges and attack asymmetry, and
+    // it pinned exact-tempo readings to the scan edge, up to 1% off.)
+    if (hooks.cancelled?.()) throw new CancelledError();
     const pLo = bestP * 0.99;
     const pHi = bestP * 1.01;
     const steps = 80;
@@ -337,13 +348,11 @@ async function tempoAndPhase(
     let bestS = -Infinity;
     for (let s = 0; s <= steps; s++) {
       const P = pLo + ((pHi - pLo) * s) / steps;
-      let sum = 0;
-      let cnt = 0;
-      for (let j = 0; j + P < m; j++) {
-        sum += env[j] * envAt(j + P);
-        cnt++;
+      let sc = -Infinity;
+      for (let q = 0; q < 24; q++) {
+        const v = pulseVal(env, P, (q / 24) * P, 0.09);
+        if (v > sc) sc = v;
       }
-      const sc = cnt > 0 ? sum / cnt : 0;
       scores.push(sc);
       if (sc > bestS) {
         bestS = sc;
@@ -403,6 +412,22 @@ async function tempoAndPhase(
     beatClarity,
     firstBeatSec: Math.round(((bestPhi / fps) % beatSec) * 1000) / 1000,
   };
+}
+
+/** Median of all pairwise slopes — the Theil–Sen estimator. */
+function theilSenSlope(ks: number[], ts: number[]): number {
+  const n = ks.length;
+  const slopes: number[] = [];
+  for (let i = 0; i < n; i++) {
+    for (let j = i + 1; j < n; j++) {
+      const dk = ks[j] - ks[i];
+      if (dk !== 0) slopes.push((ts[j] - ts[i]) / dk);
+    }
+  }
+  if (!slopes.length) return 0;
+  slopes.sort((a, b) => a - b);
+  const mid = slopes.length >> 1;
+  return slopes.length % 2 ? slopes[mid] : (slopes[mid - 1] + slopes[mid]) / 2;
 }
 
 function refinePeriod(
@@ -466,7 +491,9 @@ function refinePeriod(
       if (bestS > a && bestS < b && Math.abs(tp - t) <= 4 / fps) agree++;
       picked.push(tp);
     }
-    if (picked.length >= 2 && agree * 5 >= picked.length * 2) fit = picked;
+    if (picked.length >= 2 && agree * 5 >= picked.length * 2) {
+      fit = picked;
+    }
   }
   // Candidate periods: the sweep's own target, the median gap between
   // detected onsets (recovers a sweep that landed on a wrong multiple), and
@@ -494,24 +521,53 @@ function refinePeriod(
         vs.push(t);
       }
     }
-    const n = ks.length;
+    let n = ks.length;
     if (n < 2) continue;
-    let kSum = 0;
-    let tSum = 0;
-    let kkSum = 0;
-    let ktSum = 0;
-    for (let i = 0; i < n; i++) {
-      kSum += ks[i];
-      tSum += vs[i];
-      kkSum += ks[i] * ks[i];
-      ktSum += ks[i] * vs[i];
+    // Robust fit, two passes. A plain least-squares slope lets a couple of
+    // off-centre picks tilt the whole grid — an early first hit or a late
+    // transient rotates the line around the middle of the file, which moved
+    // steady 120 BPM material by a tenth of a BPM. The slope is the Theil–Sen
+    // estimator (median of all pairwise slopes): at the seven or eight onsets
+    // a short loop gives, a MAD threshold clips nothing because sigma follows
+    // the very noise being measured, so the estimator itself must resist the
+    // tilt — the median does. On clean grids every pairwise slope agrees and
+    // it is exact. Points off the line by more than max(3 sigma, 3% of the
+    // slot) still drop, and the slope is re-taken on the survivors.
+    let keepK = ks;
+    let keepT = vs;
+    let slope = 0;
+    for (let pass = 0; pass < 2; pass++) {
+      slope = theilSenSlope(keepK, keepT);
+      if (!(slope > 0)) break;
+      n = keepK.length;
+      const offs: number[] = [];
+      for (let i = 0; i < n; i++) offs.push(keepT[i] - slope * keepK[i]);
+      offs.sort((x, y) => x - y);
+      const om = offs.length >> 1;
+      const icept = offs.length % 2 ? offs[om] : (offs[om - 1] + offs[om]) / 2;
+      const residuals: number[] = [];
+      for (let i = 0; i < n; i++) residuals.push(keepT[i] - (icept + slope * keepK[i]));
+      const sortedR = [...residuals].sort((x, y) => x - y);
+      const med = sortedR[Math.floor(n / 2)];
+      const devs = residuals.map((e) => Math.abs(e - med)).sort((x, y) => x - y);
+      const sigma = 1.4826 * devs[Math.floor(n / 2)];
+      const lim = Math.max(3 * sigma, c0 * 0.03);
+      const k2: number[] = [];
+      const t2: number[] = [];
+      for (let i = 0; i < n; i++) {
+        if (Math.abs(residuals[i] - med) <= lim) {
+          k2.push(keepK[i]);
+          t2.push(keepT[i]);
+        }
+      }
+      if (k2.length < 3 || k2.length === n) break;
+      keepK = k2;
+      keepT = t2;
     }
-    const den = n * kkSum - kSum * kSum;
-    if (den <= 0) continue;
-    const slope = (n * ktSum - kSum * tSum) / den;
+    n = keepK.length;
     let rss = 0;
     for (let i = 0; i < n; i++) {
-      const e = vs[i] - (t0 + slope * ks[i]);
+      const e = keepT[i] - (t0 + slope * keepK[i]);
       rss += e * e;
     }
     const rms = Math.sqrt(rss / n);
