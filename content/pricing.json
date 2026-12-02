@@ -7,26 +7,17 @@
     {
       "label": "Start Pro monthly",
       "href": "/pricing/",
-      "primary": true,
-      "action": "checkout",
-      "product": "pro",
-      "provider": "stripe"
+      "primary": true
     },
     {
       "label": "Start Pro yearly",
       "href": "/pricing/",
-      "primary": false,
-      "action": "checkout",
-      "product": "pro-annual",
-      "provider": "stripe"
+      "primary": false
     },
     {
       "label": "Buy Pro Lifetime",
       "href": "/pricing/",
-      "primary": false,
-      "action": "checkout",
-      "product": "pro-lifetime",
-      "provider": "stripe"
+      "primary": false
     },
     {
       "label": "Try the free analyzer",
