@@ -1,0 +1,18 @@
+{
+  "available": [
+    "/images/account-library.png",
+    "/images/faq-crate.png",
+    "/images/how-it-works-mixer.png",
+    "/images/pricing-studio.png",
+    "/images/tap-tempo-hand.png",
+    "/images/vision-manifest.json",
+    "/images/what-is-bpm-metronome.png",
+    "/images/entities/cmp-library.svg",
+    "/images/entities/cmp-bulk.svg",
+    "/images/entities/cmp-settings.svg",
+    "/images/entities/cmp-support.svg",
+    "/images/entities/cmp-billing.svg",
+    "/images/entities/cmp-renewal.svg"
+  ],
+  "missing": []
+}

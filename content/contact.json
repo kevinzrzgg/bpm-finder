@@ -1,0 +1,57 @@
+{
+  "title": "Contact BPM Finder",
+  "description": "Reach the BPM Finder team through the message form: report a wrong result, ask about Pro billing, or request deletion of your account data.",
+  "h1": "Contact BPM Finder",
+  "heroText": "Write to us through the form below. It goes straight to the person who runs the site.",
+  "ctas": [
+    {
+      "label": "See Pro plans",
+      "href": "/pricing/",
+      "primary": false
+    }
+  ],
+  "sections": [
+    {
+      "id": "what-to-write",
+      "title": "What to write about",
+      "body": "Anything about the site or your plan is welcome. The common reasons people write:",
+      "items": [
+        {
+          "title": "A result that looks wrong",
+          "body": "Tell us the track, the BPM or key the tool gave you, and the value you expected. If you can, name the source you compared against."
+        },
+        {
+          "title": "Pro billing and refunds",
+          "body": "Include the email on your account and what you were charged. Refund terms are on our refund policy page."
+        },
+        {
+          "title": "A missing feature",
+          "body": "Say what you tried to do and where you got stuck. The clearest requests shape what gets built next."
+        },
+        {
+          "title": "Privacy or deletion",
+          "body": "Ask us to delete your account and synced library. Include the account email so we act on the right record."
+        }
+      ]
+    },
+    {
+      "id": "what-we-cannot-help",
+      "title": "What we cannot help with",
+      "body": "We cannot identify songs from a recording, settle copyright disputes, or provide licensed copies of music. We also cannot debug third-party DJ software; for its own tempo or key reading, its maker's support is the right place."
+    },
+    {
+      "id": "response-time",
+      "title": "When to expect an answer",
+      "body": "The form is read by the site's owner, usually within a couple of business days. One message per topic keeps answers fast."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@type": "WebPage",
+    "name": "Contact BPM Finder",
+    "publisher": {
+      "@type": "Organization",
+      "name": "BPM Finder"
+    }
+  }
+}

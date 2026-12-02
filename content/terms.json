@@ -1,0 +1,54 @@
+{
+  "title": "Terms of Service – BPM Finder",
+  "description": "The terms for using BPM Finder: fair use of the tools, your rights to the tracks you analyze, and the rules for Pro subscriptions.",
+  "h1": "Terms of Service",
+  "heroText": "Plain terms for using BPM Finder and its Pro plan. By using the site you accept them.",
+  "ctas": [
+    {
+      "label": "Back to the tool",
+      "href": "/",
+      "primary": true
+    },
+    {
+      "label": "See Pro plans",
+      "href": "/pricing/",
+      "primary": false
+    }
+  ],
+  "sections": [
+    {
+      "id": "who-we-are",
+      "title": "Who runs this site",
+      "body": "BPM Finder is an independent site run by its owner. It is not affiliated with, endorsed by, or connected to any DJ software maker, streaming service, or the brands named on these pages."
+    },
+    {
+      "id": "your-tracks",
+      "title": "Your tracks and your rights",
+      "body": "You may only analyze music you have the right to use. The tools read the audio to report tempo and key; they do not copy, distribute or alter your files. All rights in the music stay with its owners."
+    },
+    {
+      "id": "fair-use",
+      "title": "Fair use",
+      "body": "Use the site for its intended purpose. Do not attempt to break its limits, resell its output as a service, or interfere with how it works. We may suspend accounts that do."
+    },
+    {
+      "id": "subscriptions",
+      "title": "Subscriptions",
+      "body": "Pro is a subscription or a one-time lifetime license, billed as shown on the pricing page. Subscriptions renew until cancelled, and cancelling stops the next charge. The refund terms are on our refund policy page."
+    },
+    {
+      "id": "no-warranty",
+      "title": "No warranty",
+      "body": "The service is provided as is. Detected BPM values, keys and Camelot codes are estimates, and we cannot guarantee they match every mastering. We are not liable for decisions made on the basis of a result."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@type": "WebPage",
+    "name": "Terms of Service",
+    "publisher": {
+      "@type": "Organization",
+      "name": "BPM Finder"
+    }
+  }
+}

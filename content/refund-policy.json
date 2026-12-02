@@ -1,0 +1,49 @@
+{
+  "title": "Refund & Cancellation Policy – BPM Finder",
+  "description": "How to cancel BPM Finder Pro and when a refund is granted: cancel anytime to stop the next charge, and request a refund within 14 days.",
+  "h1": "Refund & Cancellation Policy",
+  "heroText": "How cancelling works, and what to do if Pro is not right for you.",
+  "ctas": [
+    {
+      "label": "Manage my plan",
+      "href": "/account/",
+      "primary": true
+    },
+    {
+      "label": "Request a refund",
+      "href": "/contact/",
+      "primary": false
+    }
+  ],
+  "sections": [
+    {
+      "id": "cancelling",
+      "title": "Cancelling a subscription",
+      "body": "You can cancel Pro at any time from your account page. Cancelling stops the next charge immediately; the plan stays active until the period you already paid for ends. No phone call or email is needed."
+    },
+    {
+      "id": "refunds",
+      "title": "When we refund",
+      "body": "If you are charged and Pro does not work for you, write to us through the contact form within 14 days of the charge and we will refund it. Tell us the email on the account and what went wrong, so we can fix the cause as well."
+    },
+    {
+      "id": "lifetime",
+      "title": "The lifetime license",
+      "body": "Pro Lifetime is a one-time payment of $99 with no renewals to cancel. If it does not work for you within 14 days of purchase, the same refund request through the contact form applies."
+    },
+    {
+      "id": "chargebacks",
+      "title": "Before a chargeback",
+      "body": "A card chargeback on a refundable purchase costs both of us time. Write to us first: refund requests through the form are usually settled within a few business days."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@type": "WebPage",
+    "name": "Refund & Cancellation Policy",
+    "publisher": {
+      "@type": "Organization",
+      "name": "BPM Finder"
+    }
+  }
+}

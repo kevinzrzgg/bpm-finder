@@ -1,0 +1,210 @@
+{
+  "version": 1,
+  "updatedAt": "2026-12-02T18:46:21.355Z",
+  "assets": {
+    "/images/account-library.png": {
+      "path": "/images/account-library.png",
+      "width": 1733,
+      "height": 1300,
+      "orientation": "landscape",
+      "dominantColors": [
+        "#68584a",
+        "#463729",
+        "#594d44",
+        "#574537",
+        "#3c352c"
+      ],
+      "contentDescription": "Rows of vinyl record sleeves standing upright on wooden shelves, mostly side-on with spines facing the viewer.",
+      "subjectTags": [
+        "vinyl-records",
+        "shelves",
+        "record-collection",
+        "sleeves",
+        "music"
+      ],
+      "composition": "full-scene",
+      "textDensity": "some",
+      "qualityScore": 70,
+      "suitableRoles": [
+        "section-media",
+        "gallery-media",
+        "atmospheric-background",
+        "decorative-texture"
+      ],
+      "usage": "page",
+      "annotator": "vlm",
+      "annotatedAt": "2026-12-02T18:46:21.355Z",
+      "sourceEtag": "8902b49a01e55c3c276ba924d152a2aa"
+    },
+    "/images/faq-crate.png": {
+      "path": "/images/faq-crate.png",
+      "width": 867,
+      "height": 1300,
+      "orientation": "portrait",
+      "dominantColors": [
+        "#0c0b07",
+        "#181309",
+        "#130e09",
+        "#23190c",
+        "#171714"
+      ],
+      "contentDescription": "Two hands flicking through a black crate of vinyl records in dim lighting; a product label with small text is visible on the crate.",
+      "subjectTags": [
+        "vinyl",
+        "records",
+        "crate",
+        "hands",
+        "browsing"
+      ],
+      "composition": "full-scene",
+      "textDensity": "some",
+      "qualityScore": 72,
+      "suitableRoles": [
+        "section-media",
+        "gallery-media",
+        "atmospheric-background"
+      ],
+      "usage": "page",
+      "annotator": "vlm",
+      "annotatedAt": "2026-12-02T18:46:21.355Z",
+      "sourceEtag": "190dbfc4427787f3ea583aa5d6aae72d"
+    },
+    "/images/how-it-works-mixer.png": {
+      "path": "/images/how-it-works-mixer.png",
+      "width": 1880,
+      "height": 1253,
+      "orientation": "landscape",
+      "dominantColors": [
+        "#5b666c",
+        "#02060a",
+        "#283539",
+        "#7c827e",
+        "#232525"
+      ],
+      "contentDescription": "A DJ's hands adjusting knobs on a mixer beside a turntable jog wheel, with cables and headphones on a table in dim light.",
+      "subjectTags": [
+        "dj",
+        "mixer",
+        "turntable",
+        "hands",
+        "music",
+        "dim-lighting"
+      ],
+      "composition": "full-scene",
+      "textDensity": "none",
+      "qualityScore": 78,
+      "suitableRoles": [
+        "hero-subject",
+        "section-media",
+        "atmospheric-background"
+      ],
+      "usage": "page",
+      "annotator": "vlm",
+      "annotatedAt": "2026-12-02T18:46:21.355Z",
+      "sourceEtag": "9a5eaedef20e160af319ae5fd21f6539"
+    },
+    "/images/pricing-studio.png": {
+      "path": "/images/pricing-studio.png",
+      "width": 865,
+      "height": 1300,
+      "orientation": "portrait",
+      "dominantColors": [
+        "#060502",
+        "#16120a",
+        "#1a1911",
+        "#150e07",
+        "#281d12"
+      ],
+      "contentDescription": "A home music studio desk with a MIDI keyboard, computer keyboard, headphones, a glass, audio monitors and screens showing audio production software.",
+      "subjectTags": [
+        "studio",
+        "desk",
+        "midi-keyboard",
+        "headphones",
+        "monitors",
+        "music-production"
+      ],
+      "composition": "full-scene",
+      "textDensity": "some",
+      "qualityScore": 88,
+      "suitableRoles": [
+        "hero-subject",
+        "section-media",
+        "gallery-media",
+        "atmospheric-background"
+      ],
+      "usage": "page",
+      "annotator": "vlm",
+      "annotatedAt": "2026-12-02T18:46:21.355Z",
+      "sourceEtag": "812f492398bc77a56d99dc3c31309178"
+    },
+    "/images/tap-tempo-hand.png": {
+      "path": "/images/tap-tempo-hand.png",
+      "width": 1880,
+      "height": 1253,
+      "orientation": "landscape",
+      "dominantColors": [
+        "#bcb9b5",
+        "#c4c1bd",
+        "#b8b2ac",
+        "#353533",
+        "#aaa9a4"
+      ],
+      "contentDescription": "A person holding two wooden sticks and a wristwatch, mid-motion as if tapping a rhythm, wearing a patterned t-shirt in a bright interior.",
+      "subjectTags": [
+        "hands",
+        "rhythm",
+        "sticks",
+        "watch",
+        "tapping",
+        "person"
+      ],
+      "composition": "full-scene",
+      "textDensity": "none",
+      "qualityScore": 80,
+      "suitableRoles": [
+        "section-media",
+        "atmospheric-background"
+      ],
+      "usage": "page",
+      "annotator": "vlm",
+      "annotatedAt": "2026-12-02T18:46:21.355Z",
+      "sourceEtag": "5eba1446a20dbaf63c8b261c919be6b8"
+    },
+    "/images/what-is-bpm-metronome.png": {
+      "path": "/images/what-is-bpm-metronome.png",
+      "width": 1500,
+      "height": 1300,
+      "orientation": "landscape",
+      "dominantColors": [
+        "#1a1716",
+        "#231b17",
+        "#5b2e08",
+        "#643207",
+        "#a8a6a5"
+      ],
+      "contentDescription": "A red mechanical metronome on a wooden surface, its pendulum captured mid-swing with motion blur, tempo scale labeled from Largo to Prestissimo.",
+      "subjectTags": [
+        "metronome",
+        "tempo",
+        "bpm",
+        "music",
+        "pendulum"
+      ],
+      "composition": "isolated-subject",
+      "textDensity": "some",
+      "qualityScore": 82,
+      "suitableRoles": [
+        "hero-subject",
+        "section-media"
+      ],
+      "usage": "page",
+      "annotator": "vlm",
+      "annotatedAt": "2026-12-02T18:46:21.355Z",
+      "sourceEtag": "c4d5b7dd47b0eeb76e452621a50056b9"
+    }
+  },
+  "vision": {
+    "lastVlmSuccessAt": "2026-12-02T18:46:21.355Z"
+  }
+}

@@ -1,0 +1,213 @@
+{
+  "title": "BPM Finder – Find the BPM & Key of Any Song, Free in Your Browser",
+  "description": "Free BPM finder in your browser: drop in any song file and get its beats per minute, musical key and Camelot code, plus a confidence score. No account, nothing uploaded.",
+  "h1": "BPM Finder: find any song's tempo and key, free in your browser",
+  "heroText": "BPM Finder reads any song file and gives you its tempo and key in seconds, right in your browser. Drop in an MP3 or WAV and you get the beats per minute and the musical key, each reading with a confidence score. Nothing uploads: the analysis never leaves your device. DJs use it for beatmatching, producers for sample work. Free, with no account.",
+  "ctas": [
+    {
+      "label": "Analyze a file now",
+      "href": "/",
+      "primary": true
+    },
+    {
+      "label": "Compare Free and Pro",
+      "href": "/pricing/",
+      "primary": false
+    }
+  ],
+  "sections": [
+    {
+      "id": "how-it-works",
+      "title": "How to find a song's BPM",
+      "body": "Each step takes seconds per track, and a whole folder can go in one go.",
+      "steps": [
+        {
+          "title": "Drop in a file",
+          "body": "Drag an MP3, WAV or other common audio file onto the page. A whole folder works too: every file becomes one row in a single results table. The file stays on your machine: nothing uploads, and the page still works offline once it has loaded."
+        },
+        {
+          "title": "Read the tempo and the key",
+          "body": "Each result shows the beats per minute, the musical key with its Camelot code, and a confidence score from 0 to 100. When a track could read either way, many do, you also get half-tempo and double-tempo candidates."
+        },
+        {
+          "title": "Correct the octave",
+          "body": "If the main reading looks like double tempo, preview the halved number against the track, or the doubled one when a slow ballad reads too fast, before you commit. The correction is one click and never overwrites the original reading."
+        },
+        {
+          "title": "Take the numbers with you",
+          "body": "Copy a single result, or export the whole batch as a CSV for your set list or production spreadsheet."
+        }
+      ]
+    },
+    {
+      "id": "use-cases",
+      "title": "Who this is for",
+      "body": "Different people land here with the same file in hand. The tool serves each without changing its job.",
+      "items": [
+        {
+          "title": "Mixing and beatmatching",
+          "body": "Two tracks mix cleanly when their tempos are close and their keys are compatible. Read both, use the Camelot codes to pick harmonies that sit together, and decide how far to nudge the decks."
+        },
+        {
+          "title": "Music production",
+          "body": "Before you chop or stretch a sample, you need its exact tempo and key so pitched changes stay musical. A low confidence score tells you when to double-check by ear."
+        },
+        {
+          "title": "Set-list prep",
+          "body": "Queue a whole folder before a gig, export the table as CSV, and walk in with every track's tempo and key on paper."
+        },
+        {
+          "title": "Learning a track by ear",
+          "body": "Transcribing? Knowing the beats per minute and the key up front gives you the metronome setting and the likely chords before you play a note."
+        }
+      ]
+    },
+    {
+      "id": "what-is-bpm",
+      "title": "What is BPM?",
+      "body": "BPM stands for beats per minute: how many steady beats a track carries in one minute. It is the number that tells you whether two songs can sit at the same speed.",
+      "items": [
+        {
+          "title": "The tempo scale",
+          "body": "Ambient and downtempo sit near 60–90 BPM, house around 120–128, drum and bass near 170–180. A reading far outside its genre's usual range is often a half or double reading, not a mistake."
+        },
+        {
+          "title": "Why key matters just as much",
+          "body": "Tempo makes two tracks matchable; key makes them pleasant together. Pairing tracks a Camelot step or two apart keeps harmonic mixing clean."
+        },
+        {
+          "title": "From reading to practice",
+          "body": "Producers set their project tempo to the track's before chopping samples; DJs set the deck's pitch range around it. One number, settled early, saves rework later."
+        }
+      ]
+    },
+    {
+      "id": "accuracy",
+      "title": "Why there is a confidence score",
+      "body": "No detector is right every time, and this page will not pretend otherwise. Syncopated intros, half-time drums and heavy swing all produce readings that look plausible and are not.",
+      "items": [
+        {
+          "title": "What the score means",
+          "body": "A high score means the beat pattern was clean and consistent; a low score means the tempo estimation saw more than one possible grid and is telling you so."
+        },
+        {
+          "title": "Half and double candidates",
+          "body": "Many songs sit equally well at half tempo or double tempo. Both candidates are shown, so an 87 that is really a 174 is one glance away, not a trap."
+        },
+        {
+          "title": "Verify in one click",
+          "body": "The built-in metronome plays clicks at the detected beats per minute. Play it against the track: clicks that lock onto the beat confirm the reading, clicks that drift send you back to the candidates."
+        }
+      ]
+    },
+    {
+      "id": "batch-analysis",
+      "title": "Batch analysis for whole folders",
+      "body": "One file at a time gets old fast when you are prepping a set. Batch analysis reads every file in a folder and lines the results up in one table.",
+      "items": [
+        {
+          "title": "The results table",
+          "body": "Track name, beats per minute, key, Camelot code and confidence score, one row per file. Sort by any column to find the slow track or the odd key."
+        },
+        {
+          "title": "CSV export",
+          "body": "Export the whole table as a CSV and drop it into your planning spreadsheet or your DJ software's notes field."
+        },
+        {
+          "title": "Private while it batches",
+          "body": "Each file is analysed on your device and never leaves it, so a folder of unreleased material is as safe as a single commercial track."
+        }
+      ]
+    },
+    {
+      "id": "tap-tempo",
+      "title": "No file? Tap the tempo",
+      "body": "Sometimes the music is playing somewhere you cannot drag a file from. The tap counter measures the tempo you feel instead of the tempo a file has.",
+      "items": [
+        {
+          "title": "Tap along",
+          "body": "Tap a button or a keyboard key in time with the music. The counter averages your taps into a rolling beats-per-minute figure."
+        },
+        {
+          "title": "Reset between tracks",
+          "body": "One control clears the taps, so a change of track starts a fresh reading."
+        }
+      ]
+    },
+    {
+      "id": "faq",
+      "title": "Questions about BPM Finder",
+      "body": "The answers below cover what the page above does not."
+    }
+  ],
+  "faq": [
+    {
+      "question": "How do I find the BPM of a song?",
+      "answer": "Two ways, depending on what you have. Drop the audio file on this page for a reading with key and confidence, or, when the music plays from something you cannot drag a file from, tap along with the beat and read the averaged figure the tap counter gives you."
+    },
+    {
+      "question": "Is it really free, and do I need an account?",
+      "answer": "Yes, and no. Analysis is free and unlimited: no sign-up, no quota and no payment for the core job. Files never leave your device, so there is nothing an account would add. The paid Pro plan adds workflow extras, a synced library and bulk octave fixes, which are set out on the [pricing page](/pricing/)."
+    },
+    {
+      "question": "Where do my files go?",
+      "answer": "Nowhere. The tempo estimation, key detection and metronome all run in your browser, on your own machine, and no file is uploaded to any server at any point. That is also why the tool keeps working offline once the page has loaded. The [privacy policy](/privacy/) explains the limited data the site itself keeps."
+    },
+    {
+      "question": "How accurate are the results?",
+      "answer": "Every result carries its own confidence score instead of a blanket accuracy claim, so you know when to trust a number and when to check. When a reading is uncertain, the half-tempo and double-tempo candidates and the click-along metronome let you settle it by ear in seconds."
+    },
+    {
+      "question": "Something looks wrong: who do I write to?",
+      "answer": "Use the [contact page](/contact/). For a result that looks wrong, include the file format, the BPM you expected and the BPM the tool returned, so the reading can be reproduced. Feature requests and billing questions go through the same form."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "SoftwareApplication",
+        "name": "BPM Finder",
+        "applicationCategory": "MultimediaApplication",
+        "operatingSystem": "Web browser",
+        "description": "Browser-based BPM and musical key detector that analyses audio files on the visitor's device.",
+        "offers": {
+          "@type": "AggregateOffer",
+          "priceCurrency": "USD",
+          "lowPrice": "0",
+          "highPrice": "99",
+          "offerCount": "4"
+        }
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "How do I find the BPM of a song?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Drop the audio file onto the page. The tool analyses it in your browser and returns the beats per minute, the key, and a confidence score for the reading, along with half-tempo and double-tempo candidates when the tempo is ambiguous."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Is it really free, and do I need an account?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Analysis is free and unlimited: no sign-up, no quota and no payment for the core job. Files never leave your device. The paid Pro plan adds a synced library and bulk octave fixes."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "How accurate are the results?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Each result states its own confidence score rather than a blanket accuracy claim. Treat a high score as a strong estimate, check the half-tempo or double-tempo candidates on a low score, and confirm anything critical with the built-in metronome."
+            }
+          }
+        ]
+      }
+    ]
+  }
+}

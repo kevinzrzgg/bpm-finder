@@ -1,0 +1,49 @@
+{
+  "title": "Privacy Policy – BPM Finder",
+  "description": "How BPM Finder handles your audio and data: analysis runs in your browser, files are never uploaded, and the free tools need no account.",
+  "h1": "Privacy Policy",
+  "heroText": "This page explains what BPM Finder collects, what it stores, and what it never touches.",
+  "ctas": [
+    {
+      "label": "Back to the tool",
+      "href": "/",
+      "primary": true
+    }
+  ],
+  "sections": [
+    {
+      "id": "how-analysis-works",
+      "title": "Your audio stays with you",
+      "body": "When you drop a track into BPM Finder, the analysis runs entirely in your browser. Your mp3 and wav files are never uploaded to us or to anyone else, so we never receive a copy of your music."
+    },
+    {
+      "id": "what-we-store",
+      "title": "What we store",
+      "body": "The free tools keep your settings in your browser's local storage, on your device. We keep no library of your tracks, no listening history and no analysis results on our servers."
+    },
+    {
+      "id": "pro-accounts",
+      "title": "Pro accounts",
+      "body": "A Pro account stores your email address, your plan and the synced library you choose to save, so your BPM and song key results follow you between devices. You can delete the library and the account from your account page at any time."
+    },
+    {
+      "id": "payments",
+      "title": "Payments",
+      "body": "Payments are handled by Stripe. We never see or store your card details; Stripe shares with us only your subscription status so we know which plan you are on."
+    },
+    {
+      "id": "contact-logs",
+      "title": "Questions about this policy",
+      "body": "If anything here is unclear, or you want the data connected to your account deleted, write through the form on our contact page and we will respond."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@type": "WebPage",
+    "name": "Privacy Policy",
+    "publisher": {
+      "@type": "Organization",
+      "name": "BPM Finder"
+    }
+  }
+}
