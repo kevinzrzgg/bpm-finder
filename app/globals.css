@@ -193,6 +193,9 @@ h3 {
   gap: 2px;
   box-shadow: 0 18px 40px rgba(0, 0, 0, 0.45);
 }
+.mobile-menu[hidden] {
+  display: none;
+}
 .mobile-menu a {
   color: var(--text);
   text-decoration: none;
@@ -1114,3 +1117,4 @@ button:not(:disabled){cursor:pointer}
 .tool-analyzer[data-state="idle"] .stage-hint{position:static;inset:auto;padding:0;margin:4px 0 0;text-align:left;line-height:1.5}
 
 .page-updated{margin:0 auto;padding:0 24px 8px;max-width:1120px;font-size:14px;line-height:1.5;color:var(--text-dim);text-align:right}
+.pick-hint { color: var(--accent); font-size: 14px; font-weight: 600; text-align: center; margin: 10px 0 0; }

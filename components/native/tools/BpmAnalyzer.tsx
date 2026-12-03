@@ -714,6 +714,23 @@ export function BpmAnalyzer({ strings, heading, tapStrip }: { strings: UiStrings
   // example file and feeds it through the same queue as a dropped file.
   const [exampleLoading, setExampleLoading] = useState(false);
   const [exampleError, setExampleError] = useState(false);
+  const [picking, setPicking] = useState(false);
+  const [hint, setHint] = useState(false);
+  useEffect(() => {
+    const el = inputRef.current;
+    if (!el) return;
+    const onCancelPick = () => setPicking(false);
+    el.addEventListener("cancel", onCancelPick);
+    return () => el.removeEventListener("cancel", onCancelPick);
+  }, [inputRef]);
+  useEffect(() => {
+    if (!picking) return;
+    // The file dialog takes focus; when it closes (pick or cancel) focus
+    // returns to the window, so end the picking state there too.
+    const done = () => setPicking(false);
+    window.addEventListener("focus", done);
+    return () => window.removeEventListener("focus", done);
+  }, [picking]);
   const loadExample = useCallback(async () => {
     if (exampleLoading) return;
     setExampleLoading(true);
@@ -742,7 +759,7 @@ export function BpmAnalyzer({ strings, heading, tapStrip }: { strings: UiStrings
       {heading}
 
       <label
-        className={drag ? "drop-pad is-dragover" : "drop-pad"}
+        className={drag ? "drop-pad is-dragover" : picking ? "drop-pad is-picking" : "drop-pad"}
         data-dropzone=""
         htmlFor="bpm-tracks-file"
         onDragOver={(e) => {
@@ -765,9 +782,15 @@ export function BpmAnalyzer({ strings, heading, tapStrip }: { strings: UiStrings
           accept="audio/*,.mp3,.wav,.m4a,.flac,.aac,.ogg,.oga,.opus,.aif,.aiff,.webm"
           className="visually-hidden-file"
           onChange={(e) => {
-            if (e.target.files) addFiles(e.target.files);
+            if (e.target.files) {
+              setHint(false);
+              addFiles(e.target.files);
+            }
           }}
         />
+        {hint ? (
+          <p className="pick-hint">The file dialog is open — pick a track there.</p>
+        ) : null}
         <span className="tick" aria-hidden="true">
           <span />
           <span />
@@ -782,6 +805,8 @@ export function BpmAnalyzer({ strings, heading, tapStrip }: { strings: UiStrings
           data-jtbd-action=""
           onClick={(e) => {
             e.preventDefault();
+            setPicking(true);
+            setHint(true);
             inputRef.current?.click();
           }}
         >
