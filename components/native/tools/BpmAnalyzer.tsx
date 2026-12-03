@@ -794,9 +794,7 @@ export function BpmAnalyzer({ strings, heading, tapStrip }: { strings: UiStrings
           type="button"
           className="link-quiet example-cta"
           data-shipsite-example=""
-          data-shipsite-example-credit={strings.exampleCredit} aria-describedby="bpm-example-credit"
-          title={strings.exampleCredit}
-          aria-label={`${strings.exampleCta}. ${strings.exampleCredit}`}
+          aria-describedby="bpm-example-credit"
           onClick={loadExample}
         >
           {exampleLoading ? strings.exampleLoading : strings.exampleCta}
@@ -804,7 +802,8 @@ export function BpmAnalyzer({ strings, heading, tapStrip }: { strings: UiStrings
         <a
           id="bpm-example-credit"
           className="example-credit"
-          href="https://creativecommons.org/licenses/by/4.0/"
+          data-shipsite-example-credit={strings.exampleCredit}
+          href="https://incompetech.com/music/royalty-free/index.html?keywords=Electrodoodle"
           target="_blank"
           rel="noreferrer noopener"
         >

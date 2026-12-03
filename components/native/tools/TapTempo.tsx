@@ -136,9 +136,6 @@ export function TapTempo({ strings }: { strings: UiStrings }) {
         type="button"
         className="link-quiet"
         data-shipsite-example=""
-        data-shipsite-example-credit={strings.tapExampleCredit}
-        title={strings.tapExampleCredit}
-        aria-label={`${strings.tapExampleCta}. ${strings.tapExampleCredit}`}
         aria-describedby="tap-example-credit"
         onClick={runExample}
       >
@@ -150,7 +147,8 @@ export function TapTempo({ strings }: { strings: UiStrings }) {
       <a
         id="tap-example-credit"
         className="example-credit"
-        href="https://creativecommons.org/licenses/by/4.0/"
+        data-shipsite-example-credit={strings.tapExampleCredit}
+        href="https://incompetech.com/music/royalty-free/index.html?keywords=Electrodoodle"
         target="_blank"
         rel="noreferrer noopener"
       >
