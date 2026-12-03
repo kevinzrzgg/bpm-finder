@@ -1590,6 +1590,10 @@
     ]
   },
   "analyticsTags": {
-    "ga4": "G-WGEX634PTX"
+    "ga4": "G-WGEX634PTX",
+    "plausible": {
+      "src": "https://plausible.shipsolo.io/js/script.js",
+      "domain": "bpmfindertool.com"
+    }
   }
 }
