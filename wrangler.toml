@@ -61,7 +61,7 @@ binding = "CF_VERSION_METADATA"
 
 [env.production.vars]
 SHIPSITE_PROJECT_ID = "prj_b4cbddc3-7bb"
-NEXT_PUBLIC_SITE_URL = "https://shipsite-site-prj-b4cbddc3-7bb-bpm-finder.kevinzrzgg.workers.dev"
+NEXT_PUBLIC_SITE_URL = "https://bpmfindertool.com"
 SHIPSITE_ENVIRONMENT = "production"
 
 # The site's own D1 databases (recorded per environment so QA's test rows

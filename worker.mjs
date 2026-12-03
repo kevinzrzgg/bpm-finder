@@ -118,6 +118,25 @@ export default {
     const secureUrl = httpsRedirectFor(request.url);
     if (secureUrl) return new Response(null, { status: httpsRedirectStatus(request.method), headers: { Location: secureUrl, "Cache-Control": "public, max-age=3600" } });
     const requestUrl = new URL(request.url);
+    // A request on the Worker's own workers.dev host is moved to the site's
+    // public address (NEXT_PUBLIC_SITE_URL) when production serves another
+    // host, so search ranking and bookmarks follow the domain, not the
+    // workers.dev name. Same path and query; 301 for GET/HEAD, 308 keeps a
+    // webhook's method and body. Only the production environment moves
+    // traffic: the preview never redirects.
+    if (env.SHIPSITE_ENVIRONMENT === "production" && env.NEXT_PUBLIC_SITE_URL) {
+      let siteUrl;
+      try { siteUrl = new URL(env.NEXT_PUBLIC_SITE_URL); } catch { siteUrl = null; }
+      const siteHost = siteUrl?.hostname.toLowerCase();
+      const requestHost = requestUrl.hostname.toLowerCase();
+      if (siteUrl && siteHost && siteHost !== requestHost && (requestHost === "workers.dev" || requestHost.endsWith(".workers.dev"))) {
+        const target = new URL(requestUrl.toString());
+        target.protocol = siteUrl.protocol;
+        target.host = siteUrl.host;
+        return new Response(null, { status: httpsRedirectStatus(request.method), headers: { Location: target.toString(), "Cache-Control": "public, max-age=3600" } });
+      }
+    }
+
     // API routes answer here: no slash redirect, no asset headers, no cache.
     if (requestUrl.pathname === "/api" || requestUrl.pathname.startsWith("/api/")) {
       return handleApiRequest(request, env, requestUrl);
