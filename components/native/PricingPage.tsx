@@ -224,10 +224,10 @@ export function PricingPage({ content, config }: Props) {
       <main id="main">
         <div className="container-site pricing-page">
           <div className="page-head-row">
-            <header className="page-head" style={{ paddingTop: 0 }}>
+            <div className="page-head" style={{ paddingTop: 0 }}>
               <h1>{content.h1}</h1>
               {content.heroText ? <p className="lede"><CopyText text={content.heroText} /></p> : null}
-            </header>
+            </div>
             <div className="head-actions">
               {analyzeCta ? (
                 <a className="btn btn-secondary" href={analyzeCta.href}>{analyzeCta.label}</a>

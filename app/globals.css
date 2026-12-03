@@ -825,13 +825,20 @@ figcaption .credit {
     grid-template-columns: 1fr 1fr;
   }
   .header-row {
-    gap: 14px;
+    gap: 12px;
+    flex-wrap: wrap;
   }
+  /* one short row of links under the brand row */
   .nav-links {
-    display: none;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px 18px;
+    order: 3;
+    width: 100%;
   }
-  .menu-btn {
-    display: inline-flex;
+  .menu-btn,
+  .mobile-menu {
+    display: none;
   }
   .readout .big {
     font-size: 64px;
@@ -938,8 +945,9 @@ figcaption .credit {
 .cmp-wrap{overflow-x:auto;border:1px solid var(--edge);border-radius:var(--radius);background:var(--surface)}
 .table-checked{font-size:13px;color:#cfe6ea;margin-top:10px}
 .photo-band{margin-top:30px;border-radius:var(--radius);overflow:hidden;border:1px solid var(--edge);background:var(--surface)}
-.photo-band img{width:100%;height:auto;display:block;aspect-ratio:21/9;object-fit:cover}
-.photo-band figcaption{font-size:13px;color:#cfe6ea;padding:10px 14px 12px}
+.photo-band img{width:100%;display:block;height:auto;border-radius:calc(var(--radius) - 1px)}
+.photo-band figcaption{font-size:13px;color:#cfe6ea;padding:12px 16px 14px}
+@media (max-width:960px){.photo-band img{aspect-ratio:4/3;object-fit:cover}}
 @media (max-width:960px){.plans-grid{grid-template-columns:1fr}}
 
 /* ————— Contact ————— */
@@ -1118,3 +1126,14 @@ button:not(:disabled){cursor:pointer}
 .stage-hint { margin: 14px 0 0; font-size: 15px; color: var(--text-dim); max-width: 60ch; }
 .readout[data-state="idle"] .stage-hint { margin-top: 0; }
 @media (max-width: 900px) { .example-cta { min-height: 44px; padding-block: 6px; } }
+
+/* Page end: one action on the page edge, no painted box (closing band aligns with its sections) */
+.closing-band .hand-back{background:transparent;padding:0;border-radius:0}
+
+/* Optional click tempo: one small field beside the example row */
+.metro-row{display:flex;align-items:center;gap:10px 16px;flex-wrap:wrap;margin:10px 0 2px}
+.metro-field{display:inline-flex;align-items:center;gap:10px;font-size:14px;font-weight:600}
+.metro-field input{width:92px;min-height:40px;padding:6px 10px;border:1px solid var(--edge-strong);border-radius:var(--radius-small);background:var(--surface);color:var(--text);font:inherit}
+.metro-field input:focus-visible{outline:2px solid #ffb703;outline-offset:2px}
+.metro-row small{color:var(--text-muted)}
+.metro-rate{font-variant-numeric:tabular-nums}

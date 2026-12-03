@@ -15,7 +15,7 @@ export function LegalDoc({ route, content, config }: { route: string; content: P
       <main id="main">
         <div className="container-site">
           <div className="legal">
-            <header className="legal-head">
+            <div className="legal-head">
               <h1>{content.h1}</h1>
               {content.heroText ? <p className="lede"><CopyText text={content.heroText} /></p> : null}
               {content.ctas.length > 0 ? (
@@ -27,7 +27,7 @@ export function LegalDoc({ route, content, config }: { route: string; content: P
                   ))}
                 </p>
               ) : null}
-            </header>
+            </div>
             {content.sections.map((s) => (
               <section key={s.id} id={s.id}>
                 <h2>{s.title}</h2>

@@ -20,7 +20,7 @@ export function ContactForm({ strings }: { strings: UiStrings }) {
     const message = String(data.get("message") ?? "").trim();
     if (!name || !message || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
       setStatus("error");
-      setNote(strings.contactEmailRule);
+      setNote(!name ? strings.contactNameRule : !message ? strings.contactMessageRule : strings.contactEmailRule);
       return;
     }
     setStatus("sending");
@@ -38,7 +38,7 @@ export function ContactForm({ strings }: { strings: UiStrings }) {
         form.reset();
       } else {
         setStatus("error");
-        setNote(strings.contactError);
+        setNote(res.status === 429 ? strings.contactLimited : strings.contactError);
       }
     } catch {
       setStatus("error");

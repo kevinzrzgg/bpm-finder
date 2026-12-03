@@ -19,7 +19,7 @@ export function AccountPage({ content, config }: { content: PageContent; config:
       <main id="main">
         <div className="container-site account-page">
           <div className="account-hero-row">
-            <header className="account-hero">
+            <div className="account-hero">
               <h1>{content.h1}</h1>
               {content.heroText ? <p className="lede"><CopyText text={content.heroText} /></p> : null}
               <div className="head-actions">
@@ -29,7 +29,7 @@ export function AccountPage({ content, config }: { content: PageContent; config:
                   </a>
                 ))}
               </div>
-            </header>
+            </div>
             <section id="analyzer" aria-label={strings.acctToolTitle}>
               <h2 className="tool-h2">{strings.acctToolTitle}</h2>
               <BpmAnalyzer strings={strings} />

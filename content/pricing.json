@@ -1,56 +1,26 @@
 {
-  "title": "Pricing – BPM Finder Pro, $9/mo or $99 Once",
-  "description": "BPM Finder Pro adds a synced library and bulk octave fix. The analyzer stays free; Pro is $9 a month, $90 a year, or $99 once with nothing to renew.",
+  "title": "Pricing – BPM Finder Pro is coming soon",
+  "description": "BPM Finder Pro is not on sale yet. When it opens it will be $1 for the first month, then $9 a month. The BPM and key analyzer is free with no account and no limit.",
   "h1": "BPM Finder Pro pricing",
   "heroText": "Plans are for people who prep sets every week and want their library and fixes to follow them across devices. The analyzer itself needs no plan: the tool on the homepage runs free in your browser with no account, and everything on this page is optional workflow on top of it.",
-  "ctas": [
-    {
-      "label": "Start Pro monthly",
-      "href": "/pricing/",
-      "primary": true,
-      "action": "checkout",
-      "product": "pro",
-      "provider": "stripe"
-    },
-    {
-      "label": "Start Pro yearly",
-      "href": "/pricing/",
-      "primary": false,
-      "action": "checkout",
-      "product": "pro-annual",
-      "provider": "stripe"
-    },
-    {
-      "label": "Buy Pro Lifetime",
-      "href": "/pricing/",
-      "primary": false,
-      "action": "checkout",
-      "product": "pro-lifetime",
-      "provider": "stripe"
-    },
-    {
-      "label": "Try the free analyzer",
-      "href": "/",
-      "primary": false
-    }
-  ],
+  "ctas": [],
   "sections": [
     {
       "id": "plans",
       "title": "The plans",
-      "body": "Pick Pro monthly or yearly, or buy Pro Lifetime once and never think about renewal again. Secure checkout, cancel anytime; the refund terms are in the FAQ below.",
+      "body": "Pro is not on sale yet: $1 for the first month, then $9 a month, or $90 a year, or $99 once for Lifetime. The analyzer below stays free with no account and no limit, and this page will link to checkout when Pro opens.",
       "items": [
         {
           "title": "Free",
-          "body": "For anyone with a file in hand who wants the reading. $0. No card, no account. Analyze as many files as you like: BPM, key and Camelot code, a batch queue with a results table and CSV export, confidence scores, tap tempo, and half-time or double-time previews corrected one track at a time."
+          "body": "For anyone with a file in hand who wants the reading. No card, no account, no upload: the song is read on your own device. BPM, key and Camelot code, a batch queue with a results table and CSV export, confidence scores, tap tempo, and half-time or double-time previews corrected one track at a time."
         },
         {
           "title": "Pro",
-          "body": "Most DJs choose Pro. Your first month is $1, then $9 a month, or $7.50 a month on the yearly view, which saves 17% and bills $90 yearly. Up to 500 tracks sync to your library across all your devices, bulk octave fix halves or doubles every selected track in one go, up to 500 per batch, and your analysis settings are saved for the next batch. Priority email support."
+          "body": "For working DJs who fix a whole crate at once. Every reading syncs to a library that follows you across devices, and bulk octave fix halves or doubles every selected track in one go, up to 500 per batch, so half-time tracks stop sitting beside double-time ones. Your analysis settings are saved for the next batch, and support answers by email first."
         },
         {
           "title": "Pro Lifetime",
-          "body": "For DJs who know this is part of every week and would rather not see a renewal again. $99 once, nothing recurring. Every Pro feature, with room for 1,000 synced tracks in your library and bulk octave fix for up to 500 tracks per batch."
+          "body": "For DJs who know this is part of every week and would rather not see a renewal again. Everything Pro has, paid once: synced library with room for 1,000 tracks, bulk octave fix for up to 500 tracks per batch, saved settings and priority support, for as long as the site runs."
         }
       ]
     },

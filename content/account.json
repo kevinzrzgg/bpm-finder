@@ -19,36 +19,36 @@
     {
       "id": "synced-library",
       "title": "Your synced library",
-      "body": "Pro keeps up to 500 tracks per library in sync, each with its detected BPM, song key and Camelot code. Half tempo and double tempo candidates are stored beside every result, so a track you found works at half tempo for a slower set stays labeled that way. Results you saved on one device appear on the next."
+      "body": "Pro keeps up to 500 tracks per library in sync (1,000 on Pro Lifetime), each with its detected BPM, key and Camelot code. Half tempo and double tempo candidates are stored beside every result, so a track you found works at half tempo for a slower set stays labelled that way. Results you saved on one device appear on the next."
     },
     {
       "id": "bulk-fix",
       "title": "Bulk fixing a batch",
-      "body": "Drop up to 500 tracks in one batch, and Pro fills in any missing or inconsistent tempo and key values across the library in one pass. Music production and DJ prep that means reading hundreds of files by hand becomes one waiting screen instead of a week of clicking."
+      "body": "Drop up to 500 tracks in one batch and Pro applies a half or double correction across all of them in one pass. On the free analyzer the ÷2, 1× and 2× pills preview the corrected tempo for one track at a time; Pro does it for the whole crate."
     },
     {
       "id": "csv-export",
       "title": "Exporting your data",
-      "body": "Export the library as CSV: one row per track with its BPM, key, Camelot code and confidence score. The file opens in any spreadsheet, so you can sort your crate by key for harmonic mixing or hand it to collaborators who do not use the site."
+      "body": "Export library CSV writes one row per track with its BPM, key, Camelot code and confidence. The file opens in any spreadsheet, so you can sort your crate by key for harmonic mixing or hand it to collaborators who do not use the site. Remove deletes a single track from the library."
     },
     {
       "id": "billing",
       "title": "Plan and billing",
-      "body": "This page shows your current plan, your renewal date and your payment history, and is where you cancel. Cancel any time; the plan runs to the end of the period you paid for, and the refund terms live on the refund policy page."
+      "body": "This page shows your current plan, your renewal date and your payment history, and is where you cancel. Cancel any time; the plan runs to the end of the period you paid for, and the refund terms live on the [refund policy](/refund-policy/) page."
     }
   ],
   "faq": [
     {
-      "question": "Do I need an account to find a song's BPM and key?",
-      "answer": "No. The tools on the home page run free in your browser with nothing uploaded and nothing to sign up for. An account exists only to sync results and settings across devices on Pro."
+      "question": "I am not signed in. Can I still analyse a song?",
+      "answer": "Yes. The analyzer below runs free with no account, and its readings stay on this device. Only the synced library needs a sign-in."
     },
     {
-      "question": "What happens to my library when I cancel?",
-      "answer": "Your plan stays active until the paid period ends. After it ends, the results you saved stop syncing, and the free tools keep working as before. You can export everything as CSV before you cancel."
+      "question": "How many tracks can my library hold?",
+      "answer": "500 on Pro monthly or yearly, 1,000 on Pro Lifetime. The count used is shown beside your plan when you are signed in."
     },
     {
-      "question": "Where does my audio go when I use Pro?",
-      "answer": "Nowhere. Analysis runs on your device in the browser exactly as on the free tools. Only the numbers you choose to save, such as BPM and key, are stored with your account."
+      "question": "How do I remove tracks or delete my library?",
+      "answer": "Remove takes one track out of the library. To delete the library and the account together, write through the [contact page](/contact/)."
     }
   ],
   "schema": {

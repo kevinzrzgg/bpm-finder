@@ -16,7 +16,7 @@ export function ContactPage({ content, config }: { content: PageContent; config:
       <TaskEventObserver />
       <main id="main">
         <div className="container-site contact-page">
-          <header className="page-head">
+          <div className="page-head">
             <h1>{content.h1}</h1>
             {content.heroText ? <p className="lede"><CopyText text={content.heroText} /></p> : null}
             {asideCta ? (
@@ -24,7 +24,7 @@ export function ContactPage({ content, config }: { content: PageContent; config:
                 <a className="btn btn-secondary" href={asideCta.href}>{asideCta.label}</a>
               </p>
             ) : null}
-          </header>
+          </div>
           <div className="contact-grid">
             <ContactForm strings={strings} />
             <div className="contact-aside">

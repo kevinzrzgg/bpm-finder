@@ -90,6 +90,8 @@ export function BpmAnalyzer({ strings, heading, tapStrip }: { strings: UiStrings
   const tracksRef = useRef<Track[]>([]);
   const [selectedId, setSelectedId] = useState<string | null>(null);
   const [drag, setDrag] = useState(false);
+  // Optional click tempo: empty means the track's own (octave-adjusted) BPM.
+  const [metroBpm, setMetroBpm] = useState("");
   const [capNote, setCapNote] = useState(false);
   const [copiedNote, setCopiedNote] = useState<string | null>(null);
   const [countLabel, setCountLabel] = useState<string | null>(null);
@@ -322,7 +324,7 @@ export function BpmAnalyzer({ strings, heading, tapStrip }: { strings: UiStrings
     if (!t?.result) return;
     const started = startRef.current;
     jobRef.current = {
-      tool: "bpm-analyzer",
+      tool: "song-analyzer",
       dur_ms: started != null ? Math.round(performance.now() - started) : 0,
       fmt: (t.name.split(".").pop() ?? "").toLowerCase(),
       size: Math.round(t.size / 1024),
@@ -333,6 +335,12 @@ export function BpmAnalyzer({ strings, heading, tapStrip }: { strings: UiStrings
     window.addEventListener("pagehide", leave);
     return () => window.removeEventListener("pagehide", leave);
   }, []);
+  const metroRate = useCallback((t: Track): number | null => {
+    const own = Number(metroBpm);
+    if (metroBpm.trim() !== "" && Number.isFinite(own) && own >= 30 && own <= 300) return own;
+    return displayBpm(t);
+  }, [metroBpm, displayBpm]);
+
   const toggleMetronome = useCallback(() => {
     jobDone("play");
     const track = current;
@@ -341,7 +349,7 @@ export function BpmAnalyzer({ strings, heading, tapStrip }: { strings: UiStrings
       stopPlayback(false);
       return;
     }
-    const bpm = displayBpm(track);
+    const bpm = metroRate(track);
     if (bpm == null) return;
     const cached = decodeCache.current.get(track.id);
     if (cached) {
@@ -734,7 +742,7 @@ export function BpmAnalyzer({ strings, heading, tapStrip }: { strings: UiStrings
     <div className="tool-card">
       <div
         className="tool-analyzer"
-        data-capability="bpm-analyzer"
+        data-capability="song-analyzer"
         data-operation="tool-spec"
         data-state={state}
         data-task-reason={state === "error" ? errorReason : undefined}
@@ -789,6 +797,24 @@ export function BpmAnalyzer({ strings, heading, tapStrip }: { strings: UiStrings
         </button>
       </label>
 
+      <div className="metro-row">
+        <label className="metro-field" htmlFor="metro-bpm">
+          {strings.metroLabel}
+          <input
+            id="metro-bpm"
+            type="number"
+            inputMode="numeric"
+            data-tool-input="metrobpm"
+            placeholder={strings.metroPlaceholder}
+            min={30}
+            max={300}
+            value={metroBpm}
+            onChange={(e) => setMetroBpm(e.target.value)}
+          />
+        </label>
+        <small>{strings.metroHint}</small>
+      </div>
+
       <div className="example-row">
         <button
           type="button"
@@ -817,7 +843,7 @@ export function BpmAnalyzer({ strings, heading, tapStrip }: { strings: UiStrings
         ) : null}
       </div>
 
-      <div className="readout" data-tool-output={state === "idle" ? undefined : ""} data-state={state} aria-live="off">
+      <div className="readout" data-tool-output={state === "idle" ? undefined : ""} data-state={state} data-playing={playing ? "true" : undefined} aria-live="off">
         <div className="grid-lines" aria-hidden="true">
           <i />
           <i />
@@ -930,6 +956,9 @@ export function BpmAnalyzer({ strings, heading, tapStrip }: { strings: UiStrings
                   <span role="status" aria-live="polite" className="lbl">
                     {copiedNote ?? ""}
                   </span>
+                  <button type="button" className="link-quiet" data-reset onClick={resetAll}>
+                    {strings.clearList}
+                  </button>
                 </div>
                 {/* Rarely used result controls, folded behind one toggle */}
                 <details className="more-options" data-more-options>
@@ -1035,6 +1064,9 @@ export function BpmAnalyzer({ strings, heading, tapStrip }: { strings: UiStrings
                       </svg>
                     )}
                     {playing ? strings.pauseMetronome : strings.playMetronome}
+                    {current?.result && metroRate(current) != null ? (
+                      <span className="metro-rate"> · {metroRate(current)} BPM</span>
+                    ) : null}
                   </button>
                   <span>
                     {fmtTime(playhead)} / {fmtTime(r.durationSec)}
@@ -1087,6 +1119,17 @@ export function BpmAnalyzer({ strings, heading, tapStrip }: { strings: UiStrings
           ) : null}
         </div>
 
+        {state === "success" && tracks.some((t) => t.error) ? (
+          <div className="row-errors" data-moment="result">
+            {tracks
+              .filter((t) => t.error)
+              .map((t) => (
+                <p className="row-error" key={t.id}>
+                  {t.error}
+                </p>
+              ))}
+          </div>
+        ) : null}
         <div data-moment="error">
           <p className="error-panel">{strings.errAllFailed}</p>
           {tracks

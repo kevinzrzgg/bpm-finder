@@ -1,6 +1,6 @@
 "use client";
 
-// The tap-tempo-counter tool: tap the pad (or press Space while it holds
+// The tap-tempo tool: tap the pad (or press Space while it holds
 // focus) on the beat and the pad answers with the rolling average over the
 // last 8 taps, at whatever interval the visitor taps. Slow taps (2 s apart
 // and more) render like fast ones — an implausible tempo shows with an
@@ -120,11 +120,11 @@ export function TapTempo({ strings }: { strings: UiStrings }) {
   }
 
   return (
-    <div className="tap-strip" data-capability="tap-tempo-counter" data-operation="tool-spec" data-state={state}>
-      <button type="button" className="tap-pad" data-tap-pad data-tool-input="tappad" onClick={tap}>
+    <div className="tap-strip" data-capability="tap-tempo" data-operation="tool-spec" data-state={state}>
+      <button type="button" className="tap-pad" data-tap-pad data-tool-input="tappad" data-jtbd-action="tap" onClick={tap}>
         {strings.tapPad}
       </button>
-      <span className="tap-out" data-tool-output aria-live="polite">
+      <span className="tap-out" data-tool-output data-tap-output aria-live="polite">
         {readout}
       </span>
       {warn ? (
