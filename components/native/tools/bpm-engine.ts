@@ -205,13 +205,13 @@ function pulseVal(env: Float32Array, period: number, phase: number, w = 0.18): n
   return v;
 }
 
-function pulsePhase(env: Float32Array, period: number): { phi: number; val: number } {
-  const steps = Math.max(24, Math.round(period * 4));
+function pulsePhase(env: Float32Array, period: number, w = 0.09): { phi: number; val: number } {
+  const steps = Math.max(12, Math.round(period * 2));
   let phi = 0;
   let val = -Infinity;
   for (let s = 0; s < steps; s++) {
     const p = (s / steps) * period;
-    const v = pulseVal(env, period, p);
+    const v = pulseVal(env, period, p, w);
     if (v > val) {
       val = v;
       phi = p;
@@ -275,6 +275,12 @@ async function tempoAndPhase(
     for (let k = -2; k <= 2; k++) {
       const target = ref * Math.pow(2, k);
       if (Math.abs(L - target) < target * 0.05) return true;
+      // A 3:2 relative (dotted or triplet pulse) lands on the same beat
+      // grid every other bar, so it is not a rival reading either.
+      for (const r of [1.5, 2 / 3, 3, 1 / 3]) {
+        const t3 = ref * r * Math.pow(2, k);
+        if (Math.abs(L - t3) < t3 * 0.05) return true;
+      }
     }
     return false;
   };
@@ -287,6 +293,97 @@ async function tempoAndPhase(
   }
 
   if (hooks.cancelled?.()) throw new CancelledError();
+
+  // Candidate choice. The tallest autocorrelation peak is often the two-beat
+  // or one-bar lag (their multiples all land on strong hits), which reads a
+  // 120 BPM song as 60 or 30. Score each candidate as a phase-aligned pulse
+  // grid over the whole envelope instead: total onset energy on the grid
+  // (a finer grid that still catches every onset scores higher than a
+  // coarser one) times the mean per tooth squared (a grid finer than the
+  // beat is diluted by its empty teeth). Candidates are the comb's local
+  // maxima plus their ÷2, ÷3 and ×2 relatives.
+  // Onset frames carry the grid scoring: only frames above the envelope's
+  // median matter, and the first 90 s are enough to tell a beat from a bar.
+  const mUse = Math.min(m, Math.floor(90 * fps));
+  const onT: number[] = [];
+  const onV: number[] = [];
+  for (let i = 0; i < mUse; i++) {
+    if (env[i] > 1) {
+      onT.push(i);
+      onV.push(env[i]);
+    }
+  }
+  const nOn = onT.length;
+  // Sum over teeth of (mean onset strength on the tooth)^2. A grid twice as
+  // coarse keeps only half the teeth (half the score); one twice as fine adds
+  // teeth that are weak or empty (also a lower score). Each candidate period
+  // is scanned finely because over 90 s a period error of a few thousandths
+  // of a frame drifts the grid off its onsets.
+  const gridScore = (P: number, phiOut?: { phi: number }): number => {
+    if (nOn < 8) return 0;
+    const bins = Math.round(P * 2);
+    const hist = new Float32Array(bins);
+    for (let i = 0; i < nOn; i++) hist[Math.floor(((onT[i] % P) / P) * bins) % bins] += onV[i];
+    const teeth = mUse / P;
+    let top = 0;
+    let topPhi = 0;
+    for (let b = 0; b < bins; b++) {
+      const val =
+        hist[b] +
+        0.58 * (hist[(b + 1) % bins] + hist[(b + bins - 1) % bins]) +
+        0.08 * (hist[(b + 2) % bins] + hist[(b + bins - 2) % bins]);
+      const sc = (Math.pow(val, 1.5)) / (1.44 * teeth);
+      if (sc > top) {
+        top = sc;
+        topPhi = (b / bins) * P;
+      }
+    }
+    if (phiOut) phiOut.phi = topPhi;
+    return top;
+  };
+  type Cand = { L: number; s: number; g: number };
+  const cands: Cand[] = [];
+  const tryCand = (L0: number) => {
+    if (L0 < minLag || L0 > maxLag) return;
+    if (cands.some((c) => Math.abs(c.L - L0) < 0.3)) return;
+    let top = { L: L0, g: -Infinity };
+    for (let P = Math.max(minLag, L0 - 0.75); P <= Math.min(maxLag, L0 + 0.75); P += 0.05) {
+      const g = gridScore(P);
+      if (g > top.g) top = { L: P, g };
+    }
+    for (let P = top.L - 0.05; P <= top.L + 0.05; P += 0.005) {
+      if (P < minLag || P > maxLag) continue;
+      const g = gridScore(P);
+      if (g > top.g) top = { L: P, g };
+    }
+    cands.push({ L: top.L, g: top.g, s: comb(top.L) });
+  };
+  for (let i = 1; i < grid.length - 1; i++) {
+    const g = grid[i];
+    if (g.s >= grid[i - 1].s && g.s > grid[i + 1].s && g.s > med) tryCand(g.L);
+  }
+  for (const c of [...cands].sort((a, b) => b.s - a.s).slice(0, 10)) {
+    tryCand(c.L / 2);
+    tryCand(c.L / 3);
+    tryCand(c.L * 2);
+    tryCand(c.L * 1.5);
+    tryCand(c.L / 1.5);
+  }
+  const best0 = { L: best.L, s: best.s };
+  let chosen: Cand = { L: best.L, s: best.s, g: -Infinity };
+  for (const c of cands) {
+    if (c.g > chosen.g) chosen = c;
+  }
+  if (chosen.g > 0) best = { L: chosen.L, s: chosen.s };
+
+  // The third candidate is the strongest comb peak outside the chosen grid's
+  // octave family (those the ÷2 / 2× pills already reach).
+  third = null;
+  for (const g of grid) {
+    if (inFamily(g.L, best.L)) continue;
+    const isLocalMax = g.s >= comb(g.L - 0.25) && g.s >= comb(g.L + 0.25);
+    if (isLocalMax && (!third || g.s > third.s)) third = { L: g.L, s: g.s };
+  }
 
   // Phase fit at the winning period, then a fine period sweep around it so a
   // clean 120.0 BPM grid reads as 120.0, not 119.4.
@@ -396,7 +493,21 @@ async function tempoAndPhase(
     sumCos += Math.cos(ang);
     sumSin += Math.sin(ang);
   }
-  const clarity = strong.length ? Math.sqrt(sumCos * sumCos + sumSin * sumSin) / strong.length : 0;
+  const R = (periodSec: number): number => {
+    let c = 0;
+    let si = 0;
+    for (const t of strong) {
+      const ang = 2 * Math.PI * ((t / periodSec) % 1);
+      c += Math.cos(ang);
+      si += Math.sin(ang);
+    }
+    return strong.length ? Math.sqrt(c * c + si * si) / strong.length : 0;
+  };
+  // A beat that also carries off-beat hits (hi-hats, chords on the "and")
+  // clusters on the beat's half or sixteenth as tightly as a click train
+  // clusters on the beat, so clarity is the tightest of those locks (a
+  // sixteenth grid, discounted slightly, still belongs to the same beat).
+  const clarity = Math.max(R(beatSec), R(beatSec / 2), 0.9 * R(beatSec / 4));
   const beatClarity = Math.max(0, Math.min(100, Math.round(clarity * 100)));
 
   // Confidence: the winning tempo's dominance over the best non-family peak,

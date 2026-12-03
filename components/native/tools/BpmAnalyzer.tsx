@@ -774,7 +774,7 @@ export function BpmAnalyzer({ strings, heading, tapStrip }: { strings: UiStrings
         ) : null}
       </div>
 
-      <div className="readout" data-tool-output="" data-state={state} aria-live="off">
+      <div className="readout" data-tool-output={state === "idle" ? undefined : ""} data-state={state} aria-live="off">
         <div className="grid-lines" aria-hidden="true">
           <i />
           <i />

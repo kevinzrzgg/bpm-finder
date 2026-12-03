@@ -31,10 +31,11 @@ export function TapTempo({ strings }: { strings: UiStrings }) {
   const n = taps.length;
   let readout = strings.tapToStart;
   let warn = "";
-  let state: "idle" | "working" | "result" = "idle";
+  let state: "idle" | "working" | "success" = "idle";
   if (n === 1) {
+    // One tap is a prompt for the next one, not a running job: the pad stays
+    // ready (not busy) so nothing reads it as a wait that never ends.
     readout = strings.tapOnce;
-    state = "working";
   } else if (n > 1) {
     // Average the real intervals; ignore accidental double-fires (< 50 ms).
     const intervals: number[] = [];
@@ -52,7 +53,7 @@ export function TapTempo({ strings }: { strings: UiStrings }) {
             ? strings.tapFastWarn
             : "";
       readout = strings.tapReadout.replace("{bpm}", String(bpm)).replace("{n}", String(n));
-      state = "result";
+      state = "success";
     } else {
       readout = strings.tapKeep;
       state = "working";
@@ -61,7 +62,7 @@ export function TapTempo({ strings }: { strings: UiStrings }) {
 
   return (
     <div className="tap-strip" data-capability="tap-tempo-counter" data-operation="tool-spec" data-state={state}>
-      <button type="button" className="tap-pad" data-tap-pad data-tool-input="tappad" onClick={tap}>
+      <button type="button" className="tap-pad" data-tap-pad data-tool-input="tappad" data-jtbd-action="tap" onClick={tap}>
         {strings.tapPad}
       </button>
       <span className="tap-out" data-tool-output aria-live="polite">
