@@ -5,8 +5,8 @@
   "heroText": "How cancelling works, and what to do if Pro is not right for you.",
   "ctas": [
     {
-      "label": "Manage my plan",
-      "href": "/account/",
+      "label": "See Pro pricing",
+      "href": "/pricing/",
       "primary": true
     },
     {
