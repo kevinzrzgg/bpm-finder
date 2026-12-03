@@ -1580,6 +1580,7 @@
     }
   ],
   "footerNote": "BPM Finder is an independent site and is not affiliated with Tunebat, Serato, rekordbox or any DJ software maker. Detected tempos are estimates, not guaranteed values; Pro billing is handled by Stripe.",
+  "attribution": false,
   "freeFirstLaunch": {
     "reason": "no_domain",
     "deferred": [
@@ -1588,7 +1589,6 @@
       "payment_platform"
     ]
   },
-  "attribution": false,
   "analyticsTags": {
     "ga4": "G-WGEX634PTX"
   }

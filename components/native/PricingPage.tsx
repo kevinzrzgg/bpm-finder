@@ -62,8 +62,8 @@ function PlansSection({ section, strings, analyzeCta }: { section: PageSection; 
             <article className="plan-card plan-featured">
               <h3>{pro.title}</h3>
               <div className="price only-monthly">
-                <span className="amount">$9</span>
-                <span className="per">/mo</span>
+                <span className="amount">$1</span>
+                <span className="per">first month</span>
               </div>
               <p className="price-note only-monthly">{strings.planNoteMonthly}</p>
               <div className="price only-annual">

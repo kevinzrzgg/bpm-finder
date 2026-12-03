@@ -121,7 +121,7 @@ const primaryStrings = {
   billingMonthly: "Monthly",
   billingAnnual: "Yearly",
   planNoteFree: "free forever — no account, no limits on the analyzer",
-  planNoteMonthly: "billed monthly, cancel anytime",
+  planNoteMonthly: "for your first month, then $9/mo — billed monthly, cancel anytime",
   planSaveBadge: "save 17%",
   planNoteAnnual: "billed $90 yearly",
   planNoteLifetime: "one payment, nothing to renew",
