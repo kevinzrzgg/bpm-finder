@@ -1,7 +1,6 @@
 {
   "title": "BPM Finder – Find the BPM & Key of Any Song, Free in Your Browser",
   "description": "Free BPM finder in your browser: drop in any song file and get its beats per minute, musical key and Camelot code, plus a confidence score. No account, nothing uploaded.",
-  "dateModified": "2026-12-03",
   "h1": "BPM Finder: find any song's tempo and key, free in your browser",
   "heroText": "BPM Finder reads any song file and gives you its tempo and key in seconds, right in your browser. Drop in an MP3 or WAV and you get the beats per minute and the musical key, each reading with a confidence score. Nothing uploads: the analysis never leaves your device. DJs use it for beatmatching, producers for sample work. Free, with no account.",
   "ctas": [
@@ -32,7 +31,7 @@
         },
         {
           "title": "Correct the octave",
-          "body": "If the main reading looks like double tempo, preview the halved number against the track, or the doubled one when a slow song reads too slow, before you commit. The correction is one click and never overwrites the original reading."
+          "body": "If the main reading looks like double tempo, preview the halved number against the track, or the doubled one when a slow ballad reads too fast, before you commit. The correction is one click and never overwrites the original reading."
         },
         {
           "title": "Take the numbers with you",

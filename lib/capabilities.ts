@@ -5,61 +5,55 @@ import { run as textTransform } from "./capability-ops/text-transform";
 export const capabilityContracts: CapabilityContract[] = [
   {
     "id": "contact-message",
-    "title": "Send a message to BPM Finder",
-    "summary": "The contact page's message form: the visitor writes name, email and message and the platform's contact channel delivers it.",
+    "title": "Contact message",
+    "summary": "Trims and tidies the visitor's message before the site's contact form sends it.",
     "operation": "text-transform",
     "params": {
       "pipeline": [
-        "count"
+        "trim",
+        "collapse-whitespace"
       ],
       "sourceInput": "message"
     },
     "execution": "client",
     "privacy": "in-browser",
-    "privacyNote": "The message is delivered by the site's contact channel; nothing else is collected.",
+    "privacyNote": "The message goes only to the site's owner.",
     "inputs": [
       {
-        "id": "name",
+        "id": "message",
         "kind": "text",
-        "label": "Your name",
+        "label": "Your message",
         "required": true
       },
       {
         "id": "email",
         "kind": "text",
-        "label": "Your email",
-        "required": true
-      },
-      {
-        "id": "message",
-        "kind": "text",
-        "label": "Your message",
+        "label": "Email",
         "required": true
       }
     ],
     "outputs": [
       {
         "kind": "text",
-        "label": "Sent confirmation"
+        "label": "Message preview"
       }
     ],
     "states": {
-      "idle": "The form waits with visible field edges and a Send button.",
-      "working": "The status line says the message is being sent.",
-      "success": "The status line says the message was sent and when to expect a reply.",
-      "error": "The status line names what is missing or what failed.",
-      "empty": "Empty fields show their placeholders."
+      "idle": "Form empty, Send quiet.",
+      "working": "Sending shown on the button.",
+      "success": "Status line says the message was sent.",
+      "error": "Status line names the empty field.",
+      "empty": "Nothing typed yet."
     },
     "validation": [
       {
-        "id": "email-shape",
-        "rule": "email matches a basic address shape",
-        "message": "Add a working email so we can reply."
+        "id": "message-required",
+        "rule": "message not empty after trim",
+        "message": "Write a few words so we know what happened."
       }
     ],
     "limits": {
-      "maxInputBytes": 20000,
-      "notes": "One message at a time."
+      "notes": "No attachment."
     },
     "telemetry": [
       "contact-message-run"

@@ -71,8 +71,6 @@ export type PageContent = {
   eyebrow?: string;
   h1: string;
   heroText: string;
-  /** ISO date the page's facts were last checked; renders as a visible time marker. */
-  dateModified?: string;
   ctas: PageCta[];
   sections: PageSection[];
   faq?: { question: string; answer: string }[];
@@ -306,13 +304,4 @@ export function frozenCopyCitations(content: PageContent, ownHost?: string): Fro
 
 export function buildSiteConfig(config: SiteConfig): string {
   return JSON.stringify(config, null, 2);
-}
-
-const MONTHS = ["January","February","March","April","May","June","July","August","September","October","November","December"];
-/** "2026-12-03" → "Updated December 3, 2026" (UTC parts, so the static build and every reader agree). */
-export function formatUpdated(iso: string): string {
-  const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(iso);
-  if (!m) return "";
-  const day = Number(m[3]);
-  return `Updated ${MONTHS[Number(m[2]) - 1]} ${day}, ${m[1]}`;
 }

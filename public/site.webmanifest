@@ -4,8 +4,8 @@
   "description": "Drop in a song and get its BPM, musical key and Camelot code in seconds, right in your browser. No upload, no account, no limits — with confidence scores and CSV export.",
   "start_url": "/",
   "display": "browser",
-  "background_color": "#0e1512",
-  "theme_color": "#0e1512",
+  "background_color": "#15505e",
+  "theme_color": "#15505e",
   "icons": [
     {
       "src": "/favicon.svg",

@@ -17,11 +17,6 @@
       "body": "When you drop a track into BPM Finder, the analysis runs entirely in your browser. Your mp3 and wav files are never uploaded to us or to anyone else, so we never receive a copy of your music."
     },
     {
-      "id": "your-files",
-      "title": "Your Files",
-      "body": "Processing that runs on your device uploads no file. The site records only an anonymous count for each finished job (the file type and its length) so the page can show how many analyses have run. The audio file itself, its name, its contents and its readings are never sent anywhere by the analyzer; a reading is stored on this site only when you save it to your own Pro library yourself."
-    },
-    {
       "id": "what-we-store",
       "title": "What we store",
       "body": "The free tools keep your settings in your browser's local storage, on your device. We keep no library of your tracks, no listening history and no analysis results on our servers."

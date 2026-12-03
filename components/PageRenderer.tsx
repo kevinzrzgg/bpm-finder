@@ -100,7 +100,6 @@ function latestCheckedAt(content: PageContent): string | null {
       scan(child);
     }
   };
-  add(content.dateModified);
   scan(content.schema);
   if (!candidates.length) {
     const nested = JSON.stringify(content).match(/\d{4}-\d{2}-\d{2}/g) ?? [];
