@@ -264,8 +264,8 @@ h3 {
 /* After a run (or an error) the drop zone relaxes to a slim row so the
    whole loop — result, adjust controls, exports, tap pad — stays inside
    one 1440x900 screen; picking another file stays one click away. */
-.tool-card[data-state="success"] .drop-pad,
-.tool-card[data-state="error"] .drop-pad {
+.tool-analyzer[data-state="success"] .drop-pad,
+.tool-analyzer[data-state="error"] .drop-pad {
   min-height: 0;
   flex-direction: row;
   flex-wrap: wrap;
@@ -274,12 +274,12 @@ h3 {
   padding: 10px 16px;
   text-align: left;
 }
-.tool-card[data-state="success"] .drop-pad strong,
-.tool-card[data-state="error"] .drop-pad strong {
+.tool-analyzer[data-state="success"] .drop-pad strong,
+.tool-analyzer[data-state="error"] .drop-pad strong {
   font-size: 16px;
 }
-.tool-card[data-state="success"] .tick,
-.tool-card[data-state="error"] .tick {
+.tool-analyzer[data-state="success"] .tick,
+.tool-analyzer[data-state="error"] .tick {
   display: none;
 }
 .drop-pad strong {
@@ -1080,3 +1080,34 @@ button:not(:disabled){cursor:pointer}
 /* Tap strip lives inside the analyzer tool card (dark card context) */
 .tool-card .tap-strip{background:rgba(255,255,255,0.05);border:1px solid rgba(255,255,255,0.14);margin-top:14px}
 .intro-band .intro-tail{margin-top:2px}
+
+/* Result controls: the rare ones (copy, beat grid, the other candidate,
+   apply-to-all) fold behind one toggle so the tool card stays scannable. */
+.tool-analyzer > details.more-options{margin-top:8px}
+.more-options > summary{cursor:pointer;min-height:40px;display:flex;align-items:center;gap:8px;color:var(--text-dim);font-size:14px;font-weight:600;list-style:none;user-select:none}
+.more-options > summary::-webkit-details-marker{display:none}
+.more-options > summary::before{content:"";width:0;height:0;border-left:5px solid currentColor;border-top:4px solid transparent;border-bottom:4px solid transparent;transition:transform .15s ease}
+.more-options[open] > summary::before{transform:rotate(90deg)}
+.more-options > summary:hover{color:var(--text)}
+.more-options > summary:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.more-options .actions-inline{display:flex;gap:14px;flex-wrap:wrap;align-items:center;margin-top:4px}
+@media (max-width:640px){
+  /* On a phone the tool reads in use order: input, example, result, result
+     controls, download, then the tap pad. The result sits directly under the
+     start control. */
+  .tool-analyzer .stage-hint{display:none}
+}
+
+/* The analyzer is the boxed tool: its capability surface carries the card's
+   fill and edge, so every analyzer control sits inside one visible frame. */
+.tool-card{background:none;border:0;box-shadow:none;padding:0}
+.tool-analyzer{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius-lg,14px);padding:22px 24px}
+.tool-card .tap-strip{border-radius:12px}
+@media (max-width:600px){.tool-analyzer{padding:16px}}
+
+.mobile-menu[hidden]{display:none}
+
+/* Idle: a compact placeholder, not an empty framed canvas */
+.tool-analyzer[data-state="idle"] .readout{min-height:0;padding:14px 16px}
+.pill[aria-pressed=true],.pill[data-selected=true]{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
+.tool-analyzer[data-state="idle"] .readout .grid-lines{display:none}

@@ -421,9 +421,17 @@ async function events(request, env, url, method) {
   }
   let body = {};
   try { body = await request.json(); } catch { body = {}; }
-  const raw = body?.type === "task" ? String(body?.event ?? "task") : (typeof body?.metric === "string" ? body.metric : String(body?.type ?? "event"));
+  const isEvent = body?.type === "task" || body?.type === "event";
+  const raw = isEvent ? String(body?.event ?? "task") : (typeof body?.metric === "string" ? body.metric : String(body?.type ?? "event"));
   const metric = sanitizeMetric(raw);
   if (!metric) return json({ error: "invalid_metric" }, 400);
+  // The four checkout events are the payment webhook's to record, with its own amounts.
+  if (isEvent && /^(checkout_started|checkout_completed|plan_purchased|plan_cancelled)$/.test(metric)) {
+    return json({ error: "checkout_events_come_from_the_webhook" }, 400);
+  }
+  if (isEvent && typeof body?.props?.path === "string") {
+    body.props = { ...body.props, path: String(body.props.path).slice(0, 200).split("?")[0] };
+  }
   await recordEvent(env, metric, body?.props);
   const row = await env.DB.prepare(`SELECT total FROM shipsite_events WHERE metric = ?1`).bind(metric).first();
   return json({ ok: true, count: row && typeof row.total === "number" ? row.total : 1 });

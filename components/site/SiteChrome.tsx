@@ -12,6 +12,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import { usePathname } from "next/navigation";
+import { pageEntrance, track } from "../../lib/analytics";
 import type { SiteConfig } from "../../lib/site-config";
 import type { UiStrings } from "../../lib/ui-strings";
 
@@ -40,7 +41,12 @@ type HeaderProps = {
 };
 
 export function SiteHeader({ config, path, strings, currentPath }: HeaderProps) {
+  // page_view: one per path, with entrance=true on a tab's first page or a visit from another host (owner-accounts.md, Events).
   const pathname = usePathname();
+  useEffect(() => {
+    const entrance = pageEntrance();
+    track("page_view", { path: pathname ?? "/", ...(entrance ? { entrance: true } : {}) });
+  }, [pathname]);
   const [open, setOpen] = useState(false);
   const close = () => setOpen(false);
   const here = normalizePath(currentPath ?? pathname ?? path ?? "/");
@@ -88,18 +94,16 @@ export function SiteHeader({ config, path, strings, currentPath }: HeaderProps) 
           </button>
         </div>
       </div>
-      {open ? (
-        <div className="mobile-menu" id="site-menu">
-          {config.nav.map((item) => (
-            <a key={item.href} href={item.href} aria-current={normalizePath(item.href) === here ? "page" : undefined} onClick={close}>
-              {item.label}
-            </a>
-          ))}
-          <a className="btn btn-primary" href={ctaHref} onClick={close}>
-            {strings.headerCta}
+      <nav className="mobile-menu" id="site-menu" aria-label={strings.menuOpen} hidden={!open}>
+        {config.nav.map((item) => (
+          <a key={item.href} href={item.href} aria-current={normalizePath(item.href) === here ? "page" : undefined} onClick={close}>
+            {item.label}
           </a>
-        </div>
-      ) : null}
+        ))}
+        <a className="btn btn-primary" href={ctaHref} onClick={close}>
+          {strings.headerCta}
+        </a>
+      </nav>
     </header>
   );
 }
@@ -123,6 +127,9 @@ export function SiteFooter({ config, strings }: { config: SiteConfig; strings: U
         {config.footerNote ? <p className="foot-note">{config.footerNote}</p> : null}
         <div className="foot-base">
           <span>{strings.footerCopyright.replace("{year}", String(new Date().getFullYear()))}</span>
+          <a href="https://shipsite.ai" target="_blank" rel="noopener">
+            Made with ShipSite.ai
+          </a>
         </div>
       </div>
     </footer>

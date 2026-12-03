@@ -2,6 +2,7 @@
   "title": "BPM Finder – Find the BPM & Key of Any Song, Free in Your Browser",
   "description": "Drop in a song and get its BPM, musical key and Camelot code in seconds, right in your browser. No upload, no account, no limits — with confidence scores and CSV export.",
   "brandName": "BPM Finder",
+  "analyticsTags": { "gtagId": "", "plausibleDomain": "", "clarityProjectId": "" },
   "domain": "bpm-finder.shipsite-preview.dev",
   "language": "en",
   "locales": [],

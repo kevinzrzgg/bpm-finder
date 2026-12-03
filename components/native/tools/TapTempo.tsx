@@ -9,7 +9,10 @@
 // data-state carry the tool-state contract; its readout is the
 // [data-tool-output] inside it.
 
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
+
+// The analyzer's example track (CC BY 4.0), played by the tap example.
+const EXAMPLE_TRACK_URL = "/examples/kevin-macleod-electrodoodle.mp3";
 import type { UiStrings } from "../../../lib/ui-strings";
 
 // Tempos a human taps as a beat: outside this range the number still
@@ -27,6 +30,62 @@ export function TapTempo({ strings }: { strings: UiStrings }) {
     // Only the pad's own Reset taps clears the history.
     setTaps((prev) => [...prev, now].slice(-8));
   }
+
+  // Example (data-shipsite-example): the real CC BY example track (the same one
+  // the analyzer loads). Its first two seconds are played and a tap is fed to
+  // the real tap handler on each of its four beats, so the pad shows what a
+  // visitor's four taps on this song give.
+  const [demoRunning, setDemoRunning] = useState(false);
+  const demoTimers = useRef<number[]>([]);
+  const demoNodes = useRef<{ ctx: AudioContext; src: AudioBufferSourceNode } | null>(null);
+  useEffect(
+    () => () => {
+      for (const t of demoTimers.current) window.clearTimeout(t);
+      void demoNodes.current?.src.stop();
+      void demoNodes.current?.ctx.close().catch(() => {});
+    },
+    [],
+  );
+  async function runExample() {
+    if (demoRunning) return;
+    demoTimers.current.forEach((t) => window.clearTimeout(t));
+    demoTimers.current = [];
+    void demoNodes.current?.src.stop();
+    void demoNodes.current?.ctx.close().catch(() => {});
+    setTaps([]);
+    setDemoRunning(true);
+    let audio: AudioContext | null = null;
+    try {
+      const res = await fetch(EXAMPLE_TRACK_URL);
+      if (!res.ok) throw new Error(String(res.status));
+      const bytes = await res.arrayBuffer();
+      audio = new AudioContext();
+      const buffer = await audio.decodeAudioData(bytes);
+      const src = audio.createBufferSource();
+      src.buffer = buffer;
+      src.connect(audio.destination);
+      src.start(0, 0, 2.1);
+      demoNodes.current = { ctx: audio, src };
+    } catch {
+      /* the readout still shows without sound */
+    }
+    // The track is 120 BPM: one beat every 500 ms.
+    for (let i = 0; i < 4; i++) {
+      demoTimers.current.push(
+        window.setTimeout(() => {
+          setTaps((prev) => [...prev, performance.now()].slice(-8));
+        }, i * 500),
+      );
+    }
+    demoTimers.current.push(
+      window.setTimeout(() => {
+        setDemoRunning(false);
+        void audio?.close().catch(() => {});
+        demoNodes.current = null;
+      }, 4 * 500 + 80),
+    );
+  }
+  useEffect(() => () => demoTimers.current.forEach(clearTimeout), []);
 
   const n = taps.length;
   let readout = strings.tapToStart;
@@ -73,9 +132,30 @@ export function TapTempo({ strings }: { strings: UiStrings }) {
           {warn}
         </span>
       ) : null}
+      <button
+        type="button"
+        className="link-quiet"
+        data-shipsite-example=""
+        data-shipsite-example-credit={strings.tapExampleCredit}
+        title={strings.tapExampleCredit}
+        aria-label={`${strings.tapExampleCta}. ${strings.tapExampleCredit}`}
+        aria-describedby="tap-example-credit"
+        onClick={runExample}
+      >
+        {demoRunning ? strings.tapExampleRunning : strings.tapExampleCta}
+      </button>
       <button type="button" className="link-quiet" data-tap-reset onClick={() => setTaps([])}>
         {strings.tapReset}
       </button>
+      <a
+        id="tap-example-credit"
+        className="example-credit"
+        href="https://creativecommons.org/licenses/by/4.0/"
+        target="_blank"
+        rel="noreferrer noopener"
+      >
+        {strings.tapExampleCredit}
+      </a>
     </div>
   );
 }

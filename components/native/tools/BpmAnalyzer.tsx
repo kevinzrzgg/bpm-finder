@@ -1,4 +1,5 @@
 "use client";
+import { track } from "../../../lib/analytics";
 
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import type { ReactNode } from "react";
@@ -308,7 +309,32 @@ export function BpmAnalyzer({ strings, heading, tapStrip }: { strings: UiStrings
     [stopPlayback],
   );
 
+  // tool_job (Events): what the visitor did next after a finished analysis.
+  const jobRef = useRef<Record<string, string | number> | null>(null);
+  const jobDone = (next: string) => {
+    const job = jobRef.current;
+    if (!job) return;
+    jobRef.current = null;
+    track("tool_job", { ...job, next });
+  };
+  useEffect(() => {
+    const t = current;
+    if (!t?.result) return;
+    const started = startRef.current;
+    jobRef.current = {
+      tool: "bpm-analyzer",
+      dur_ms: started != null ? Math.round(performance.now() - started) : 0,
+      fmt: (t.name.split(".").pop() ?? "").toLowerCase(),
+      size: Math.round(t.size / 1024),
+    };
+  }, [current?.id, current?.status]);
+  useEffect(() => {
+    const leave = () => jobDone("leave");
+    window.addEventListener("pagehide", leave);
+    return () => window.removeEventListener("pagehide", leave);
+  }, []);
   const toggleMetronome = useCallback(() => {
+    jobDone("play");
     const track = current;
     if (!track?.result) return;
     if (playing) {
@@ -321,6 +347,7 @@ export function BpmAnalyzer({ strings, heading, tapStrip }: { strings: UiStrings
     if (cached) {
       const head = playheadRef.current;
       const offset = head >= cached.duration - 0.15 ? 0 : head;
+      setPlaying(true); // pressed state shows at once; startPlayback settles it
       void startPlayback(track, cached, offset, bpm);
     } else {
       setPlaying(true); // pressed while decoding; startPlayback settles it
@@ -493,6 +520,7 @@ export function BpmAnalyzer({ strings, heading, tapStrip }: { strings: UiStrings
   }, [tracks, runQueue]);
 
   const addFiles = useCallback((list: FileList | File[]) => {
+    jobDone("another");
     const incoming = Array.from(list);
     if (!incoming.length) return;
     const prev = tracksRef.current;
@@ -563,6 +591,7 @@ export function BpmAnalyzer({ strings, heading, tapStrip }: { strings: UiStrings
 
   const setOctave = useCallback(
     (oct: 0.5 | 1 | 2) => {
+      jobDone("adjust");
       const track = current;
       if (!track?.result) return;
       patchTrack(track.id, { octave: oct, candidate: null });
@@ -576,6 +605,7 @@ export function BpmAnalyzer({ strings, heading, tapStrip }: { strings: UiStrings
 
   const pickCandidate = useCallback(
     (value: number) => {
+      jobDone("adjust");
       const track = current;
       if (!track?.result) return;
       const already = track.candidate === value;
@@ -638,6 +668,7 @@ export function BpmAnalyzer({ strings, heading, tapStrip }: { strings: UiStrings
   }, []);
 
   const exportCsv = useCallback(() => {
+    jobDone("download");
     downloadBlob("bpm-finder-results.csv", csvText());
   }, [csvText, downloadBlob]);
 
@@ -700,13 +731,14 @@ export function BpmAnalyzer({ strings, heading, tapStrip }: { strings: UiStrings
   }, [addFiles, exampleLoading]);
 
   return (
-    <div
-      className="tool-card"
-      data-capability="bpm-analyzer"
-      data-operation="tool-spec"
-      data-state={state}
-      data-task-reason={state === "error" ? errorReason : undefined}
-    >
+    <div className="tool-card">
+      <div
+        className="tool-analyzer"
+        data-capability="bpm-analyzer"
+        data-operation="tool-spec"
+        data-state={state}
+        data-task-reason={state === "error" ? errorReason : undefined}
+      >
       {heading}
 
       <label
@@ -744,9 +776,17 @@ export function BpmAnalyzer({ strings, heading, tapStrip }: { strings: UiStrings
         </span>
         <strong>{strings.dropTitle}</strong>
         <small>{strings.dropFormats}</small>
-        <span className="btn btn-primary choose-file" data-jtbd-action="">
+        <button
+          type="button"
+          className="btn btn-primary choose-file"
+          data-jtbd-action=""
+          onClick={(e) => {
+            e.preventDefault();
+            inputRef.current?.click();
+          }}
+        >
           {strings.chooseFile}
-        </span>
+        </button>
       </label>
 
       <div className="example-row">
@@ -754,12 +794,15 @@ export function BpmAnalyzer({ strings, heading, tapStrip }: { strings: UiStrings
           type="button"
           className="link-quiet example-cta"
           data-shipsite-example=""
-          data-shipsite-example-credit={strings.exampleCredit}
+          data-shipsite-example-credit={strings.exampleCredit} aria-describedby="bpm-example-credit"
+          title={strings.exampleCredit}
+          aria-label={`${strings.exampleCta}. ${strings.exampleCredit}`}
           onClick={loadExample}
         >
           {exampleLoading ? strings.exampleLoading : strings.exampleCta}
         </button>
         <a
+          id="bpm-example-credit"
           className="example-credit"
           href="https://creativecommons.org/licenses/by/4.0/"
           target="_blank"
@@ -877,26 +920,48 @@ export function BpmAnalyzer({ strings, heading, tapStrip }: { strings: UiStrings
                     >
                       {strings.pillDouble}
                     </button>
+                </div>
+
+              <div className="tool-foot">
+                <div className="actions-inline">
+                  <button type="button" className="link-quiet" onClick={exportCsv}>
+                    {strings.exportCsv}
+                  </button>
+                  <span role="status" aria-live="polite" className="lbl">
+                    {copiedNote ?? ""}
+                  </span>
+                </div>
+                {/* Rarely used result controls, folded behind one toggle */}
+                <details className="more-options" data-more-options>
+                  <summary className="link-quiet">{strings.moreOptions}</summary>
+                  <div className="more-body">
                     {r.thirdCandidate != null ? (
                       <button
                         type="button"
                         className="pill"
                         data-candidate=""
-                        aria-pressed={current.candidate != null}
+                        data-selected={current.candidate != null}
+                        aria-current={current.candidate != null ? "true" : undefined}
                         onClick={() => pickCandidate(r.thirdCandidate!)}
                       >
                         {strings.alsoCandidate.replace("{bpm}", fmtBpm(r.thirdCandidate))}
                       </button>
                     ) : null}
-                  </div>
-                  {doneTracks.length > 1 ? (
-                    <p className="stage-line">
+                    <button type="button" className="link-quiet" onClick={copyResults}>
+                      {strings.copyResults}
+                    </button>
+                    <button type="button" className="link-quiet" onClick={exportBeatGrid}>
+                      {strings.exportBeatGrid}
+                    </button>
+                    {doneTracks.length > 1 ? (
                       <a className="link-quiet" href="/pricing/">
                         {strings.applyAllPro}
                       </a>
-                    </p>
-                  ) : null}
-                </div>
+                    ) : null}
+                  </div>
+                </details>
+              </div>
+              </div>
                 <div>
                   <span className="lbl">{strings.lblKeyCamelot}</span>
                   <div
@@ -978,23 +1043,6 @@ export function BpmAnalyzer({ strings, heading, tapStrip }: { strings: UiStrings
                 </div>
               </div>
 
-              <div className="tool-foot">
-                <div className="actions-inline">
-                  <button type="button" className="link-quiet" onClick={copyResults}>
-                    {strings.copyResults}
-                  </button>
-                  <button type="button" className="link-quiet" onClick={exportCsv}>
-                    {strings.exportCsv}
-                  </button>
-                  <button type="button" className="link-quiet" onClick={exportBeatGrid}>
-                    {strings.exportBeatGrid}
-                  </button>
-                  <span role="status" aria-live="polite" className="lbl">
-                    {copiedNote ?? ""}
-                  </span>
-                </div>
-              </div>
-
               {doneTracks.length > 1 ? (
                 <div className="data-table-wrap">
                   <table className="data-table">
@@ -1058,6 +1106,7 @@ export function BpmAnalyzer({ strings, heading, tapStrip }: { strings: UiStrings
         <p className="stage-hint">{strings.readoutHint}</p>
       </div>
 
+      </div>
       {tapStrip}
 
       <p className="engine-line">{countLabel ?? strings.engineLineShort}</p>
