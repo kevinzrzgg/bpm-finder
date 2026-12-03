@@ -1,0 +1,213 @@
+{
+  "title": "Pricing – BPM Finder Pro, $9/mo or $99 Once",
+  "description": "BPM Finder Pro adds a synced library and bulk octave fix. The analyzer stays free; Pro is $9 a month, $90 a year, or $99 once with nothing to renew.",
+  "h1": "BPM Finder Pro pricing",
+  "heroText": "Plans are for people who prep sets every week and want their library and fixes to follow them across devices. The analyzer itself needs no plan: the tool on the homepage runs free in your browser with no account, and everything on this page is optional workflow on top of it.",
+  "ctas": [
+    {
+      "label": "Start Pro monthly",
+      "href": "/pricing/",
+      "primary": true
+    },
+    {
+      "label": "Start Pro yearly",
+      "href": "/pricing/",
+      "primary": false
+    },
+    {
+      "label": "Buy Pro Lifetime",
+      "href": "/pricing/",
+      "primary": false
+    },
+    {
+      "label": "Try the free analyzer",
+      "href": "/",
+      "primary": false
+    }
+  ],
+  "sections": [
+    {
+      "id": "plans",
+      "title": "The plans",
+      "body": "Pick Pro monthly or yearly, or buy Pro Lifetime once and never think about renewal again. Secure checkout, cancel anytime; the refund terms are in the FAQ below.",
+      "items": [
+        {
+          "title": "Free",
+          "body": "For anyone with a file in hand who wants the reading. $0. No card, no account. Analyze as many files as you like: BPM, key and Camelot code, a batch queue with a results table and CSV export, confidence scores, tap tempo, and half-time or double-time previews corrected one track at a time."
+        },
+        {
+          "title": "Pro",
+          "body": "Most DJs choose Pro. $9 a month, or $7.50 a month on the yearly view, which saves 17% and bills $90 yearly. Up to 500 tracks sync to your library across all your devices, bulk octave fix halves or doubles every selected track in one go, up to 500 per batch, and your analysis settings are saved for the next batch. Priority email support."
+        },
+        {
+          "title": "Pro Lifetime",
+          "body": "For DJs who know this is part of every week and would rather not see a renewal again. $99 once, nothing recurring. Every Pro feature, with room for 1,000 synced tracks in your library and bulk octave fix for up to 500 tracks per batch."
+        }
+      ]
+    },
+    {
+      "id": "comparison",
+      "title": "What separates the plans",
+      "body": "The rows below are everything that differs between Free, Pro and Pro Lifetime.",
+      "table": {
+        "caption": "BPM Finder plans compared",
+        "columns": [
+          "Feature",
+          "Free",
+          "Pro",
+          "Pro Lifetime"
+        ],
+        "rows": [
+          {
+            "cells": [
+              "Synced library across devices",
+              "This device only",
+              "500 tracks",
+              "1,000 tracks"
+            ],
+            "status": "working",
+            "recordKey": "cmp-library",
+            "observedAt": "2026-12-02"
+          },
+          {
+            "cells": [
+              "Bulk octave fix",
+              "Preview, one track at a time",
+              "500 tracks per batch",
+              "500 tracks per batch"
+            ],
+            "status": "working",
+            "recordKey": "cmp-bulk",
+            "observedAt": "2026-12-02"
+          },
+          {
+            "cells": [
+              "Saved analysis settings",
+              "Not included",
+              "Included",
+              "Included"
+            ],
+            "status": "working",
+            "recordKey": "cmp-settings",
+            "observedAt": "2026-12-02"
+          },
+          {
+            "cells": [
+              "Support",
+              "Help pages",
+              "Priority email support",
+              "Priority email support"
+            ],
+            "status": "working",
+            "recordKey": "cmp-support",
+            "observedAt": "2026-12-02"
+          },
+          {
+            "cells": [
+              "Billing",
+              "$0",
+              "$9 a month or $90 a year",
+              "$99 once"
+            ],
+            "status": "working",
+            "recordKey": "cmp-billing",
+            "observedAt": "2026-12-02"
+          },
+          {
+            "cells": [
+              "Renewal",
+              "Never, nothing to renew",
+              "Monthly or yearly, cancel anytime",
+              "None, ever"
+            ],
+            "status": "working",
+            "recordKey": "cmp-renewal",
+            "observedAt": "2026-12-02"
+          }
+        ],
+        "lastCheckedAt": "2026-12-02"
+      }
+    },
+    {
+      "id": "faq",
+      "title": "Billing questions",
+      "body": "Answered plainly, with the [full terms](/terms/) and the [refund and cancellation policy](/refund-policy/) a link away."
+    }
+  ],
+  "faq": [
+    {
+      "question": "What can I pay with?",
+      "answer": "Checkout runs on Stripe and takes major cards, Apple Pay, Google Pay and Link. Recurring plans renew at the same price unless you cancel first; the one-time Lifetime purchase never renews."
+    },
+    {
+      "question": "Can I cancel Pro anytime?",
+      "answer": "Yes. Cancel whenever you like and Pro stays active until the end of the period you already paid for, with no further charge after that. The steps and the notice period are on the [refund and cancellation policy](/refund-policy/) page."
+    },
+    {
+      "question": "Can I get a refund?",
+      "answer": "Refunds follow the terms set out on the [refund policy](/refund-policy/) page. If a charge looks wrong, write through the [contact page](/contact/) with the date and amount, and it gets sorted from there."
+    },
+    {
+      "question": "Does the free tier expire?",
+      "answer": "No. The analyzer on the homepage runs in your browser with no account and no time limit, and nothing about detection changes on a paid plan."
+    },
+    {
+      "question": "Do I need Pro for beatmatching?",
+      "answer": "No. The readings you mix with, tempo and compatible key, come from the free analyzer on the homepage. Pro is about the work around the music: a synced library, bulk fixes and saved settings."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Product",
+        "name": "BPM Finder Pro",
+        "description": "Paid plans for BPM Finder: cross-device library sync, bulk octave fix and saved analysis settings.",
+        "offers": [
+          {
+            "@type": "Offer",
+            "name": "Pro",
+            "price": "9.00",
+            "priceCurrency": "USD",
+            "description": "Monthly plan: 500 synced tracks, bulk fix up to 500 per batch, priority email support."
+          },
+          {
+            "@type": "Offer",
+            "name": "Pro yearly",
+            "price": "90.00",
+            "priceCurrency": "USD",
+            "description": "Yearly plan, same entitlements as monthly Pro."
+          },
+          {
+            "@type": "Offer",
+            "name": "Pro Lifetime",
+            "price": "99.00",
+            "priceCurrency": "USD",
+            "description": "One-time purchase: 1,000 synced tracks, bulk fix up to 500 per batch, no renewal."
+          }
+        ]
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "Can I cancel Pro anytime?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes. Pro stays active until the end of the period already paid for, and no further charge is made."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "What can I pay with?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Checkout runs on Stripe and takes major cards, Apple Pay, Google Pay and Link."
+            }
+          }
+        ]
+      }
+    ]
+  }
+}

@@ -1,0 +1,44 @@
+{
+  "title": "Cookie & Storage Policy – BPM Finder",
+  "description": "BPM Finder sets no tracking cookies. Your browser keeps only local settings, and your mp3 and wav files never leave your device.",
+  "h1": "Cookie & Storage Policy",
+  "heroText": "What this site keeps in your browser, and what it deliberately does not.",
+  "ctas": [
+    {
+      "label": "Back to the tool",
+      "href": "/",
+      "primary": true
+    }
+  ],
+  "sections": [
+    {
+      "id": "no-tracking",
+      "title": "No tracking cookies",
+      "body": "BPM Finder sets no advertising or cross-site tracking cookies and carries no third-party ad scripts. There is no cookie banner because there is nothing to consent to beyond the local storage below."
+    },
+    {
+      "id": "local-storage",
+      "title": "Local storage we use",
+      "body": "Your browser's local storage remembers small preferences, such as your last used settings and whether you have seen a tip. This stays on your device. Clearing your browser's site data removes it, with no effect on your files."
+    },
+    {
+      "id": "files",
+      "title": "Your audio files",
+      "body": "When you analyze a track, the mp3 and wav file is read in your browser's memory and never sent to a server. When you close the tab, the copy in memory is gone. Pro's synced library stores only the analysis results you choose to save, not the audio itself."
+    },
+    {
+      "id": "payment-cookies",
+      "title": "Payments",
+      "body": "Checkout runs on Stripe's own pages, which set the cookies their fraud checks need. We do not control or read those cookies."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@type": "WebPage",
+    "name": "Cookie & Storage Policy",
+    "publisher": {
+      "@type": "Organization",
+      "name": "BPM Finder"
+    }
+  }
+}

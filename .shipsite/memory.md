@@ -1,0 +1,31 @@
+# Site memory
+
+<!-- site-memory/1 -->
+
+What this site's agents (the engineer, its repairs, the designer and the maker) decided and learned, so a mistake fixed once stays fixed.
+Every build, repair and design run reads it first. It is your file: edit, add or delete any line, and add sections of your own.
+One line per entry: `- date · what — why: reason (from where)`.
+An owner decision that relays your words reads `- date · intent — owner's words: "…" — examples, not rules: … — why: …`: your words kept verbatim, the intent in one sentence, and what you named only as an example.
+
+## Owner decisions
+_(none yet)_
+
+## Never do
+_(none yet)_
+
+## Product decisions
+- 2026-12-03 · Maker chose build: On / the analyzer tool surface (its [data-capability]) carries exactly one visible data-jtbd-action control: the start control beside what it starts (the file/d — why: The single blocker is a defect in the built page: the analyzer's tool surface on / renders two visible buttons with data-jtbd-action, so the platform's real-use run has an ambiguous start control. The tester confirms both tools work end to (from run_5f587e62-183-infra-qa)
+- 2026-12-03 · Maker chose build: On / the analyzer reads real full-length songs correctly and the platform's tap-tempo real-use run ends with a readout in Chromium and WebKit. 1) TEMPO ENGINE ( — why: All three blockers are defects in the built pages: the tempo detector misreads real songs (algorithm in the page code, the PRD promises the true BPM with candidates), and the tap-tempo real-use run reads the first [data-tool-output] on the (from run_125765d9-9af-infra-qa)
+- 2026-12-02 · Maker chose build: On / the launch loop works for a first-time visitor at 1440x900: (1) Tap Tempo shows the rolling-average BPM and tap count from the first few taps at ANY interv — why: QA run run_7181dcbb-d25-infra-qa blocked on five findings, all page-code defects on /: tap tempo hides its result for slow taps (also the cause of both real-use timeouts), the analyzer ships no marked example, and the after-run loop overflo (from run_7181dcbb-d25-infra-qa)
+- 2026-12-02 · Tap Tempo must display the rolling-average BPM and tap count from the first taps at any interval, including slow (≥2 s) taps; an implausible tempo may show with an honest warning but the pad must never sit silent on "Kee — why: QA run_7181dcbb-d25-infra-qa: 5 clicks at 3–16 s spacing produced no output ever, while ~440 ms clicks rendered "137 BPM · 4 taps"; the platform's own slow-tap scenario timed out at 270 s/263 s. A visitor tapping a slow song gets no number without this rule. (from run_7181dcbb-d25-infra-qa)
+
+## Open issues
+- 2026-12-02 · asset_plan 的 open-collection 照片槽在 build 阶段由图库搜索落地；本 run Pexels 可用而 Openverse 限流（HTTP 429），fallback 链兜底，勿把「图片未到」当丢图回退文案。 — why: 图片绘制通道（image drawing）本工作区不可用，所有照片只能来自图库搜索或站主上传。 (from run_a1b41c04-599-design)
+
+## Lessons
+- 2026-12-03 · A tool surface carries exactly one visible data-jtbd-action control, placed on the start control beside what it starts; the tap pad's is "tap", the analyzer's is its file/drop start. Two such buttons in one tool block th — why: run_5f587e62-183 blocked only on route-1:tool-duplicate-controls after every function passed end to end. (from run_5f587e62-183-infra-qa)
+- 2026-12-03 · The platform's real-use run starts a tool by clicking its primary: an element matching [data-jtbd-action] (or .capability-actions button.primary) inside the tool's [data-capability] surface. A tool surface with none of t — why: Tap-tempo real-use run timed out in three rounds while the pad rendered results; it passed once the pad carried data-jtbd-action and a single tap kept state idle. (from run_5f587e62-183)
+- 2026-12-02 · write_file refuses .cache/ paths (read_only): create scratch scripts with run_command (cat > .cache/x.mjs <<'EOF'). — why: Cost a turn writing the bpm trace script; .cache stays out of the repository either way. (from run_7181dcbb-d25)
+- 2026-12-02 · bpm-analyzer QA samples assert the exact printed BPM on click-train fixtures (drop-wav 120.0, half-time pill 60.0): keep the Theil–Sen robust period fit in refinePeriod. — why: Least-squares period fit biased +0.9% and printed 121.1/60.5; the robust fit passes both samples on real songs too (better period estimation, no fixture-specific hacks). (from run_7181dcbb-d25)
+- 2026-12-02 · Free-first launch: the free_first_entry_points check fails on `"action": "checkout"` inside content/*.json ctas too, not only on rendered data-shipsite-checkout anchors — neutralize both when sign-in/payments are unconne — why: Turn-1 fix removed only the PricingPage anchors; the failure came back next round until content/pricing.json ctas became plain links (cards already show "Checkout coming soon"). (from run_7181dcbb-d25)
+- 2026-12-02 · open-collection 资产槽的 asset_plan 条目须写 license "open-collection"（不是 CC0），且每条必须带 2-5 个英文词的 fallback_query，才能通过 design 门。 — why: 三轮 check_design 修正后确定的可行写法；照抄可省下一轮检查。 (from run_a1b41c04-599-design)

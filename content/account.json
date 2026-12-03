@@ -1,0 +1,63 @@
+{
+  "title": "Your Account – BPM Finder Pro",
+  "description": "Manage your BPM Finder Pro plan: sync up to 500 tracks per library, bulk-fix up to 500 per batch, export results as CSV, or cancel anytime.",
+  "h1": "Your BPM Finder Pro account",
+  "heroText": "Sign in to manage your synced library, your plan and your billing. Every analysis still runs in your browser; the account only keeps your results and settings in step across devices.",
+  "ctas": [
+    {
+      "label": "See Pro plans",
+      "href": "/pricing/",
+      "primary": true
+    },
+    {
+      "label": "Contact support",
+      "href": "/contact/",
+      "primary": false
+    }
+  ],
+  "sections": [
+    {
+      "id": "synced-library",
+      "title": "Your synced library",
+      "body": "Pro keeps up to 500 tracks per library in sync, each with its detected BPM, song key and Camelot code. Half tempo and double tempo candidates are stored beside every result, so a track you found works at half tempo for a slower set stays labeled that way. Results you saved on one device appear on the next."
+    },
+    {
+      "id": "bulk-fix",
+      "title": "Bulk fixing a batch",
+      "body": "Drop up to 500 tracks in one batch, and Pro fills in any missing or inconsistent tempo and key values across the library in one pass. Music production and DJ prep that means reading hundreds of files by hand becomes one waiting screen instead of a week of clicking."
+    },
+    {
+      "id": "csv-export",
+      "title": "Exporting your data",
+      "body": "Export the library as CSV: one row per track with its BPM, key, Camelot code and confidence score. The file opens in any spreadsheet, so you can sort your crate by key for harmonic mixing or hand it to collaborators who do not use the site."
+    },
+    {
+      "id": "billing",
+      "title": "Plan and billing",
+      "body": "This page shows your current plan, your renewal date and your payment history, and is where you cancel. Cancel any time; the plan runs to the end of the period you paid for, and the refund terms live on the refund policy page."
+    }
+  ],
+  "faq": [
+    {
+      "question": "Do I need an account to find a song's BPM and key?",
+      "answer": "No. The tools on the home page run free in your browser with nothing uploaded and nothing to sign up for. An account exists only to sync results and settings across devices on Pro."
+    },
+    {
+      "question": "What happens to my library when I cancel?",
+      "answer": "Your plan stays active until the paid period ends. After it ends, the results you saved stop syncing, and the free tools keep working as before. You can export everything as CSV before you cancel."
+    },
+    {
+      "question": "Where does my audio go when I use Pro?",
+      "answer": "Nowhere. Analysis runs on your device in the browser exactly as on the free tools. Only the numbers you choose to save, such as BPM and key, are stored with your account."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@type": "WebPage",
+    "name": "Your BPM Finder Pro account",
+    "publisher": {
+      "@type": "Organization",
+      "name": "BPM Finder"
+    }
+  }
+}
