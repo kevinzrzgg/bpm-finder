@@ -1111,3 +1111,6 @@ button:not(:disabled){cursor:pointer}
 .tool-analyzer[data-state="idle"] .readout{min-height:0;padding:14px 16px}
 .pill[aria-pressed=true],.pill[data-selected=true]{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
 .tool-analyzer[data-state="idle"] .readout .grid-lines{display:none}
+.tool-analyzer[data-state="idle"] .stage-hint{position:static;inset:auto;padding:0;margin:4px 0 0;text-align:left;line-height:1.5}
+
+.page-updated{margin:0 auto;padding:0 24px 8px;max-width:1120px;font-size:14px;line-height:1.5;color:var(--text-dim);text-align:right}

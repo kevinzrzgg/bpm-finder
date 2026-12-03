@@ -1,5 +1,5 @@
 import type { ReactNode } from "react";
-import type { PageContent } from "../../lib/content";
+import { formatUpdated, type PageContent } from "../../lib/content";
 import type { SiteConfig } from "../../lib/site-config";
 import { uiStringsFor, type UiStrings } from "../../lib/ui-strings";
 import { CopyText } from "../copy/CopyText";
@@ -316,6 +316,11 @@ export function HomePage({ content, config }: { content: PageContent; config: Si
           ) : null}
         </div>
         {content.sections.map(renderSection)}
+      {content.dateModified ? (
+        <p className="page-updated">
+          <time dateTime={content.dateModified}>{formatUpdated(content.dateModified)}</time>
+        </p>
+      ) : null}
       </main>
       <SiteFooter config={config} strings={strings} />
     </>
