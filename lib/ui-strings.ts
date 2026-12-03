@@ -37,6 +37,10 @@ const primaryStrings = {
   dropTitle: "Drop an audio file here",
   dropFormats: "mp3, wav, m4a, flac · up to 100 MB",
   chooseFile: "Choose file",
+  exampleCta: "Load the example track",
+  exampleLoading: "Loading example…",
+  exampleError: "The example could not load — check your connection and try again.",
+  exampleCredit: "Electrodoodle by Kevin MacLeod (incompetech.com), licensed under Creative Commons: By Attribution 4.0",
   readoutHint: "Your result lights up here — BPM, key, Camelot and confidence.",
   tapHint: "No file handy? The tap pad below counts your taps — Tap to start.",
   stageDecode: "Decoding audio",
@@ -91,6 +95,9 @@ const primaryStrings = {
   tapReset: "Reset taps",
   tapReadout: "{bpm} BPM · {n} taps",
   tapKeep: "Keep tapping…",
+  tapOnce: "1 tap — tap again for the BPM",
+  tapSlowWarn: " — slower than any playable tempo; keep tapping on the beat and the average settles.",
+  tapFastWarn: " — faster than any playable tempo; check that each tap is a new beat.",
 
   // Contact form
   contactName: "Your name",

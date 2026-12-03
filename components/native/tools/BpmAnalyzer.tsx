@@ -9,6 +9,11 @@ const MAX_FILES = 20;
 const MAX_BYTES = 100 * 1024 * 1024;
 const AUDIO_EXTS = ["mp3", "wav", "m4a", "flac", "aac", "ogg", "oga", "opus", "aif", "aiff", "webm"];
 const EVENTS_URL = "/api/_site/events";
+// Example track (data-shipsite-example): a real CC BY 4.0 track by Kevin
+// MacLeod, bundled under public/examples/ with the credit shown beside the
+// button as the license asks. It loads through the same queue and engine
+// as a dropped file.
+const EXAMPLE_URL = "/examples/kevin-macleod-electrodoodle.mp3";
 
 let sharedCtx: AudioContext | null = null;
 function getSharedContext(): AudioContext {
@@ -674,6 +679,26 @@ export function BpmAnalyzer({ strings, heading, tapStrip }: { strings: UiStrings
   const r = current?.result ?? null;
   const displayed = current ? displayBpm(current) : null;
 
+  // Example track control (data-shipsite-example): fetches the bundled
+  // example file and feeds it through the same queue as a dropped file.
+  const [exampleLoading, setExampleLoading] = useState(false);
+  const [exampleError, setExampleError] = useState(false);
+  const loadExample = useCallback(async () => {
+    if (exampleLoading) return;
+    setExampleLoading(true);
+    setExampleError(false);
+    try {
+      const res = await fetch(EXAMPLE_URL);
+      if (!res.ok) throw new Error(`example fetch failed: ${res.status}`);
+      const bytes = await res.arrayBuffer();
+      addFiles([new File([bytes], "kevin-macleod-electrodoodle.mp3", { type: "audio/mpeg" })]);
+    } catch {
+      setExampleError(true);
+    } finally {
+      setExampleLoading(false);
+    }
+  }, [addFiles, exampleLoading]);
+
   return (
     <div
       className="tool-card"
@@ -723,6 +748,31 @@ export function BpmAnalyzer({ strings, heading, tapStrip }: { strings: UiStrings
           {strings.chooseFile}
         </span>
       </label>
+
+      <div className="example-row">
+        <button
+          type="button"
+          className="link-quiet example-cta"
+          data-shipsite-example=""
+          data-shipsite-example-credit={strings.exampleCredit}
+          onClick={loadExample}
+        >
+          {exampleLoading ? strings.exampleLoading : strings.exampleCta}
+        </button>
+        <a
+          className="example-credit"
+          href="https://creativecommons.org/licenses/by/4.0/"
+          target="_blank"
+          rel="noreferrer noopener"
+        >
+          {strings.exampleCredit}
+        </a>
+        {exampleError ? (
+          <span className="example-error" role="status">
+            {strings.exampleError}
+          </span>
+        ) : null}
+      </div>
 
       <div className="readout" data-tool-output="" data-state={state} aria-live="off">
         <div className="grid-lines" aria-hidden="true">
