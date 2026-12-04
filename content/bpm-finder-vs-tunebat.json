@@ -56,7 +56,6 @@
       "table": {
         "caption": "BPM Finder vs Tunebat, read on 2026-12-02",
         "columns": [
-          "Row",
           "BPM Finder",
           "Tunebat"
         ],
@@ -64,45 +63,40 @@
         "rows": [
           {
             "cells": [
-              "Price of the analyzer",
-              "Free, no account",
-              "Limited free use; fuller features behind its Pro tier"
+              "Price of the analyzer: Free, no account",
+              "Price of the analyzer: Limited free use; fuller features behind its Pro tier"
             ],
             "observedAt": "2026-12-02",
             "sourceUrl": "https://tunebat.com/Info/Pricing"
           },
           {
             "cells": [
-              "Where the file is processed",
-              "In your browser; the file never leaves your device",
-              "On Tunebat’s servers"
+              "Where the file is processed: In your browser; the file never leaves your device",
+              "Where the file is processed: On Tunebat’s servers"
             ],
             "observedAt": "2026-12-02",
             "sourceUrl": "https://tunebat.com/Analyzer"
           },
           {
             "cells": [
-              "Catalogue lookup by song name",
-              "Not offered; we read files",
-              "Large searchable catalogue of analyzed tracks"
+              "Catalogue lookup by song name: Not offered; we read files",
+              "Catalogue lookup by song name: Large searchable catalogue of analyzed tracks"
             ],
             "observedAt": "2026-12-02",
             "sourceUrl": "https://tunebat.com/Analyzer"
           },
           {
             "cells": [
-              "Tempo, key and Camelot on the result",
-              "Yes, with a confidence score on the tempo and half/double candidates",
-              "Yes"
+              "Tempo, key and Camelot on the result: Yes, with a confidence score on the tempo and half/double candidates",
+              "Tempo, key and Camelot on the result: Yes"
             ],
             "observedAt": "2026-12-02",
             "sourceUrl": "https://tunebat.com/Analyzer"
           },
           {
             "cells": [
-              "CSV export of several results",
-              "Yes, free",
-              "Check Tunebat’s plan page for the current limit"
+              "CSV export of several results: Yes, free",
+              "CSV export of several results: Check Tunebat’s plan page for the current limit"
             ],
             "observedAt": "2026-12-02",
             "sourceUrl": "https://tunebat.com/Info/Pricing"
