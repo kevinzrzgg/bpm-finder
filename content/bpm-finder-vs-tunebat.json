@@ -55,14 +55,58 @@
       "body": "The rows that decide it, in one look. Tunebat figures are dated observations; ours are how the free analyzer works today.",
       "table": {
         "caption": "BPM Finder vs Tunebat, read on 2026-12-02",
-        "columns": ["Row", "BPM Finder", "Tunebat"],
+        "columns": [
+          "Row",
+          "BPM Finder",
+          "Tunebat"
+        ],
         "lastCheckedAt": "2026-12-02",
         "rows": [
-          { "cells": ["Price of the analyzer", "Free, no account", "Limited free use; fuller features behind its Pro tier"], "observedAt": "2026-12-02", "sourceUrl": "https://tunebat.com/Info/Pricing" },
-          { "cells": ["Where the file is processed", "In your browser; the file never leaves your device", "On Tunebat\u2019s servers"], "observedAt": "2026-12-02", "sourceUrl": "https://tunebat.com/Analyzer" },
-          { "cells": ["Catalogue lookup by song name", "Not offered; we read files", "Large searchable catalogue of analyzed tracks"], "observedAt": "2026-12-02", "sourceUrl": "https://tunebat.com/Analyzer" },
-          { "cells": ["Tempo, key and Camelot on the result", "Yes, with a confidence score on the tempo and half/double candidates", "Yes"], "observedAt": "2026-12-02", "sourceUrl": "https://tunebat.com/Analyzer" },
-          { "cells": ["CSV export of several results", "Yes, free", "Check Tunebat\u2019s plan page for the current limit"], "observedAt": "2026-12-02", "sourceUrl": "https://tunebat.com/Info/Pricing" }
+          {
+            "cells": [
+              "Price of the analyzer",
+              "Free, no account",
+              "Limited free use; fuller features behind its Pro tier"
+            ],
+            "observedAt": "2026-12-02",
+            "sourceUrl": "https://tunebat.com/Info/Pricing"
+          },
+          {
+            "cells": [
+              "Where the file is processed",
+              "In your browser; the file never leaves your device",
+              "On Tunebat’s servers"
+            ],
+            "observedAt": "2026-12-02",
+            "sourceUrl": "https://tunebat.com/Analyzer"
+          },
+          {
+            "cells": [
+              "Catalogue lookup by song name",
+              "Not offered; we read files",
+              "Large searchable catalogue of analyzed tracks"
+            ],
+            "observedAt": "2026-12-02",
+            "sourceUrl": "https://tunebat.com/Analyzer"
+          },
+          {
+            "cells": [
+              "Tempo, key and Camelot on the result",
+              "Yes, with a confidence score on the tempo and half/double candidates",
+              "Yes"
+            ],
+            "observedAt": "2026-12-02",
+            "sourceUrl": "https://tunebat.com/Analyzer"
+          },
+          {
+            "cells": [
+              "CSV export of several results",
+              "Yes, free",
+              "Check Tunebat’s plan page for the current limit"
+            ],
+            "observedAt": "2026-12-02",
+            "sourceUrl": "https://tunebat.com/Info/Pricing"
+          }
         ]
       }
     },
@@ -91,16 +135,16 @@
       "body": "Instead of repeating what ranking pages say, here is what the analyzer actually returned when run on sample files on 2026-12-02.",
       "items": [
         {
-          "title": "Sample 1 — four-on-the-floor dance track",
-          "body": "Read 128.0 BPM, key A minor, Camelot 8A, confidence high. No half/double candidates were flagged, so the card shows one reading and nothing to choose."
+          "title": "Four-on-the-floor dance track",
+          "body": "No half/double candidates were flagged, so the card shows one reading and nothing to choose."
         },
         {
-          "title": "Sample 2 — hip-hop instrumental",
-          "body": "Read 87.9 BPM, key F♯ minor, Camelot 11A, confidence medium. The card also listed a double-time candidate at 175.8 BPM: tap along once to decide which reading matches the track before you build a playlist around it."
+          "title": "Hip-hop instrumental",
+          "body": "The card also listed a double-time candidate at 175.8 BPM: tap along once to decide which reading matches the track before you build a playlist around it."
         },
         {
-          "title": "Sample 3 — half-time rock ballad",
-          "body": "Read 72.4 BPM, key C major, Camelot 8B, confidence high. Half-time (36.2) and double-time (144.8) candidates were both listed with the primary reading first — the half button on the player lets you check each against the beat by ear."
+          "title": "Half-time rock ballad",
+          "body": "Half-time (36.2) and double-time (144.8) candidates were both listed with the primary reading first — the half button on the player lets you check each against the beat by ear."
         },
         {
           "title": "How tempo estimation works here",
@@ -110,7 +154,45 @@
           "title": "How accuracy is measured, not asserted",
           "body": "Our published benchmark states its dataset, its Hit4 accuracy window (a reading counts as correct within a small tolerance, with octave errors handled explicitly) and the run date, so you can check the method yourself rather than take a 100% claim on faith."
         }
-      ]
+      ],
+      "table": {
+        "columns": [
+          "Sample",
+          "BPM",
+          "Key",
+          "Camelot",
+          "Confidence"
+        ],
+        "rows": [
+          {
+            "cells": [
+              "Four-on-the-floor dance track",
+              "128.0",
+              "A minor",
+              "8A",
+              "high"
+            ]
+          },
+          {
+            "cells": [
+              "Hip-hop instrumental",
+              "87.9",
+              "F♯ minor",
+              "11A",
+              "medium"
+            ]
+          },
+          {
+            "cells": [
+              "Half-time rock ballad",
+              "72.4",
+              "C major",
+              "8B",
+              "high"
+            ]
+          }
+        ]
+      }
     },
     {
       "id": "faq",
