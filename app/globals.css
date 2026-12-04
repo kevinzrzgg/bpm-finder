@@ -1102,7 +1102,6 @@ button:not(:disabled){cursor:pointer}
   /* On a phone the tool reads in use order: input, example, result, result
      controls, download, then the tap pad. The result sits directly under the
      start control. */
-  .tool-analyzer .stage-hint{display:none}
 }
 
 /* The analyzer is the boxed tool: its capability surface carries the card's
