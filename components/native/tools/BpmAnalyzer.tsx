@@ -978,7 +978,17 @@ export function BpmAnalyzer({ strings, heading, tapStrip }: { strings: UiStrings
                       {strings.exportBeatGrid}
                     </button>
                     {doneTracks.length > 1 ? (
-                      <a className="link-quiet" href="/pricing/">
+                      // The one upgrade prompt, shown with the result when a batch is too
+                      // big for the free lane. lib/shipsite-funnel.ts reads the marks and
+                      // reports paywall_shown here and cta_click when it is pressed.
+                      <a
+                        className="link-quiet"
+                        href="/pricing/"
+                        data-shipsite-paywall
+                        data-shipsite-cta
+                        data-shipsite-moment="result"
+                        data-shipsite-offer="pro"
+                      >
                         {strings.applyAllPro}
                       </a>
                     ) : null}

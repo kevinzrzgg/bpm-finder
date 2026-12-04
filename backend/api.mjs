@@ -15,7 +15,8 @@
 //   DEL  /api/library/:id            → { deleted: true }
 //   POST /api/_site/contact          → shipsite_contact_messages, { ok: true }
 //   GET  /api/_site/events?metric=x  → { count }; POST bumps the counter
-//   GET  /api/pay/plan               → { plans } per the pricing contract
+//   GET  /api/pay/status             → { keysBound, mode }
+//   GET  /api/pay/plan               → caller's plan, limits, plans per tier
 //   GET  /api/pay/checkout?plan=x    → 303 to Stripe (503 until keys land)
 //   GET  /api/pay/return             → verify session, 302 to the site
 //   POST /api/pay/webhook            → Stripe signature check, plan updates
@@ -63,37 +64,65 @@ function expiredStateCookie() {
 
 // ---- plans (pricing contract; /api/pay/plan answers these per tier) ----
 
+// Tier ids are the pricing contract's. The database stores a plan under its
+// older storage id (users.plan's CHECK constraint), so each tier names it.
+const FREE_LIMITS = Object.freeze({
+  synced_tracks_per_library: 0,
+  bulk_fix_tracks_per_batch: 1,
+  saved_analysis_settings: false,
+  priority_email_support: false,
+});
+
 const PLANS = [
-  { id: "free", label: "Free", price_usd: 0, billing: "none", library_limit: 0,
-    bulk_octave_fix: "preview, one track at a time", saved_settings: false, support: "help pages", renewal: "never, nothing to renew" },
-  { id: "pro_monthly", label: "Pro monthly", price_usd: 9, billing: "monthly", library_limit: 500,
-    bulk_octave_fix: "500 tracks per batch", saved_settings: true, support: "priority email", renewal: "monthly, cancel anytime" },
-  { id: "pro_annual", label: "Pro yearly", price_usd: 90, billing: "yearly", library_limit: 500,
-    bulk_octave_fix: "500 tracks per batch", saved_settings: true, support: "priority email", renewal: "yearly, cancel anytime" },
-  { id: "pro_lifetime", label: "Pro Lifetime", price_usd: 99, billing: "once", library_limit: 1000,
-    bulk_octave_fix: "500 tracks per batch", saved_settings: true, support: "priority email", renewal: "none, ever" },
+  { id: "free", label: "Free", storage: "free", price_usd: 0, billing: "none", price_var: "",
+    limits: FREE_LIMITS,
+    benefits: ["Unlimited local analysis", "Batch queue and CSV export", "Confidence and half/double-time candidates", "Tap tempo"] },
+  { id: "pro", label: "Pro", storage: "pro_monthly", price_usd: 9, billing: "monthly", price_var: "STRIPE_PRICE_PRO",
+    limits: { synced_tracks_per_library: 500, bulk_fix_tracks_per_batch: 500, saved_analysis_settings: true, priority_email_support: true },
+    benefits: ["Everything in Free", "Cross-device library sync, up to 500 tracks", "Bulk octave fix: select every double-time track and halve them all at once", "Saved analysis settings applied to every new batch", "Priority email support"] },
+  { id: "pro-annual", label: "Pro yearly", storage: "pro_annual", price_usd: 90, billing: "yearly", price_var: "STRIPE_PRICE_PRO_ANNUAL",
+    limits: { synced_tracks_per_library: 500, bulk_fix_tracks_per_batch: 500, saved_analysis_settings: true, priority_email_support: true },
+    benefits: ["Everything in Pro, billed once a year"] },
+  { id: "pro-lifetime", label: "Pro Lifetime", storage: "pro_lifetime", price_usd: 99, billing: "once", price_var: "STRIPE_PRICE_PRO_LIFETIME",
+    limits: { synced_tracks_per_library: 1000, bulk_fix_tracks_per_batch: 500, saved_analysis_settings: true, priority_email_support: true },
+    benefits: ["One payment, Pro for good — no renewal, ever", "Library sync up to 1000 tracks", "Bulk octave fix and saved settings, like Pro"] },
 ];
 
+// The checkout link's ?plan= takes a tier id; the older storage ids still work.
 const CHECKOUT_PLAN_IDS = new Map([
-  ["pro", "pro_monthly"],
-  ["pro_monthly", "pro_monthly"],
-  ["pro-annual", "pro_annual"],
-  ["pro_annual", "pro_annual"],
-  ["pro-lifetime", "pro_lifetime"],
-  ["pro_lifetime", "pro_lifetime"],
+  ...PLANS.map((p) => [p.id, p.id]),
+  ...PLANS.map((p) => [p.storage, p.id]),
 ]);
 
-function planLimit(plan) {
-  const found = PLANS.find((p) => p.id === plan);
-  return found ? found.library_limit : 0;
+const planByTier = (tier) => PLANS.find((p) => p.id === tier) ?? null;
+const planByStorage = (storage) => PLANS.find((p) => p.storage === storage) ?? PLANS[0];
+const tierOfStorage = (storage) => planByStorage(storage).id;
+
+function planLimit(storage) {
+  return planByStorage(storage).limits.synced_tracks_per_library;
 }
 
 function googleReady(env) {
   return Boolean(env.GOOGLE_CLIENT_ID && env.GOOGLE_CLIENT_SECRET);
 }
 
+// The Worker picks its key by the environment it runs in, never by the keys it
+// finds: production charges with the live key, the preview with the test one.
+function payKey(env) {
+  const name = env.SHIPSITE_ENVIRONMENT === "production" ? "PAYMENT_SECRET_KEY" : "PAYMENT_TEST_SECRET_KEY";
+  return String(env[name] ?? "").trim();
+}
+
+function payMode(env) {
+  return /^r?[sk]_live_/.test(payKey(env)) ? "live" : "test";
+}
+
 function payEnabled(env) {
-  return String(env.PAYMENT_PROVIDER ?? "").trim().toLowerCase() === "stripe" && Boolean(env.PAYMENT_SECRET_KEY);
+  return String(env.PAYMENT_PROVIDER ?? "").trim().toLowerCase() === "stripe" && payKey(env).length > 0;
+}
+
+function payPriceId(env, plan) {
+  return plan.price_var ? String(env[plan.price_var] ?? "").trim() : "";
 }
 
 // ---- sessions ----
@@ -118,7 +147,7 @@ const trkId = () => `trk_${hexId(16)}`;
 const msgId = () => `msg_${hexId(16)}`;
 
 function safeReturnTo(value) {
-  if (!value || !value.startsWith("/") || value.startsWith("//")) return "/account/";
+  if (!value || !value.startsWith("/") || value.startsWith("//")) return "/";
   return value;
 }
 
@@ -182,13 +211,13 @@ async function authMe(request, env) {
   if (!rateLimit(`me:${ip}`, 60, 60_000)) return json({ error: "rate_limited" }, 429);
   const user = await userFromRequest(env, request);
   if (!user) return json({ signed_in: false, email: null, plan: "free" });
-  return json({ signed_in: true, email: user.email, plan: user.plan });
+  return json({ signed_in: true, email: user.email, plan: tierOfStorage(user.plan) });
 }
 
 async function authStart(request, env, url) {
   const isBrowser = (request.headers.get("accept") ?? "").includes("text/html");
   if (!googleReady(env)) {
-    const back = new URL("/account/", url.origin);
+    const back = new URL("/", url.origin);
     back.searchParams.set("signin", "unavailable");
     return isBrowser ? redirect(back.toString(), 302) : json({ error: "google_auth_not_configured" }, 409);
   }
@@ -214,7 +243,7 @@ async function authStart(request, env, url) {
 
 async function authCallback(request, env, url) {
   const isBrowser = (request.headers.get("accept") ?? "").includes("text/html");
-  const back = new URL("/account/", url.origin);
+  const back = new URL("/", url.origin);
   if (!googleReady(env)) {
     back.searchParams.set("signin", "unavailable");
     return isBrowser ? redirect(back.toString(), 302) : json({ error: "google_auth_not_configured" }, 409);
@@ -288,7 +317,7 @@ async function authSignout(request, env, url, method) {
   if (method === "GET") {
     return new Response(null, {
       status: 302,
-      headers: { Location: new URL("/account/", url.origin).toString(), "Set-Cookie": expiredSessionCookie(), "Cache-Control": "no-store" },
+      headers: { Location: new URL("/", url.origin).toString(), "Set-Cookie": expiredSessionCookie(), "Cache-Control": "no-store" },
     });
   }
   return json({ ok: true }, 200, { "Set-Cookie": expiredSessionCookie() });
@@ -309,7 +338,7 @@ async function libraryGet(request, env) {
     `SELECT id, filename, bpm, octave, "key" AS key, camelot, confidence, first_beat_offset, updated_at
      FROM library_tracks WHERE user_id = ?1 ORDER BY updated_at DESC, id DESC LIMIT 2000`,
   ).bind(user.id).all();
-  return json({ tracks: result.results ?? [], limit: planLimit(user.plan), plan: user.plan });
+  return json({ tracks: result.results ?? [], limit: planLimit(user.plan), plan: tierOfStorage(user.plan) });
 }
 
 async function libraryPost(request, env) {
@@ -424,7 +453,21 @@ async function ensureEventTables(env) {
   await env.DB.prepare(
     `CREATE TABLE IF NOT EXISTS shipsite_event_log (id INTEGER PRIMARY KEY AUTOINCREMENT, metric TEXT NOT NULL, props TEXT, created_at TEXT NOT NULL DEFAULT (datetime('now')))`,
   ).run();
+  await env.DB.prepare(
+    `CREATE TABLE IF NOT EXISTS shipsite_funnel_events (id TEXT PRIMARY KEY, name TEXT NOT NULL, props TEXT, created_at TEXT NOT NULL)`,
+  ).run();
   eventTablesReady = true;
+}
+
+// A checkout, purchase, cancellation or refund event: once per order, with its
+// own evs_ id, written by the Worker alone (never by a page).
+async function recordPayEvent(env, name, props) {
+  if (!env.DB) return;
+  await ensureEventTables(env);
+  await env.DB.prepare(`INSERT INTO shipsite_funnel_events (id, name, props, created_at) VALUES (?1, ?2, ?3, ?4)`)
+    .bind(`evs_${hexId(16)}`, name, JSON.stringify({ ...(props ?? {}), test: payMode(env) === "test" }), new Date().toISOString())
+    .run();
+  await recordEvent(env, name, props);
 }
 
 async function events(request, env, url, method) {
@@ -439,11 +482,14 @@ async function events(request, env, url, method) {
   let body = {};
   try { body = await request.json(); } catch { body = {}; }
   const isEvent = body?.type === "task" || body?.type === "event";
-  const raw = isEvent ? String(body?.event ?? "task") : (typeof body?.metric === "string" ? body.metric : String(body?.type ?? "event"));
-  const metric = sanitizeMetric(raw);
+  const candidates = isEvent
+    ? [String(body?.event ?? "task")]
+    : [body?.metric, body?.name, body?.type].filter((v) => typeof v === "string").map(String);
+  if (!candidates.length) candidates.push("event");
+  const metric = sanitizeMetric(candidates[0]);
   if (!metric) return json({ error: "invalid_metric" }, 400);
-  // The four checkout events are the payment webhook's to record, with its own amounts.
-  if (isEvent && /^(checkout_started|checkout_completed|plan_purchased|plan_cancelled)$/.test(metric)) {
+  // The checkout and purchase events are the payment flow's to record, with its own amounts.
+  if (candidates.some((c) => /^checkout_(started|completed)$|^plan_(purchased|cancelled)$|^purchase$|^refund$/.test(sanitizeMetric(c) ?? ""))) {
     return json({ error: "checkout_events_come_from_the_webhook" }, 400);
   }
   if (isEvent && typeof body?.props?.path === "string") {
@@ -456,73 +502,152 @@ async function events(request, env, url, method) {
 
 // ---- pay ----
 
-function payPlan(env) {
-  return json({ plans: PLANS, checkout_available: payEnabled(env) });
+function payStatus(env) {
+  return json({ keysBound: payEnabled(env), mode: payMode(env) });
+}
+
+async function libraryUsed(env, userId) {
+  if (!env.DB || !userId) return 0;
+  const row = await env.DB.prepare(`SELECT COUNT(*) AS n FROM library_tracks WHERE user_id = ?1`).bind(userId).first();
+  return Number(row?.n ?? 0);
+}
+
+function plansAnswer() {
+  return Object.fromEntries(PLANS.map((p) => [p.id, {
+    label: p.label, price_usd: p.price_usd, billing: p.billing, limits: p.limits, benefits: p.benefits,
+  }]));
+}
+
+// Every caller gets the limits of their own plan, the free one included, and
+// the numbers the Worker enforces for each tier under "plans".
+async function payPlan(request, env, url) {
+  const sessionId = (url.searchParams.get("session_id") ?? "").trim();
+  const user = await userFromRequest(env, request);
+  const plan = user ? planByStorage(user.plan) : PLANS[0];
+  const paid = plan.id !== "free";
+  const used = { synced_tracks_per_library: await libraryUsed(env, user?.id) };
+  const remaining = { synced_tracks_per_library: paid ? Math.max(0, plan.limits.synced_tracks_per_library - used.synced_tracks_per_library) : 0 };
+  let checkout = null;
+  if (sessionId && payEnabled(env)) {
+    const granted = await grantFromSession(env, sessionId);
+    checkout = granted ? { status: "paid", plan: granted.plan.id } : { status: "unknown" };
+  }
+  return json({
+    paid, plan: plan.id, email: user ? user.email : null, limits: plan.limits, used, remaining,
+    plans: plansAnswer(), checkout_available: payEnabled(env), checkout,
+  });
+}
+
+function safeTag(value) {
+  const v = String(value ?? "");
+  return /^[a-z0-9][a-z0-9_.-]{0,39}$/.test(v) ? v : "";
 }
 
 // A visitor who opens a checkout link lands on a readable page, never raw JSON.
 function payHtmlPage(title, message, status) {
-  const esc = (s) => String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;");
+  const esc = (x) => String(x).replace(/&/g, "&amp;").replace(/</g, "&lt;");
   return new Response(
     `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${esc(title)} – BPM Finder</title><style>body{margin:0;min-height:100vh;display:grid;place-items:center;background:#0e1512;color:#e8f2e4;font:16px/1.55 system-ui,-apple-system,sans-serif}main{max-width:32rem;padding:2.5rem}h1{font-size:1.35rem;margin:0 0 .6rem}p{margin:.4rem 0;color:#b9c9bd}a{color:#d9f24d}</style></head><body><main><h1>${esc(title)}</h1><p>${esc(message)}</p><p><a href="/pricing/">Back to pricing</a> · <a href="/">Open the analyzer</a> · <a href="/contact/">Contact us</a></p></main></body></html>`,
-    { status, headers: { "content-type": "text/html; charset=utf-8" } },
+    { status, headers: { "content-type": "text/html; charset=utf-8", "cache-control": "no-store" } },
   );
 }
 
+async function stripe(path, key, form) {
+  return fetch(`https://api.stripe.com/v1/${path}`, {
+    method: "POST",
+    headers: { authorization: `Bearer ${key}`, "content-type": "application/x-www-form-urlencoded" },
+    body: form,
+  });
+}
+
 async function payCheckout(request, env, url) {
-  if (!payEnabled(env)) return payHtmlPage("Checkout isn't connected yet", "Card payments for BPM Finder Pro are still being switched on, so this checkout isn't live yet. Nothing was charged, and the analyzer itself stays free.", 503);
+  if (!payEnabled(env)) {
+    return payHtmlPage("Checkout isn't connected yet", "Card payments for BPM Finder Pro are still being switched on, so this checkout isn't live yet. Nothing was charged, and the analyzer itself stays free.", 503);
+  }
   const tier = CHECKOUT_PLAN_IDS.get((url.searchParams.get("plan") ?? "").trim());
-  const plan = PLANS.find((p) => p.id === tier);
+  const plan = planByTier(tier);
   if (!plan || plan.id === "free") return payHtmlPage("That plan link doesn't exist", "The checkout link you followed doesn't match a plan. Head back to pricing and pick a plan there.", 400);
+  const priceId = payPriceId(env, plan);
+  if (!priceId) {
+    return payHtmlPage("Checkout isn't connected yet", "Card payments for BPM Finder Pro are still being switched on, so this checkout isn't live yet. Nothing was charged, and the analyzer itself stays free.", 503);
+  }
   const lifetime = plan.billing === "once";
+  const ref = (url.searchParams.get("sfr") ?? "").trim();
+  const tag = (name) => safeTag(url.searchParams.get(name));
+  const moment = tag("moment");
+  const meta = {
+    shipsite_project_id: String(env.SHIPSITE_PROJECT_ID ?? ""),
+    shipsite_tier_id: plan.id,
+    shipsite_plan: plan.id,
+    ...(env.SHIPSITE_ENVIRONMENT === "production" ? {} : { shipsite_env: "preview" }),
+  };
+  if (/^[0-9a-f]{16}$/.test(ref)) meta.shipsite_ref = ref;
+  if (tag("offer")) meta.shipsite_offer = tag("offer");
+  if (tag("variant")) meta.shipsite_variant = tag("variant");
+  if (moment) meta.shipsite_moment = moment;
+
   const form = new URLSearchParams();
   form.set("mode", lifetime ? "payment" : "subscription");
   form.set("success_url", `${url.origin}/api/pay/return?session_id={CHECKOUT_SESSION_ID}`);
   form.set("cancel_url", `${url.origin}/pricing/?cancelled=1`);
   form.set("line_items[0][quantity]", "1");
-  form.set("line_items[0][price_data][currency]", "usd");
-  form.set("line_items[0][price_data][unit_amount]", String(plan.price_usd * 100));
-  form.set("line_items[0][price_data][product_data][name]", `BPM Finder ${plan.label}`);
-  if (!lifetime) form.set("line_items[0][price_data][recurring][interval]", plan.billing === "yearly" ? "year" : "month");
-  form.set("metadata[shipsite_project_id]", String(env.SHIPSITE_PROJECT_ID ?? ""));
-  form.set("metadata[shipsite_tier_id]", plan.id);
+  form.set("line_items[0][price]", priceId);
+  if (!lifetime) form.set("subscription_data[metadata][shipsite_tier_id]", plan.id);
+  for (const [k, v] of Object.entries(meta)) form.set(`metadata[${k}]`, v);
   const user = await userFromRequest(env, request);
+  // A signed-out visitor is signed in first and lands back on this same
+  // checkout with no second press (owner-accounts.md, checkout).
+  if (!user?.id) {
+    const back = `/api/pay/checkout?plan=${encodeURIComponent(plan.id)}${ref ? `&sfr=${ref}` : ""}`;
+    return Response.redirect(`${url.origin}/api/auth/google/start?returnTo=${encodeURIComponent(back)}`, 302);
+  }
   if (user?.email) form.set("customer_email", user.email);
-  const res = await fetch("https://api.stripe.com/v1/checkout/sessions", {
-    method: "POST",
-    headers: { authorization: `Bearer ${env.PAYMENT_SECRET_KEY}`, "content-type": "application/x-www-form-urlencoded" },
-    body: form,
-  });
+  if (user?.id) form.set("client_reference_id", user.id);
+  const res = await stripe("checkout/sessions", payKey(env), form);
   const data = await res.json().catch(() => ({}));
-  if (!res.ok || !data?.url) return json({ error: "checkout_failed" }, 502);
+  if (!res.ok || !data?.url) {
+    console.error(`checkout-failed:${data?.error?.code ?? res.status}`);
+    return payHtmlPage("The checkout could not start", "Stripe did not open the payment page just now. Nothing was charged. Try the plan's button again in a moment, or write to us through the contact page.", 502);
+  }
+  await recordPayEvent(env, "checkout_started", { plan_id: plan.id, offer_id: meta.shipsite_offer ?? null, variant: meta.shipsite_variant ?? null, moment: moment || null, ref: ref || null, session_id: data.id });
   return redirect(data.url, 303);
 }
 
-async function setPlan(env, email, planId, processorRef, status) {
+async function setPlan(env, email, plan, processorRef, status) {
   if (!env.DB) return;
-  await env.DB.prepare(`UPDATE users SET plan = ?1 WHERE email = ?2`).bind(planId, email).run();
+  await env.DB.prepare(`UPDATE users SET plan = ?1 WHERE email = ?2`).bind(plan.storage, email).run();
   await env.DB.prepare(
     `INSERT INTO subscriptions (user_id, processor_ref, plan, status, updated_at)
      SELECT id, ?2, ?3, ?4, datetime('now') FROM users WHERE email = ?1
      ON CONFLICT(user_id) DO UPDATE SET processor_ref = excluded.processor_ref, plan = excluded.plan, status = excluded.status, updated_at = datetime('now')`,
-  ).bind(email, processorRef, planId, status).run();
+  ).bind(email, processorRef, plan.storage, status).run();
+}
+
+async function readSession(env, sessionId) {
+  const res = await fetch(`https://api.stripe.com/v1/checkout/sessions/${encodeURIComponent(sessionId)}`, {
+    headers: { authorization: `Bearer ${payKey(env)}` },
+  });
+  if (!res.ok) return null;
+  const session = await res.json().catch(() => null);
+  if (!session || !(session.payment_status === "paid" || session.status === "complete")) return null;
+  const plan = planByTier(session?.metadata?.shipsite_tier_id ?? session?.metadata?.shipsite_plan);
+  const email = session?.customer_details?.email ?? session?.customer_email;
+  if (!plan || plan.id === "free" || !email) return null;
+  await setPlan(env, email, plan, String(session.id ?? "checkout"), "active");
+  return { plan, session, email };
+}
+
+async function grantFromSession(env, sessionId) {
+  try { return await readSession(env, sessionId); } catch { return null; }
 }
 
 async function payReturn(request, env, url) {
   if (!payEnabled(env)) return redirect(`${url.origin}/pricing/`, 302);
   const sessionId = url.searchParams.get("session_id");
   if (!sessionId) return redirect(`${url.origin}/pricing/?checkout=error`, 302);
-  const res = await fetch(`https://api.stripe.com/v1/checkout/sessions/${encodeURIComponent(sessionId)}`, {
-    headers: { authorization: `Bearer ${env.PAYMENT_SECRET_KEY}` },
-  });
-  if (!res.ok) return redirect(`${url.origin}/pricing/?checkout=error`, 302);
-  const session = await res.json().catch(() => ({}));
-  const paid = session?.payment_status === "paid" || session?.status === "complete";
-  if (!paid) return redirect(`${url.origin}/pricing/?cancelled=1`, 302);
-  const plan = PLANS.find((p) => p.id === session?.metadata?.shipsite_tier_id);
-  const email = session?.customer_details?.email ?? session?.customer_email;
-  if (plan && email) await setPlan(env, email, plan.id, String(session.id ?? "checkout"), "active");
-  return redirect(`${url.origin}/account/?paid=1`, 302);
+  const granted = await grantFromSession(env, sessionId);
+  if (!granted) return redirect(`${url.origin}/pricing/?cancelled=1`, 302);
+  return redirect(`${url.origin}/pricing/?paid=1&plan=${encodeURIComponent(granted.plan.id)}`, 302);
 }
 
 async function payWebhook(request, env) {
@@ -546,47 +671,62 @@ async function payWebhook(request, env) {
   try { event = JSON.parse(payload); } catch { return json({ error: "invalid_payload" }, 400); }
   const type = event?.type ?? "";
   const obj = event?.data?.object ?? {};
+  const meta = obj?.metadata ?? obj?.subscription?.metadata ?? {};
+  const plan = planByTier(meta.shipsite_tier_id ?? meta.shipsite_plan);
+  const amount = typeof obj?.amount_total === "number" ? obj.amount_total / 100 : null;
   if (type === "checkout.session.completed" || type === "checkout.session.async_payment_succeeded") {
-    const plan = PLANS.find((p) => p.id === obj?.metadata?.shipsite_tier_id);
     const email = obj?.customer_details?.email ?? obj?.customer_email;
     if (plan && obj?.payment_status === "paid" && email) {
-      await setPlan(env, email, plan.id, String(obj.id ?? "checkout"), "active");
-      await recordEvent(env, "purchase", { tier: plan.id, amount_usd: typeof obj.amount_total === "number" ? obj.amount_total / 100 : null });
+      await setPlan(env, email, plan, String(obj.id ?? "checkout"), "active");
+      const props = { plan_id: plan.id, plan: plan.id, amount_usd: amount, offer: meta.shipsite_offer ?? undefined, moment: meta.shipsite_moment ?? undefined, ref: meta.shipsite_ref ?? undefined, session_id: obj.id ?? null };
+      await recordPayEvent(env, "checkout_completed", props);
+      await recordPayEvent(env, "purchase", props);
     }
   } else if (type === "customer.subscription.deleted") {
+    const ref = String(obj?.id ?? "");
     if (env.DB) {
-      await env.DB.prepare(`UPDATE subscriptions SET status = 'canceled', updated_at = datetime('now') WHERE processor_ref = ?1`)
-        .bind(String(obj?.id ?? "")).run();
-      const row = await env.DB.prepare(`SELECT user_id FROM subscriptions WHERE processor_ref = ?1`).bind(String(obj?.id ?? "")).first();
+      await env.DB.prepare(`UPDATE subscriptions SET status = 'canceled', updated_at = datetime('now') WHERE processor_ref = ?1`).bind(ref).run();
+      const row = await env.DB.prepare(`SELECT user_id FROM subscriptions WHERE processor_ref = ?1`).bind(ref).first();
       if (row?.user_id) await env.DB.prepare(`UPDATE users SET plan = 'free' WHERE id = ?1`).bind(row.user_id).run();
     }
+    if (plan || ref) await recordPayEvent(env, "plan_cancelled", { plan_id: plan ? plan.id : null, subscription_id: ref });
   } else if (type === "charge.refunded") {
     const email = obj?.customer_email ?? obj?.receipt_email;
     if (email && env.DB) await env.DB.prepare(`UPDATE users SET plan = 'free' WHERE email = ?1`).bind(email).run();
-    await recordEvent(env, "refund", { amount_usd: typeof obj?.amount_refunded === "number" ? obj.amount_refunded / 100 : null });
+    const refunded = typeof obj?.amount_refunded === "number" ? obj.amount_refunded / 100 : null;
+    await recordPayEvent(env, "refund", { amount_usd: refunded, plan_id: plan ? plan.id : null });
   }
   return json({ received: true });
 }
 
+function isBrowser(request) {
+  return (request.headers.get("accept") ?? "").includes("text/html");
+}
+
 async function payPortal(request, env, url) {
-  if (!payEnabled(env)) return payHtmlPage("The account portal isn't connected yet", "Subscription management is still being switched on. Nothing was charged, and your plan is unaffected. Write to us through the contact page if you need help with a plan.", 503);
+  const signIn = new URL("/api/auth/google/start", url.origin);
+  signIn.searchParams.set("returnTo", "/pricing/");
   const user = await userFromRequest(env, request);
-  if (!user) return json({ error: "not_signed_in" }, 401);
+  if (!user) return isBrowser(request) ? redirect(signIn.toString(), 302) : json({ error: "not_signed_in" }, 401);
+  if (!payEnabled(env)) {
+    return payHtmlPage("The account portal isn't connected yet", "Subscription management is still being switched on. Nothing was charged, and your plan is unaffected. Write to us through the contact page if you need help with a plan.", 503);
+  }
   if (!env.DB) return json({ error: "storage_unavailable" }, 503);
   const sub = await env.DB.prepare(`SELECT processor_ref FROM subscriptions WHERE user_id = ?1`).bind(user.id).first();
-  if (!sub?.processor_ref) return json({ error: "no_subscription" }, 404);
+  if (!sub?.processor_ref) {
+    return isBrowser(request)
+      ? redirect(`${url.origin}/pricing/?portal=none`, 302)
+      : json({ error: "no_subscription" }, 404);
+  }
   const subRes = await fetch(`https://api.stripe.com/v1/subscriptions/${encodeURIComponent(sub.processor_ref)}`, {
-    headers: { authorization: `Bearer ${env.PAYMENT_SECRET_KEY}` },
+    headers: { authorization: `Bearer ${payKey(env)}` },
   });
   const subData = await subRes.json().catch(() => ({}));
-  const customer = subData?.customer;
+  const customer = typeof subData?.customer === "string" ? subData.customer : subData?.customer?.id;
   if (!customer) return json({ error: "no_subscription" }, 404);
-  const form = new URLSearchParams({ customer, return_url: `${url.origin}/account/` });
-  const res = await fetch("https://api.stripe.com/v1/billing_portal/sessions", {
-    method: "POST",
-    headers: { authorization: `Bearer ${env.PAYMENT_SECRET_KEY}`, "content-type": "application/x-www-form-urlencoded" },
-    body: form,
-  });
+  const form = new URLSearchParams({ customer, return_url: `${url.origin}/pricing/` });
+  if (env.STRIPE_PORTAL_CONFIG_ID) form.set("configuration", String(env.STRIPE_PORTAL_CONFIG_ID));
+  const res = await stripe("billing_portal/sessions", payKey(env), form);
   const data = await res.json().catch(() => ({}));
   if (!res.ok || !data?.url) return json({ error: "portal_failed" }, 502);
   return redirect(data.url, 303);
@@ -612,7 +752,8 @@ async function route(request, env, url) {
   if (path === "/api/_site/contact") return json({ error: "method_not_allowed" }, 405);
   if (path === "/api/_site/events" && (method === "GET" || method === "POST")) return events(request, env, url, method);
 
-  if (path === "/api/pay/plan" && method === "GET") return payPlan(env);
+  if (path === "/api/pay/status" && method === "GET") return payStatus(env);
+  if (path === "/api/pay/plan" && method === "GET") return payPlan(request, env, url);
   if (path === "/api/pay/checkout" && method === "GET") return payCheckout(request, env, url);
   if (path === "/api/pay/return" && method === "GET") return payReturn(request, env, url);
   if (path === "/api/pay/webhook" && method === "POST") return payWebhook(request, env);

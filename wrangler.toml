@@ -43,9 +43,13 @@ SHIPSITE_PROJECT_ID = "prj_b4cbddc3-7bb"
 NEXT_PUBLIC_SITE_URL = "https://prj-b4cbddc3-7bb-bpm-finder.shipsite-preview.dev"
 SHIPSITE_ENVIRONMENT = "preview"
 CONTACT_MAIL_TO = "kevinzrzgg@gmail.com"
-
-# Every message from the contact form is forwarded to the owner (verified
-# destination of the hello@ routing rule).
+# Stripe test-mode prices and portal for the three Pro tiers (products tagged
+# shipsite_project_id / shipsite_tier_id). Production sets its live ones.
+STRIPE_PRICE_PRO = "price_1UixvrRw4ltPabwsiht5k3xZ"
+STRIPE_PRICE_PRO_ANNUAL = "price_1UixvsRw4ltPabwstLz0bA5K"
+STRIPE_PRICE_PRO_LIFETIME = "price_1UixvsRw4ltPabwsQUU6JJAI"
+STRIPE_PORTAL_CONFIG_ID = "bpc_1UizApRw4ltPabwsDhgBemmR"
+# CONTACT_MAIL_TO is forwarded to the owner (verified destination of the hello@ routing rule).
 [[env.preview.send_email]]
 name = "SEND_EMAIL"
 

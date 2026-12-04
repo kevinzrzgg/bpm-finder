@@ -63,6 +63,8 @@ function fireTags(name: string, props: EventProps): void {
   if (tags.clarity && typeof w.clarity === "function") w.clarity("set", name, String(props.value ?? ""));
 }
 
+import { installShipsiteFunnel } from "./shipsite-funnel";
+
 /** Report one event. `name` is the event's name; `props` are short scalars only. */
 export function track(name: string, props: EventProps = {}): void {
   if (typeof window === "undefined") return;
@@ -101,3 +103,8 @@ export function trackOnPageHide(name: string, props: EventProps = {}): void {
   }
 }
 
+// The selling funnel (paywall_shown, cta_click) is read from the marked cards and
+// controls on every page that loads this module, and reported through track().
+if (typeof window !== "undefined") {
+  installShipsiteFunnel(track as unknown as (name: string, props: Record<string, unknown>) => void);
+}

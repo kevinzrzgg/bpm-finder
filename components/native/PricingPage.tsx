@@ -2,6 +2,7 @@ import type { PageContent, PageSection, SiteConfig } from "../../lib/content";
 import { uiStringsFor, type UiStrings } from "../../lib/ui-strings";
 import { SiteFooter, SiteHeader, TaskEventObserver } from "../site/SiteChrome";
 import { CopyText } from "../copy/CopyText";
+import { PricingExtras } from "./PricingExtras";
 import { BillingToggle } from "./BillingToggle";
 
 type Props = { content: PageContent; config: SiteConfig };
@@ -62,8 +63,8 @@ function PlansSection({ section, strings, analyzeCta }: { section: PageSection; 
             <article className="plan-card plan-featured">
               <h3>{pro.title}</h3>
               <div className="price only-monthly">
-                <span className="amount">$1</span>
-                <span className="per">first month</span>
+                <span className="amount">$9</span>
+                <span className="per">/mo</span>
               </div>
               <p className="price-note only-monthly">{strings.planNoteMonthly}</p>
               <div className="price only-annual">
@@ -78,8 +79,8 @@ function PlansSection({ section, strings, analyzeCta }: { section: PageSection; 
                 ))}
               </ul>
               <div className="plan-cta">
-                <a className="btn btn-primary only-monthly" href="/api/pay/checkout?plan=pro" data-shipsite-checkout data-product="pro">Start Pro monthly</a>
-                <a className="btn btn-primary only-annual" href="/api/pay/checkout?plan=pro-annual" data-shipsite-checkout data-product="pro-annual">Start Pro yearly</a>
+                <a className="btn btn-primary only-monthly" href="/api/pay/checkout?plan=pro" data-shipsite-checkout data-shipsite-cta data-product="pro" data-shipsite-moment="page" data-shipsite-offer="pro">Start Pro monthly</a>
+                <a className="btn btn-primary only-annual" href="/api/pay/checkout?plan=pro-annual" data-shipsite-checkout data-shipsite-cta data-product="pro-annual" data-shipsite-moment="page" data-shipsite-offer="pro-annual">Start Pro yearly</a>
               </div>
             </article>
           ) : null}
@@ -97,12 +98,13 @@ function PlansSection({ section, strings, analyzeCta }: { section: PageSection; 
                 ))}
               </ul>
               <div className="plan-cta">
-                <a className="btn btn-primary" href="/api/pay/checkout?plan=pro-lifetime" data-shipsite-checkout data-product="pro-lifetime">Buy Pro Lifetime</a>
+                <a className="btn btn-primary" href="/api/pay/checkout?plan=pro-lifetime" data-shipsite-checkout data-shipsite-cta data-product="pro-lifetime" data-shipsite-moment="page" data-shipsite-offer="pro-lifetime">Buy Pro Lifetime</a>
               </div>
             </article>
           ) : null}
         </div>
       </BillingToggle>
+      <PricingExtras strings={strings} />
       <figure className="photo-band">
         <img
           src="/images/account-library.png"
