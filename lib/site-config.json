@@ -985,10 +985,7 @@
     "billingE2E": false,
     "backendMode": "WORKER_REQUIRED"
   },
-  "fontLinks": [
-    "https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;700&display=swap",
-    "https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;700&display=swap"
-  ],
+  "fontLinks": [],
   "ogImage": "/images/how-it-works-mixer.png",
   "brandLogo": "/brand/logo.svg",
   "footerGroups": [
