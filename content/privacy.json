@@ -19,7 +19,7 @@
     {
       "id": "your-files",
       "title": "Your Files",
-      "body": "Processing that runs on your device uploads no file. The site records only an anonymous count for each finished job (the file type and its length) so the page can show how many analyses have run. The audio file itself, its name, its contents and its readings are never sent anywhere by the analyzer; a reading is stored on this site only when you save it to your own Pro library yourself."
+      "body": "Processing that runs on your device uploads no file. The site counts page visits only, as most websites do; nothing about your file, its name, its length or its readings is ever sent."
     },
     {
       "id": "what-we-store",
