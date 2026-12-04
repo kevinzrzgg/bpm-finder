@@ -8,6 +8,7 @@ import { HomePage } from "./HomePage";
 import { ContactPage } from "./ContactPage";
 import { CookiePolicyPage } from "./CookiePolicyPage";
 import { PricingPage } from "./PricingPage";
+import { TapTempoPage } from "./TapTempoPage";
 import { PrivacyPage } from "./PrivacyPage";
 import { RefundPolicyPage } from "./RefundPolicyPage";
 import { TermsPage } from "./TermsPage";
@@ -27,6 +28,7 @@ export const nativeRoutes: Record<string, ComponentType<NativeRouteProps>> = {
   "/contact/": ContactPage,
   "/cookie-policy/": CookiePolicyPage,
   "/pricing/": PricingPage,
+  "/tap-tempo/": TapTempoPage,
   "/privacy/": PrivacyPage,
   "/refund-policy/": RefundPolicyPage,
   "/terms/": TermsPage,

@@ -123,7 +123,7 @@
     {
       "id": "tap-tempo",
       "title": "No file? Tap the tempo",
-      "body": "Sometimes the music is playing somewhere you cannot drag a file from. The tap counter measures the tempo you feel instead of the tempo a file has.",
+      "body": "Sometimes the music is playing somewhere you cannot drag a file from. The [tap tempo counter](/tap-tempo/) measures the tempo you feel instead of the tempo a file has.",
       "items": [
         {
           "title": "Tap along",
@@ -144,7 +144,7 @@
   "faq": [
     {
       "question": "How do I find the BPM of a song?",
-      "answer": "Two ways, depending on what you have. Drop the audio file on this page for a reading with key and confidence, or, when the music plays from something you cannot drag a file from, tap along with the beat and read the averaged figure the tap counter gives you."
+      "answer": "Two ways, depending on what you have. Drop the audio file on this page for a reading with key and confidence, or, when the music plays from something you cannot drag a file from, [tap along with the beat](/tap-tempo/) and read the averaged figure the tap counter gives you."
     },
     {
       "question": "Is it really free, and do I need an account?",

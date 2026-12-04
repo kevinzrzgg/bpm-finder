@@ -231,6 +231,7 @@ export function PricingPage({ content, config }: Props) {
               {analyzeCta ? (
                 <a className="btn btn-secondary" href={analyzeCta.href}>{analyzeCta.label}</a>
               ) : null}
+              <a className="link-quiet" href="/tap-tempo/">Tap tempo calculator</a>
             </div>
           </div>
           {content.sections.map((s) => renderSection(s, strings, analyzeCta))}

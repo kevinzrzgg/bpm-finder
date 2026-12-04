@@ -1118,3 +1118,14 @@ button:not(:disabled){cursor:pointer}
 
 .page-updated{margin:0 auto;padding:0 24px 8px;max-width:1120px;font-size:14px;line-height:1.5;color:var(--text-dim);text-align:right}
 .pick-hint { color: var(--accent); font-size: 14px; font-weight: 600; text-align: center; margin: 10px 0 0; }
+
+/* /tap-tempo/: the tap pad on its own page, between the h1 and the lede */
+.tap-tempo-head{margin-bottom:0}
+.tap-tempo-head h1{margin-bottom:20px}
+.tool-card.tap-tempo-tool{max-width:720px;padding:28px 24px 22px}
+.tap-tempo-tool .tap-strip{border:0;background:transparent;margin:0;padding:0;gap:20px}
+.tap-tempo-tool .tap-pad{min-height:120px;font-size:30px}
+.tap-tempo-tool .tap-out{font-size:56px}
+.tap-tempo-page .lede{margin-top:28px}
+.tap-hand-back{margin-top:28px}
+@media (max-width:640px){.tool-card.tap-tempo-tool{padding:20px 16px 16px}.tap-tempo-tool .tap-pad{min-height:96px;font-size:24px}}

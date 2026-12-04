@@ -8,12 +8,13 @@ One line per entry: `- date · what — why: reason (from where)`.
 An owner decision that relays your words reads `- date · intent — owner's words: "…" — examples, not rules: … — why: …`: your words kept verbatim, the intent in one sentence, and what you named only as an example.
 
 ## Owner decisions
-_(none yet)_
+- 2026-12-04 · The site footer carries no "Made with ShipSite.ai" credit or shipsite.ai link, on any page. — owner's words: "the footer still shows ”Made with ShipSite.ai”. The owner asked to remove that line from the home footer." — examples, not rules: home footer — why: QA run run_f8ee7884-0df blocked the launch on it (owner request orq_ru64sd21ct, D09); the line lived in the shared footer, so it showed on /, /pricing/ and /contact/. (from run_f8ee7884-0df-infra-qa)
 
 ## Never do
 _(none yet)_
 
 ## Product decisions
+- 2026-12-04 · Maker chose build: The shared footer no longer renders the "Made with ShipSite.ai" line or any a[href*='shipsite.ai'] on any page (/, /pricing/, /contact/ and every other route), — why: QA run run_f8ee7884-0df blocked on one finding: the shared footer component still renders the "Made with ShipSite.ai" link on /, /pricing/ and /contact/, against the owner's explicit request (D09). That is a defect in the built page code (a (from run_f8ee7884-0df-infra-qa)
 - 2026-12-03 · Maker chose build: On / the analyzer's file control is a real native input a tool probe finds, the number field's edge passes 3:1 on both viewports, the example credit satisfies C — why: All six blockers are defects in the built pages, not in the plan: the analyzer's file input is not a findable native input (page code), the number field's border is 2.18:1 (page style), and the example credit lacks the link to the work's so (from run_2bf10167-42f-infra-qa)
 - 2026-12-03 · Maker chose build: On / the analyzer tool surface (its [data-capability]) carries exactly one visible data-jtbd-action control: the start control beside what it starts (the file/d — why: The single blocker is a defect in the built page: the analyzer's tool surface on / renders two visible buttons with data-jtbd-action, so the platform's real-use run has an ambiguous start control. The tester confirms both tools work end to (from run_5f587e62-183-infra-qa)
 - 2026-12-03 · Maker chose build: On / the analyzer reads real full-length songs correctly and the platform's tap-tempo real-use run ends with a readout in Chromium and WebKit. 1) TEMPO ENGINE ( — why: All three blockers are defects in the built pages: the tempo detector misreads real songs (algorithm in the page code, the PRD promises the true BPM with candidates), and the tap-tempo real-use run reads the first [data-tool-output] on the (from run_125765d9-9af-infra-qa)

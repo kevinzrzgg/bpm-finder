@@ -1,0 +1,85 @@
+{
+  "title": "Tap Tempo – Free BPM Tap Calculator | BPM Finder",
+  "description": "Find a song's BPM by tapping along to the beat. Free tap tempo calculator with live BPM, no file, no upload, no account. Works on desktop and phone.",
+  "h1": "Tap Tempo: Find the BPM by Tapping the Beat",
+  "heroText": "Tap along to any song and read its BPM live. No file, no upload, no account: just the pad above, a beat in your ears, and a reading that updates with every tap. Keep tapping until the number holds steady.",
+  "ctas": [
+    {
+      "label": "Tap the beat",
+      "href": "/tap-tempo/#tap-pad",
+      "primary": true
+    },
+    {
+      "label": "Analyze a file instead",
+      "href": "/"
+    }
+  ],
+  "sections": [
+    {
+      "id": "how-tap-tempo-works",
+      "title": "How tap tempo works",
+      "body": "Behind the pad there is one simple piece of arithmetic: BPM is 60 divided by the average interval between your taps, in seconds. The tool averages your most recent taps, so each new tap slightly corrects the reading rather than starting over. That is why the number settles: your first taps carry all the wobble of finding the beat, but after 10–15 steady taps the average has smoothed out the early errors and the reading stops moving much."
+    },
+    {
+      "id": "when-to-tap",
+      "title": "When to tap instead of analyzing a file",
+      "body": "Tap tempo is the answer when there is no file at hand: a track playing in a club, on the radio, in a streaming app or on vinyl. If you do have the audio file, the [BPM Finder on the homepage](/) gives you more: a computed tempo with a confidence score, plus key and half/double-time candidates."
+    },
+    {
+      "id": "accurate-reading-tips",
+      "title": "Getting an accurate reading",
+      "body": "The tool can only be as steady as your finger. A few habits make the difference between a drifting number and one you can mix with.",
+      "items": [
+        {
+          "title": "Tap to a steady element",
+          "body": "Lock onto the kick or the hi-hat rather than the vocal or melody. The rhythm section repeats evenly, which is exactly what the average needs."
+        },
+        {
+          "title": "Keep an even rhythm",
+          "body": "Relax and let the taps flow with the music. Tensing up and concentrating on each tap individually makes the intervals uneven."
+        },
+        {
+          "title": "Tap at least 15 times",
+          "body": "The average needs enough taps to smooth out early wobble. Fifteen steady taps is the point where the reading reliably settles."
+        },
+        {
+          "title": "Reset if you drift",
+          "body": "If you lose the beat, hit reset and start again. A few stray taps stay in the average and drag the number off course."
+        }
+      ]
+    },
+    {
+      "id": "half-double-tempo",
+      "title": "Half and double tempo",
+      "body": "A reading exactly half or double what you expect is not an error: it depends on which element you tapped. Tap a slow vocal pulse and you may read 70 where the kick says 140; tap a busy hi-hat pattern and you may read 280. DJs and musicians decide by feel and by use: check which reading matches a track you know in the same genre, or beatmatch a known tune against it. Half-time genres like dubstep are usually labeled by the faster pulse, even though the snare lands at half that rate."
+    },
+    {
+      "id": "input-methods",
+      "title": "Ways to tap",
+      "body": "On desktop, tap the spacebar or any key on your keyboard, or click the pad. On a phone, tap the pad itself with a thumb. Everything runs on your device: nothing is sent anywhere, and once the page has loaded it works offline, in a booth with no signal."
+    },
+    {
+      "id": "faq",
+      "title": "Tap tempo questions",
+      "body": "Short answers to the things people ask before tapping."
+    }
+  ],
+  "faq": [
+    {
+      "question": "What is tap tempo?",
+      "answer": "A way of measuring a song's tempo by tapping a button in time with the beat. The tool measures the intervals between your taps and converts their average into beats per minute."
+    },
+    {
+      "question": "How accurate is tap tempo?",
+      "answer": "It depends on the steadiness of your tapping rather than the tool. With a steady rhythm and at least 15 taps, the reading is usually close enough to mix with; the file-based [BPM Finder](/) is the more precise option when you have the audio."
+    },
+    {
+      "question": "Can I find a song's BPM without the file?",
+      "answer": "Yes. That is exactly what this page is for: play the song from any source, on the radio, in a streaming app or on vinyl, and tap along. The reading comes from your taps, not from the audio."
+    },
+    {
+      "question": "Does tap tempo upload audio?",
+      "answer": "No. Tap tempo never listens to audio at all; it only timestamps your taps. Everything runs on your device and nothing is uploaded."
+    }
+  ]
+}

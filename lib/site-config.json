@@ -212,6 +212,17 @@
       "verdict": "not_applicable",
       "publicExposure": true,
       "lastModified": "2026-12-02"
+    },
+    {
+      "path": "/tap-tempo/",
+      "contentKey": "tap-tempo",
+      "role": "tool_adjacent",
+      "title": "Tap Tempo – Free BPM Tap Calculator | BPM Finder",
+      "description": "Find a song's BPM by tapping along to the beat. Free tap tempo calculator with live BPM, no file, no upload, no account. Works on desktop and phone.",
+      "index": true,
+      "navLabel": "Tap Tempo",
+      "lastModified": "2026-12-04",
+      "canonical": "/tap-tempo/"
     }
   ],
   "nav": [
@@ -222,6 +233,10 @@
     {
       "label": "Pricing",
       "href": "/pricing/"
+    },
+    {
+      "label": "Tap Tempo",
+      "href": "/tap-tempo/"
     }
   ],
   "navGroups": [],
@@ -989,6 +1004,19 @@
   "ogImage": "/images/how-it-works-mixer.png",
   "brandLogo": "/brand/logo.svg",
   "footerGroups": [
+    {
+      "title": "Tools",
+      "links": [
+        {
+          "label": "BPM Finder",
+          "href": "/"
+        },
+        {
+          "label": "Tap Tempo",
+          "href": "/tap-tempo/"
+        }
+      ]
+    },
     {
       "title": "Help",
       "links": [

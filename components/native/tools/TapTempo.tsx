@@ -21,8 +21,25 @@ import type { UiStrings } from "../../../lib/ui-strings";
 const MIN_PLAUSIBLE = 40;
 const MAX_PLAUSIBLE = 240;
 
-export function TapTempo({ strings }: { strings: UiStrings }) {
+export function TapTempo({ strings, pageKeys }: { strings: UiStrings; pageKeys?: boolean }) {
   const [taps, setTaps] = useState<number[]>([]);
+
+  // On the dedicated page any key on the keyboard taps (the copy promises
+  // "the spacebar or any key"), not only Space on the focused pad.
+  useEffect(() => {
+    if (!pageKeys) return;
+    function onKey(e: KeyboardEvent) {
+      if (e.ctrlKey || e.metaKey || e.altKey || e.repeat) return;
+      if (["Shift", "Control", "Alt", "Meta", "CapsLock", "Tab", "Escape"].includes(e.key)) return;
+      const el = e.target as HTMLElement | null;
+      if (el && (el.isContentEditable || /^(INPUT|TEXTAREA|SELECT)$/.test(el.tagName))) return;
+      if (el && (el.tagName === "A" || el.closest("[data-tap-pad]"))) return;
+      if (!el || el === document.body) e.preventDefault();
+      setTaps((prev) => [...prev, performance.now()].slice(-8));
+    }
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, [pageKeys]);
 
   function tap() {
     const now = performance.now();
@@ -121,7 +138,7 @@ export function TapTempo({ strings }: { strings: UiStrings }) {
 
   return (
     <div className="tap-strip" data-capability="tap-tempo-counter" data-operation="tool-spec" data-state={state}>
-      <button type="button" className="tap-pad" data-tap-pad data-tool-input="tappad" data-jtbd-action="tap" onClick={tap}>
+      <button type="button" className="tap-pad" id="tap-pad" data-tap-pad data-tool-input="tappad" data-jtbd-action="tap" onClick={tap}>
         {strings.tapPad}
       </button>
       <span className="tap-out" data-tool-output aria-live="polite">
