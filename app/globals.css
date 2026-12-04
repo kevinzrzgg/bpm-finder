@@ -1175,3 +1175,12 @@ p, li { text-wrap: pretty; }
   .home-main .stage{padding-bottom:24px;margin-bottom:0}
 }
 /* one section rhythm site-wide: every page's sections use --space-section (as /pricing/ does) */
+.plan-buy{display:contents}
+.plan-buy-pending{display:block;min-height:44px}
+.plan-coming-soon{margin:0;padding:10px 14px;min-height:44px;display:flex;align-items:center;justify-content:center;border:1px solid var(--line);border-radius:8px;color:var(--text-muted);font-weight:600}
+.free-now-note{margin:14px 0 0;padding:10px 14px;border-left:3px solid var(--accent);background:var(--surface-2, var(--surface));border-radius:0 8px 8px 0}
+
+/* The pricing photo band never sets the page's width: its figure may shrink
+   (grid items default to min-width auto) and its image takes the column's width. */
+.photo-band{min-width:0;max-width:100%;overflow:hidden}
+.photo-band img{display:block;width:100%;max-width:100%;height:auto}

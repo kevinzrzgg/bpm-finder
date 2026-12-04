@@ -4,6 +4,7 @@ import { SiteFooter, SiteHeader, TaskEventObserver } from "../site/SiteChrome";
 import { CopyText } from "../copy/CopyText";
 import { PricingExtras } from "./PricingExtras";
 import { BillingToggle } from "./BillingToggle";
+import { PlanBuy, FreeNowNote } from "./PlanBuy";
 
 type Props = { content: PageContent; config: SiteConfig };
 
@@ -38,6 +39,7 @@ function PlansSection({ section, strings, analyzeCta }: { section: PageSection; 
     <section id={section.id} className="section">
       <h2>{section.title}</h2>
       <p className="section-lede">{section.body ? <CopyText text={section.body} /> : null}</p>
+      <FreeNowNote text="Paid plans are coming soon. Everything on the Free plan — the BPM and key analyzer, the batch table and CSV export — is free to use now, no account needed." />
       <BillingToggle strings={strings}>
         <div className="plans-grid">
           {free ? (
@@ -63,10 +65,10 @@ function PlansSection({ section, strings, analyzeCta }: { section: PageSection; 
             <article className="plan-card plan-featured">
               <h3>{pro.title}</h3>
               <div className="price only-monthly">
-                <span className="amount">$9</span>
-                <span className="per">/mo</span>
+                <span className="amount">$1</span>
+                <span className="per">first month</span>
               </div>
-              <p className="price-note only-monthly">{strings.planNoteMonthly}</p>
+              <p className="price-note only-monthly"><s>$9</s> {strings.planNoteMonthly}</p>
               <div className="price only-annual">
                 <span className="amount">$7.50</span>
                 <span className="per">/mo</span>
@@ -79,8 +81,8 @@ function PlansSection({ section, strings, analyzeCta }: { section: PageSection; 
                 ))}
               </ul>
               <div className="plan-cta">
-                <a className="btn btn-primary only-monthly" href="/api/pay/checkout?plan=pro" data-shipsite-checkout data-shipsite-cta data-product="pro" data-shipsite-moment="page" data-shipsite-offer="pro">Start Pro monthly</a>
-                <a className="btn btn-primary only-annual" href="/api/pay/checkout?plan=pro-annual" data-shipsite-checkout data-shipsite-cta data-product="pro-annual" data-shipsite-moment="page" data-shipsite-offer="pro-annual">Start Pro yearly</a>
+                <PlanBuy comingSoon="Coming soon"><a className="btn btn-primary only-monthly" href="/api/pay/checkout?plan=pro" data-shipsite-checkout data-shipsite-cta data-product="pro" data-shipsite-moment="page" data-shipsite-offer="pro">Start Pro monthly</a>
+                <a className="btn btn-primary only-annual" href="/api/pay/checkout?plan=pro-annual" data-shipsite-checkout data-shipsite-cta data-product="pro-annual" data-shipsite-moment="page" data-shipsite-offer="pro-annual">Start Pro yearly</a></PlanBuy>
               </div>
             </article>
           ) : null}
@@ -97,8 +99,8 @@ function PlansSection({ section, strings, analyzeCta }: { section: PageSection; 
                   <li key={line}><CopyText text={line} /></li>
                 ))}
               </ul>
-              <div className="plan-cta">
-                <a className="btn btn-primary" href="/api/pay/checkout?plan=pro-lifetime" data-shipsite-checkout data-shipsite-cta data-product="pro-lifetime" data-shipsite-moment="page" data-shipsite-offer="pro-lifetime">Buy Pro Lifetime</a>
+<div className="plan-cta">
+                <PlanBuy comingSoon="Coming soon"><a className="btn btn-primary" href="/api/pay/checkout?plan=pro-lifetime" data-shipsite-checkout data-shipsite-cta data-product="pro-lifetime" data-shipsite-moment="page" data-shipsite-offer="pro-lifetime">Buy Pro Lifetime</a></PlanBuy>
               </div>
             </article>
           ) : null}

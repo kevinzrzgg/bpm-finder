@@ -49,6 +49,8 @@ STRIPE_PRICE_PRO = "price_1UixvrRw4ltPabwsiht5k3xZ"
 STRIPE_PRICE_PRO_ANNUAL = "price_1UixvsRw4ltPabwstLz0bA5K"
 STRIPE_PRICE_PRO_LIFETIME = "price_1UixvsRw4ltPabwsQUU6JJAI"
 STRIPE_PORTAL_CONFIG_ID = "bpc_1UizApRw4ltPabwsDhgBemmR"
+# Pro monthly: first month $1 (coupon jZyfm2jk, once, first-time customers only)
+STRIPE_INTRO_PROMO = "promo_1Uj05GRw4ltPabwsRHQ08haq"
 # CONTACT_MAIL_TO is forwarded to the owner (verified destination of the hello@ routing rule).
 [[env.preview.send_email]]
 name = "SEND_EMAIL"

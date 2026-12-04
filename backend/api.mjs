@@ -593,6 +593,9 @@ async function payCheckout(request, env, url) {
   form.set("line_items[0][quantity]", "1");
   form.set("line_items[0][price]", priceId);
   if (!lifetime) form.set("subscription_data[metadata][shipsite_tier_id]", plan.id);
+  // Pro monthly's first month for $1: a Stripe promotion code (once, $8 off,
+  // first-time customers only). STRIPE_INTRO_PROMO is set per environment.
+  if (plan.id === "pro" && env.STRIPE_INTRO_PROMO) form.set("discounts[0][promotion_code]", env.STRIPE_INTRO_PROMO);
   for (const [k, v] of Object.entries(meta)) form.set(`metadata[${k}]`, v);
   const user = await userFromRequest(env, request);
   // A signed-out visitor is signed in first and lands back on this same
