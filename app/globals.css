@@ -1167,3 +1167,6 @@ p, li { text-wrap: pretty; }
 .btn-signin{display:inline-flex;align-items:center;justify-content:center;min-height:40px;padding:8px 16px;background:var(--surface-raised);color:var(--text);border:1px solid var(--edge-strong);border-radius:var(--radius-small);font-weight:600;font-size:14px;text-decoration:none;white-space:nowrap}
 .btn-signin:hover{cursor:pointer;border-color:var(--accent,currentColor)}
 .mobile-menu .btn-signin{margin:0 16px 12px}
+
+.closing-band .hand-back{padding-left:0;padding-right:0;background:transparent}
+.account-hero-row{column-gap:40px}

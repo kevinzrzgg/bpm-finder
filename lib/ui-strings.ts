@@ -134,6 +134,7 @@ const primaryStrings = {
   acctSignedOutBody: "Pro saves every track you analyse to one library that follows you across devices. Sign in with Google to open yours here.",
   acctSignIn: "Sign in with Google",
   acctSignOut: "Sign out",
+  planManageBilling: "Already subscribed? Manage or cancel your subscription",
   acctSignedInAs: "Signed in as",
   acctPlanFree: "Free",
   acctPlanPro: "Pro",

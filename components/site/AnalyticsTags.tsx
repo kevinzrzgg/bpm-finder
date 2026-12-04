@@ -3,6 +3,7 @@
 "use client";
 
 import { useEffect } from "react";
+import { installShipsiteFunnel, track } from "../../lib/analytics";
 import config from "../../lib/site-config.json";
 
 type Tags = {
@@ -76,6 +77,10 @@ function loadTags(): void {
 export default function AnalyticsTags() {
   useEffect(() => {
     if (PRODUCTION) loadTags();
+    // The selling funnel: decorates the site's own checkout links and reports
+    // the paywall and CTA moments (owner-accounts.md, Events).
+    installShipsiteFunnel();
+    if (window.location.pathname.replace(/\/$/, "") === "/pricing") track("price_view", { where: "pricing" });
   }, []);
   return null;
 }

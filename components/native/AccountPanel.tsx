@@ -133,7 +133,9 @@ export function AccountPanel({ strings }: { strings: UiStrings }) {
     );
   }
 
-  const label = planLabel(lib?.plan ?? me.plan);
+  const activePlan = lib?.plan ?? me.plan;
+  const paid = Boolean(activePlan && activePlan !== "free");
+  const label = planLabel(activePlan);
   const badge = lib ? `${label} · ${lib.tracks.length}/${lib.limit}` : label;
 
   return (
@@ -143,6 +145,11 @@ export function AccountPanel({ strings }: { strings: UiStrings }) {
           {label}
         </span>
         {me.email ? <span className="acct-email">{`${strings.acctSignedInAs} ${me.email}`}</span> : null}
+        {paid ? (
+          <a className="acct-note" data-shipsite-billing-portal href="/api/pay/portal">
+            {strings.planManageBilling}
+          </a>
+        ) : null}
         <button type="button" className="row-remove" onClick={() => void signOut()}>
           {strings.acctSignOut}
         </button>

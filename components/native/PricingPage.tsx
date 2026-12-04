@@ -28,7 +28,7 @@ function formatDate(iso: string): string {
   }
 }
 
-function PlansSection({ section, strings, analyzeCta }: { section: PageSection; strings: UiStrings; analyzeCta?: { label: string; href: string } }) {
+function PlansSection({ section, strings, analyzeCta, manageLink }: { section: PageSection; strings: UiStrings; analyzeCta?: { label: string; href: string }; manageLink?: boolean }) {
   const items = section.items ?? [];
   const free = items[0];
   const pro = items[1];
@@ -78,8 +78,8 @@ function PlansSection({ section, strings, analyzeCta }: { section: PageSection; 
                 ))}
               </ul>
               <div className="plan-cta">
-                <a className="btn btn-primary only-monthly" href="/api/pay/checkout?plan=pro" data-shipsite-checkout data-product="pro">{strings.planBuyMonthly}</a>
-                <a className="btn btn-primary only-annual" href="/api/pay/checkout?plan=pro-annual" data-shipsite-checkout data-product="pro-annual">{strings.planBuyAnnual}</a>
+                <a className="btn btn-primary only-monthly" href="/api/pay/checkout?plan=pro" data-shipsite-checkout data-shipsite-cta data-shipsite-moment="page" data-shipsite-offer="p" data-product="pro">{strings.planBuyMonthly}</a>
+                <a className="btn btn-primary only-annual" href="/api/pay/checkout?plan=pro-annual" data-shipsite-checkout data-shipsite-cta data-shipsite-moment="page" data-shipsite-offer="pro" data-product="pro-annual">{strings.planBuyAnnual}</a>
                 </div>
             </article>
           ) : null}
@@ -97,7 +97,7 @@ function PlansSection({ section, strings, analyzeCta }: { section: PageSection; 
                 ))}
               </ul>
               <div className="plan-cta">
-                <a className="btn btn-primary" href="/api/pay/checkout?plan=pro-lifetime" data-shipsite-checkout data-product="pro-lifetime">{strings.planBuyLifetime}</a>
+                <a className="btn btn-primary" href="/api/pay/checkout?plan=pro-lifetime" data-shipsite-checkout data-shipsite-cta data-shipsite-moment="page" data-shipsite-offer="pro" data-product="pro-lifetime">{strings.planBuyLifetime}</a>
                 </div>
             </article>
           ) : null}
@@ -185,7 +185,7 @@ function FaqSection({ section }: { section: PageSection }) {
 
 function renderSection(section: PageSection, strings: UiStrings, analyzeCta: { label: string; href: string } | undefined, siteFaq?: { question: string; answer: string }[]) {
   if (section.id === "faq" && siteFaq?.length) return <FaqSection key={section.id} section={{ ...section, faq: siteFaq } as unknown as PageSection} />;
-  if (section.id === "plans") return <PlansSection key={section.id} section={section} strings={strings} analyzeCta={analyzeCta} />;
+  if (section.id === "plans") return <PlansSection key={section.id} section={section} strings={strings} analyzeCta={analyzeCta} manageLink />;
   if (section.table) return <ComparisonSection key={section.id} section={section} strings={strings} />;
   if ((section as unknown as { faq?: unknown }).faq) return <FaqSection key={section.id} section={section} />;
   return (

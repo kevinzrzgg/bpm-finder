@@ -149,6 +149,14 @@ function sanitizeMetric(value) {
 const optStr = (v) => (typeof v === "string" && v.trim() ? v.trim().slice(0, 120) : null);
 const optNum = (v) => (typeof v === "number" && Number.isFinite(v) ? v : null);
 
+async function eventLogged(env, metric, eventId) {
+  if (!env.DB || !eventId) return false;
+  await ensureEventTables(env);
+  const row = await env.DB.prepare("SELECT 1 AS hit FROM shipsite_event_log WHERE metric = ?1 AND props LIKE ?2 LIMIT 1")
+    .bind(metric, `%"evs_${String(eventId).replace(/[%_]/g, "")}%"`).run();
+  return Boolean(row?.results?.[0]?.hit);
+}
+
 async function recordEvent(env, metric, props) {
   if (!env.DB) return;
   await ensureEventTables(env);
@@ -449,7 +457,7 @@ async function events(request, env, url, method) {
   const metric = sanitizeMetric(raw);
   if (!metric) return json({ error: "invalid_metric" }, 400);
   // The four checkout events are the payment webhook's to record, with its own amounts.
-  if (isEvent && /^(checkout_started|checkout_completed|plan_purchased|plan_cancelled)$/.test(metric)) {
+  if (/^(purchase|refund|checkout_started|checkout_completed|plan_purchased|plan_cancelled)$/.test(metric)) {
     return json({ error: "checkout_events_come_from_the_webhook" }, 400);
   }
   if (isEvent && typeof body?.props?.path === "string") {
@@ -462,8 +470,29 @@ async function events(request, env, url, method) {
 
 // ---- pay ----
 
-function payPlan(env) {
-  return json({ plans: PLANS, checkout_available: payEnabled(env) });
+
+// The public plan list: one entry per tier under the pricing contract's own
+// tier id, each with the allowances it buys (limits), plus the caller's plan.
+const CONTRACT_PLAN_IDS = { free: "free", pro_monthly: "pro", pro_annual: "pro-annual", pro_lifetime: "pro-lifetime" };
+function planLimits(plan) {
+  const { id, label, price_usd, billing, checkout, popular, ...limits } = plan;
+  return limits;
+}
+async function payPlan(request, env) {
+  const user = await userFromRequest(env, request).catch(() => null);
+  const current = PLANS.find((p) => p.id === user?.plan) ?? PLANS[0];
+  const plans = PLANS.map((p) => ({
+    id: CONTRACT_PLAN_IDS[p.id] ?? p.id,
+    internal_id: p.id,
+    name: p.label,
+    label: p.label,
+    price_usd: p.price_usd,
+    currency: "usd",
+    billing: p.billing,
+    period: p.billing === "monthly" ? "month" : p.billing === "yearly" ? "year" : "once",
+    limits: planLimits(p),
+  }));
+  return json({ plans, plan: CONTRACT_PLAN_IDS[current.id] ?? current.id, internal_plan: current.id, limits: planLimits(current), signed_in: Boolean(user) });
 }
 
 // A visitor who opens a checkout link lands on a readable page, never raw JSON.
@@ -480,6 +509,11 @@ async function payCheckout(request, env, url) {
   const tier = CHECKOUT_PLAN_IDS.get((url.searchParams.get("plan") ?? "").trim());
   const plan = PLANS.find((p) => p.id === tier);
   if (!plan || plan.id === "free") return payHtmlPage("That plan link doesn't exist", "The checkout link you followed doesn't match a plan. Head back to pricing and pick a plan there.", 400);
+  const user = await userFromRequest(env, request).catch(() => null);
+  if (!user) {
+    const back = encodeURIComponent(`/api/pay/checkout?plan=${encodeURIComponent(url.searchParams.get("plan") ?? "")}`);
+    return redirect(`/api/auth/google/start?returnTo=${back}`, 302);
+  }
   const lifetime = plan.billing === "once";
   const form = new URLSearchParams();
   form.set("mode", lifetime ? "payment" : "subscription");
@@ -492,7 +526,6 @@ async function payCheckout(request, env, url) {
   if (!lifetime) form.set("line_items[0][price_data][recurring][interval]", plan.billing === "yearly" ? "year" : "month");
   form.set("metadata[shipsite_project_id]", String(env.SHIPSITE_PROJECT_ID ?? ""));
   form.set("metadata[shipsite_tier_id]", plan.id);
-  const user = await userFromRequest(env, request);
   if (user?.email) form.set("customer_email", user.email);
   const res = await fetch("https://api.stripe.com/v1/checkout/sessions", {
     method: "POST",
@@ -501,6 +534,7 @@ async function payCheckout(request, env, url) {
   });
   const data = await res.json().catch(() => ({}));
   if (!res.ok || !data?.url) return json({ error: "checkout_failed" }, 502);
+  await recordEvent(env, "checkout_started", { id: `evs_${String(data.id ?? "")}`, plan: CHECKOUT_PLAN_IDS.get((url.searchParams.get("plan") ?? "").trim()) ?? plan.id, amount_usd: plan.price_usd, currency: "usd" });
   return redirect(data.url, 303);
 }
 
@@ -557,7 +591,11 @@ async function payWebhook(request, env) {
     const email = obj?.customer_details?.email ?? obj?.customer_email;
     if (plan && obj?.payment_status === "paid" && email) {
       await setPlan(env, email, plan.id, String(obj.id ?? "checkout"), "active");
-      await recordEvent(env, "purchase", { tier: plan.id, amount_usd: typeof obj.amount_total === "number" ? obj.amount_total / 100 : null });
+      const amountUsd = typeof obj.amount_total === "number" ? obj.amount_total / 100 : null;
+      await recordEvent(env, "purchase", { tier: plan.id, plan: plan.id, amount_usd: amountUsd, currency: "usd" });
+      // once per checkout: the event id is the checkout session's own
+      if (await eventLogged(env, "checkout_completed", String(obj.id ?? ""))) return json({ received: true });
+      await recordEvent(env, "checkout_completed", { id: `evs_${String(obj.id ?? "")}`, plan: plan.id, amount_usd: amountUsd, currency: "usd" });
     }
   } else if (type === "customer.subscription.deleted") {
     if (env.DB) {
@@ -625,7 +663,7 @@ async function route(request, env, url) {
       mode: /^(sk|rk)_live_/.test(key) ? "live" : "test",
     });
   }
-  if (path === "/api/pay/plan" && method === "GET") return payPlan(env);
+  if (path === "/api/pay/plan" && method === "GET") return payPlan(request, env);
   if (path === "/api/pay/checkout" && method === "GET") return payCheckout(request, env, url);
   if (path === "/api/pay/return" && method === "GET") return payReturn(request, env, url);
   if (path === "/api/pay/webhook" && method === "POST") return payWebhook(request, env);

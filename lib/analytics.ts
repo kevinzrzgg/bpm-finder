@@ -84,6 +84,96 @@ export function track(name: string, props: EventProps = {}): void {
   }
 }
 
+// The selling funnel (owner-accounts.md, Events): decorates the site's own
+// checkout links with the session's ref and reports paywall_shown and cta_click.
+type FunnelWindow = Window & { __shipsiteFunnel?: unknown };
+export function installShipsiteFunnel(): unknown {
+  if (typeof window === "undefined" || typeof document === "undefined") return null;
+  const w = window as FunnelWindow;
+  if (w.__shipsiteFunnel) return w.__shipsiteFunnel;
+  const MOMENTS = ["wait", "limit", "result", "export", "return", "page"];
+  const TAG = /^[a-z0-9][a-z0-9_.-]{0,39}$/i;
+  const VARIANT = /^(?:[a-z0-9][a-z0-9_.-]{0,39}|[a-z][a-z0-9_]{2,15}:[a-z][a-z0-9_]{0,7}(?:,[a-z][a-z0-9_]{2,15}:[a-z][a-z0-9_]{0,7})*)$/;
+  const ref = Array.from(crypto.getRandomValues(new Uint8Array(8)), (b) => b.toString(16).padStart(2, "0")).join("");
+  const state = { version: "selling-funnel.v1", ref, events: [] as unknown[] };
+  w.__shipsiteFunnel = state;
+  const own = (el: Element): EventProps => {
+    const out: EventProps = {};
+    const moment = el.getAttribute("data-shipsite-moment");
+    if (moment && MOMENTS.includes(moment)) out.moment = moment;
+    const offer = el.getAttribute("data-shipsite-offer");
+    if (offer && TAG.test(offer)) out.offer_id = offer;
+    const variant = el.getAttribute("data-shipsite-variant");
+    if (variant && variant.length <= 80 && VARIANT.test(variant)) out.variant = variant;
+    return out;
+  };
+  const tagsOf = (el: Element): EventProps => {
+    const out = own(el);
+    const wall = el.closest("[data-shipsite-paywall]");
+    if (wall && wall !== el) {
+      const tags = own(wall);
+      for (const key in tags) if (!(key in out)) out[key] = tags[key];
+    }
+    return out;
+  };
+  const report = (name: string, props: EventProps) => {
+    const body: EventProps = { ...props, ref };
+    state.events.push({ name, props: body, at: new Date().toISOString() });
+    try { track(name, body); } catch { /* telemetry is best-effort */ }
+  };
+  const decorate = (a: Element) => {
+    const href = a.getAttribute && a.getAttribute("href");
+    if (!href) return;
+    try {
+      const url = new URL(href, window.location.href);
+      if (url.origin !== window.location.origin) return;
+      const t = tagsOf(a);
+      url.searchParams.set("sfr", ref);
+      if (t.offer_id) url.searchParams.set("offer", String(t.offer_id));
+      if (t.variant) url.searchParams.set("variant", String(t.variant));
+      if (t.moment) url.searchParams.set("moment", String(t.moment));
+      const next = url.pathname + url.search + url.hash;
+      if (href !== next) a.setAttribute("href", next);
+    } catch { /* leave the link as it is */ }
+  };
+  const shown = (el: Element): boolean => {
+    if (el.closest("[hidden]") || el.closest("[aria-hidden=true]")) return false;
+    const r = el.getBoundingClientRect();
+    if (!(r.width > 0 && r.height > 0)) return false;
+    const s = getComputedStyle(el);
+    return s.visibility !== "hidden" && s.display !== "none" && Number(s.opacity || 1) > 0;
+  };
+  const showing = new WeakSet<Element>();
+  const scan = () => {
+    document.querySelectorAll("[data-shipsite-paywall]").forEach((el) => {
+      const now = shown(el);
+      if (now && !showing.has(el)) { showing.add(el); report("paywall_shown", tagsOf(el)); }
+      else if (!now && showing.has(el)) showing.delete(el);
+    });
+    document.querySelectorAll("a[data-shipsite-cta]").forEach(decorate);
+  };
+  document.addEventListener("click", (event) => {
+    const target = event.target as Element | null;
+    const el = target && target.closest ? target.closest("[data-shipsite-cta]") : null;
+    if (!el) return;
+    const a = el.closest("a[href]");
+    if (a) decorate(a);
+    report("cta_click", tagsOf(el));
+  }, true);
+  let pending = false;
+  const later = () => {
+    if (pending) return;
+    pending = true;
+    requestAnimationFrame(() => { pending = false; scan(); });
+  };
+  new MutationObserver(later).observe(document.documentElement, { subtree: true, childList: true, attributes: true, attributeFilter: ["hidden", "class", "style", "open", "data-state", "aria-hidden"] });
+  document.addEventListener("transitionend", later, true);
+  document.addEventListener("animationend", later, true);
+  window.addEventListener("load", later);
+  scan();
+  return state;
+}
+
 export function trackOnPageHide(name: string, props: EventProps = {}): void {
   if (typeof window === "undefined") return;
   try {
