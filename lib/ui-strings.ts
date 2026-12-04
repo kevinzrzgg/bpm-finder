@@ -129,6 +129,7 @@ const primaryStrings = {
 
   // Account page
   accountPanelTitle: "Your session",
+  accountFaqTitle: "Account questions",
   notSignedIn: "You are not signed in. The free tools work without an account.",
   signedInAs: "Signed in as",
   yourPlan: "Plan",

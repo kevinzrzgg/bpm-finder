@@ -90,6 +90,17 @@ export function AccountPage({ content, config }: { content: PageContent; config:
               </section>
             ))}
           </div>
+          <section id="faq" className="section">
+            <h2>{strings.accountFaqTitle}</h2>
+            <div className="faq-list">
+              {(content.faq ?? []).map((entry) => (
+                <details key={entry.question} className="faq-item">
+                  <summary>{entry.question}</summary>
+                  <div className="faq-answer"><CopyText text={entry.answer} /></div>
+                </details>
+              ))}
+            </div>
+          </section>
         </div>
       </main>
       <SiteFooter config={config} strings={strings} />
