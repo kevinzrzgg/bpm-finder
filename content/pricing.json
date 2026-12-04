@@ -1,6 +1,6 @@
 {
-  "title": "Pricing – BPM Finder Pro (Coming Soon)",
-  "description": "BPM Finder Pro adds a synced library and bulk octave fix. The analyzer stays free; paid plans are coming soon.",
+  "title": "Pricing – BPM Finder Pro",
+  "description": "BPM Finder Pro adds a synced library and bulk octave fix. The analyzer stays free; Pro comes monthly, yearly or as a one-time Lifetime buy.",
   "h1": "BPM Finder Pro pricing",
   "heroText": "Plans are for people who prep sets every week and want their library and fixes to follow them across devices. The analyzer itself needs no plan: the tool on the homepage runs free in your browser with no account, and everything on this page is optional workflow on top of it.",
   "ctas": [
@@ -29,7 +29,7 @@
     {
       "id": "plans",
       "title": "The plans",
-      "body": "Pick Pro monthly or yearly, or buy Pro Lifetime once and never think about renewal again. Checkout is coming soon; once it opens you can cancel anytime, and the refund terms are in the FAQ below.",
+      "body": "Pick Pro monthly or yearly, or buy Pro Lifetime once and never think about renewal again. You can cancel anytime, and the refund terms are in the FAQ below.",
       "items": [
         {
           "title": "Free",

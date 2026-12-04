@@ -163,6 +163,19 @@ h3 {
   min-height: 44px;
   padding: 4px 2px;
 }
+.signin-state {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+}
+.signin-email {
+  font-size: 14px;
+  color: var(--secondary);
+  max-width: 160px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
 .signin-link:hover {
   color: var(--text);
 }
@@ -1042,7 +1055,7 @@ button:not(:disabled){cursor:pointer}
 :where(.section, .intro-band) :where(p, li, .lede) { max-width: 72ch; }
 :where(.section) :where(h2) { max-width: 36ch; }
 
-@media (max-width:720px){.header-cta > a{display:none}}
+@media (max-width:720px){.header-cta > a,.header-cta > .signin-link,.header-cta > .signin-state{display:none}}
 .stage-hint{border:0;background:none;padding:0;min-height:0;font-size:13px;color:var(--text-dim);max-width:72ch;margin:2px 0 0}
 .diagram{margin:0;max-width:460px}
 .diagram svg{width:100%;height:auto;display:block}

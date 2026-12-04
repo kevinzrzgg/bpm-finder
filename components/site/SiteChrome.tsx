@@ -49,6 +49,31 @@ export function SiteHeader({ config, path, strings, currentPath }: HeaderProps) 
   }, [pathname]);
   const [open, setOpen] = useState(false);
   const close = () => setOpen(false);
+  // Sign-in state from the site's own Worker: /api/auth/me. Before it answers
+  // (static hosting with no Worker, or a slow answer) the control is the sign-in
+  // link, which never depends on the answer.
+  const [me, setMe] = useState<{ signed_in: boolean; email: string | null; plan?: string } | null>(null);
+  useEffect(() => {
+    const ctrl = new AbortController();
+    fetch("/api/auth/me", { credentials: "same-origin", signal: ctrl.signal })
+      .then((r) => (r.ok ? r.json() : null))
+      .then((d) => (d && typeof d.signed_in === "boolean" ? setMe(d) : null))
+      .catch(() => {});
+    return () => ctrl.abort();
+  }, [pathname]);
+  const signIn = (
+    <a className="signin-link" href="/api/auth/google/start" data-shipsite-google-login>
+      {strings.signInGoogle}
+    </a>
+  );
+  const account = me?.signed_in ? (
+    <span className="signin-state" data-shipsite-plan={me.plan ?? undefined}>
+      <span className="signin-email">{me.email}</span>
+      <a className="signin-link" href="/api/auth/signout">
+        {strings.signOut}
+      </a>
+    </span>
+  ) : signIn;
   const here = normalizePath(currentPath ?? pathname ?? path ?? "/");
   const ctaHref = here === "/" ? "#analyzer" : "/#analyzer";
   return (
@@ -73,6 +98,7 @@ export function SiteHeader({ config, path, strings, currentPath }: HeaderProps) 
           ))}
         </nav>
         <div className="header-cta">
+          {account}
           <a className="btn btn-primary" href={ctaHref}>
             {strings.headerCta}
           </a>
@@ -100,6 +126,7 @@ export function SiteHeader({ config, path, strings, currentPath }: HeaderProps) 
             {item.label}
           </a>
         ))}
+        {account}
         <a className="btn btn-primary" href={ctaHref} onClick={close}>
           {strings.headerCta}
         </a>
