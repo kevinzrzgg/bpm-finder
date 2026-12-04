@@ -76,6 +76,9 @@ export function SiteHeader({ config, path, strings, currentPath }: HeaderProps) 
           <a className="btn btn-primary" href={ctaHref}>
             {strings.headerCta}
           </a>
+          <a className="btn btn-signin" data-shipsite-google-login href="/api/auth/google/start">
+            {strings.signInWithGoogle}
+          </a>
           <button
             type="button"
             className="menu-btn"
@@ -102,6 +105,9 @@ export function SiteHeader({ config, path, strings, currentPath }: HeaderProps) 
         ))}
         <a className="btn btn-primary" href={ctaHref} onClick={close}>
           {strings.headerCta}
+        </a>
+        <a className="btn btn-signin" data-shipsite-google-login href="/api/auth/google/start" onClick={close}>
+          {strings.signInWithGoogle}
         </a>
       </nav>
     </header>

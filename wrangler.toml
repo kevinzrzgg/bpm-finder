@@ -42,6 +42,7 @@ binding = "CF_VERSION_METADATA"
 SHIPSITE_PROJECT_ID = "prj_b4cbddc3-7bb"
 NEXT_PUBLIC_SITE_URL = "https://prj-b4cbddc3-7bb-bpm-finder.shipsite-preview.dev"
 SHIPSITE_ENVIRONMENT = "preview"
+PAYMENT_PROVIDER = "stripe"
 CONTACT_MAIL_TO = "kevinzrzgg@gmail.com"
 
 # Every message from the contact form is forwarded to the owner (verified
@@ -72,6 +73,7 @@ binding = "CF_VERSION_METADATA"
 SHIPSITE_PROJECT_ID = "prj_b4cbddc3-7bb"
 NEXT_PUBLIC_SITE_URL = "https://bpmfindertool.com"
 SHIPSITE_ENVIRONMENT = "production"
+PAYMENT_PROVIDER = "stripe"
 CONTACT_MAIL_TO = "kevinzrzgg@gmail.com"
 
 [[env.production.send_email]]

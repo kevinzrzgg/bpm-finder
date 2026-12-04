@@ -4,6 +4,7 @@ import type { Route, SiteConfig } from "../../lib/site-config";
 
 import type { PageContent } from "../../lib/content";
 
+import { AccountPage } from "./AccountPage";
 import { HomePage } from "./HomePage";
 import { ComparePage } from "./ComparePage";
 import { ContactPage } from "./ContactPage";
@@ -30,6 +31,7 @@ export const nativeRoutes: Record<string, ComponentType<NativeRouteProps>> = {
   "/contact/": ContactPage,
   "/cookie-policy/": CookiePolicyPage,
   "/pricing/": PricingPage,
+  "/account/": AccountPage,
   "/tap-tempo/": TapTempoPage,
   "/privacy/": PrivacyPage,
   "/refund-policy/": RefundPolicyPage,

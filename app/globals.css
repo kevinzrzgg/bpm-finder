@@ -1163,3 +1163,7 @@ p, li { text-wrap: pretty; }
 }
 /* one section rhythm with /pricing/ (88px of room): 44px on each side of a home section */
 @media (min-width:901px){.home-main .section{padding-block:44px}.home-main .intro-band{padding-block:44px}}
+
+.btn-signin{display:inline-flex;align-items:center;justify-content:center;min-height:40px;padding:8px 16px;background:var(--surface-raised);color:var(--text);border:1px solid var(--edge-strong);border-radius:var(--radius-small);font-weight:600;font-size:14px;text-decoration:none;white-space:nowrap}
+.btn-signin:hover{cursor:pointer;border-color:var(--accent,currentColor)}
+.mobile-menu .btn-signin{margin:0 16px 12px}

@@ -62,8 +62,8 @@ function PlansSection({ section, strings, analyzeCta }: { section: PageSection; 
             <article className="plan-card plan-featured">
               <h3>{pro.title}</h3>
               <div className="price only-monthly">
-                <span className="amount">$1</span>
-                <span className="per">first month</span>
+                <span className="amount">$9</span>
+                <span className="per">/mo</span>
               </div>
               <p className="price-note only-monthly">{strings.planNoteMonthly}</p>
               <div className="price only-annual">
@@ -78,13 +78,9 @@ function PlansSection({ section, strings, analyzeCta }: { section: PageSection; 
                 ))}
               </ul>
               <div className="plan-cta">
-                {/* Free-first launch: checkout is not connected yet, so the paid plans
-                    show coming soon with nothing to buy today. When the owner connects
-                    sign-in and payments, restore this card's two buy anchors (monthly /
-                    yearly) as documented in .shipsite/plan/owner-accounts.md, pay CTA;
-                    the pre-removal markup is in this file's git history. */}
-                <p className="plan-soon">{strings.planComingSoon}</p>
-              </div>
+                <a className="btn btn-primary only-monthly" href="/api/pay/checkout?plan=pro" data-shipsite-checkout data-product="pro">{strings.planBuyMonthly}</a>
+                <a className="btn btn-primary only-annual" href="/api/pay/checkout?plan=pro-annual" data-shipsite-checkout data-product="pro-annual">{strings.planBuyAnnual}</a>
+                </div>
             </article>
           ) : null}
           {lifetime ? (
@@ -101,10 +97,8 @@ function PlansSection({ section, strings, analyzeCta }: { section: PageSection; 
                 ))}
               </ul>
               <div className="plan-cta">
-                {/* Same free-first state; restore this card's buy anchor with
-                    payments (owner-accounts.md, pay CTA). */}
-                <p className="plan-soon">{strings.planComingSoon}</p>
-              </div>
+                <a className="btn btn-primary" href="/api/pay/checkout?plan=pro-lifetime" data-shipsite-checkout data-product="pro-lifetime">{strings.planBuyLifetime}</a>
+                </div>
             </article>
           ) : null}
         </div>

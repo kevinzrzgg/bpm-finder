@@ -47,8 +47,8 @@
     {
       "path": "/pricing/",
       "contentKey": "pricing",
-      "title": "Pricing – BPM Finder Pro (Coming Soon)",
-      "description": "BPM Finder Pro adds a synced library and bulk octave fix. The analyzer stays free; paid plans are coming soon.",
+      "title": "Pricing – BPM Finder Pro, $9/mo or $99 Once",
+      "description": "BPM Finder Pro adds a synced library and bulk octave fix. The analyzer stays free; Pro is $9 a month, $90 a year or $99 once, with checkout on Stripe.",
       "index": true,
       "canonical": "/pricing/",
       "navLabel": "Pricing",
@@ -69,6 +69,39 @@
         "select_plan_or_contact"
       ],
       "copyContractRef": "copy:97d1a81301b5043b9d3e3974a1a818a9059da7e41665b672c7cdc525eb373501",
+      "verdict": "not_applicable",
+      "publicExposure": true,
+      "lastModified": "2026-12-02"
+    },
+    {
+      "path": "/account/",
+      "contentKey": "account",
+      "title": "Your Account – BPM Finder Pro",
+      "description": "Manage your BPM Finder Pro plan: sync up to 500 tracks per library, bulk-fix up to 500 per batch, export results as CSV, or cancel anytime.",
+      "index": false,
+      "canonical": "/account/",
+      "navLabel": "Account",
+      "role": "tool",
+      "routeArchetype": "account",
+      "indexPolicy": "noindex",
+      "routeCompositionRequired": true,
+      "compositionIdOrTemplateFamily": "route:/account/",
+      "coverageMode": "direct_screen",
+      "representativeScreenId": null,
+      "designIrHash": "4c6fdd51f4895edb071811b3eb61c0ae43086aec498138ead6cf3294910e6a4e",
+      "requiredStates": [
+        "unauthenticated_redirect",
+        "loading",
+        "ready",
+        "error",
+        "session_expired"
+      ],
+      "requiredActions": [
+        "load_session_identity",
+        "navigate_account_sections",
+        "logout"
+      ],
+      "copyContractRef": "copy:8b26e060815ec3c1dadd02978fded66b3c24fef7364c1e778bed541555066f29",
       "verdict": "not_applicable",
       "publicExposure": true,
       "lastModified": "2026-12-02"
@@ -244,6 +277,10 @@
     {
       "label": "Pricing",
       "href": "/pricing/"
+    },
+    {
+      "label": "Account",
+      "href": "/account/"
     },
     {
       "label": "Tap Tempo",
@@ -786,9 +823,9 @@
       "Count the visitor's taps on a button or keyboard key and show the tapped tempo in BPM as a rolling average with a reset control, entirely in the browser."
     ],
     "requiresAuth": true,
-    "requiresBilling": false
+    "requiresBilling": true
   },
-  "publicSalesAllowed": false,
+  "publicSalesAllowed": true,
   "runtimePrivacy": {
     "analytics": "aggregate",
     "requiresConsent": false
@@ -1069,14 +1106,6 @@
   ],
   "footerNote": "BPM Finder is an independent site and is not affiliated with Tunebat, Serato, rekordbox or any DJ software maker. Detected tempos are estimates, not guaranteed values; Pro billing is handled by Stripe.",
   "attribution": false,
-  "freeFirstLaunch": {
-    "reason": "no_domain",
-    "deferred": [
-      "own_domain",
-      "google_sign_in",
-      "payment_platform"
-    ]
-  },
   "analyticsTags": {
     "ga4": "G-WGEX634PTX",
     "clarity": "znqyh2zfot",

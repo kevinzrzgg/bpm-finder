@@ -1,6 +1,6 @@
 {
-  "title": "Pricing – BPM Finder Pro (Coming Soon)",
-  "description": "BPM Finder Pro adds a synced library and bulk octave fix. The analyzer stays free; paid plans are coming soon.",
+  "title": "Pricing – BPM Finder Pro, $9/mo or $99 Once",
+  "description": "BPM Finder Pro adds a synced library and bulk octave fix. The analyzer stays free; Pro is $9 a month, $90 a year or $99 once, with checkout on Stripe.",
   "h1": "BPM Finder Pro pricing",
   "heroText": "Plans are for people who prep sets every week and want their library and fixes to follow them across devices. The analyzer itself needs no plan: the tool on the homepage runs free in your browser with no account, and everything on this page is optional workflow on top of it.",
   "ctas": [
@@ -29,7 +29,7 @@
     {
       "id": "plans",
       "title": "The plans",
-      "body": "Pick Pro monthly or yearly, or buy Pro Lifetime once and never think about renewal again. Checkout is coming soon; once it opens you can cancel anytime, and the refund terms are in the FAQ below.",
+      "body": "Pick Pro monthly or yearly, or buy Pro Lifetime once and never think about renewal again. Checkout is secure, you can cancel anytime, and the refund terms are in the FAQ below.",
       "items": [
         {
           "title": "Free",
@@ -37,7 +37,7 @@
         },
         {
           "title": "Pro",
-          "body": "Most DJs choose Pro. The first month costs a dollar; after that you pick monthly or yearly billing, whichever suits how often you prep. Up to 500 tracks sync to your library across all your devices, bulk octave fix halves or doubles every selected track in one go, up to 500 per batch, and your analysis settings are saved for the next batch. Priority email support."
+          "body": "Most DJs choose Pro. Pick monthly or yearly billing, whichever suits how often you prep. Up to 500 tracks sync to your library across all your devices, bulk octave fix halves or doubles every selected track in one go, up to 500 per batch, and your analysis settings are saved for the next batch. Priority email support."
         },
         {
           "title": "Pro Lifetime",
@@ -106,7 +106,7 @@
             "cells": [
               "Billing",
               "$0",
-              "$1 first month, then $9 a month, or $90 a year",
+              "$9 a month, or $90 a year",
               "$99 once"
             ],
             "status": "working",

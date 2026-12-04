@@ -92,8 +92,14 @@ function googleReady(env) {
   return Boolean(env.GOOGLE_CLIENT_ID && env.GOOGLE_CLIENT_SECRET);
 }
 
+// The key follows the environment the Worker runs in: preview charges the test
+// key, production the live one.
+function payKey(env) {
+  return env.SHIPSITE_ENVIRONMENT === "production" ? env.PAYMENT_SECRET_KEY : (env.PAYMENT_TEST_SECRET_KEY ?? env.PAYMENT_SECRET_KEY);
+}
+
 function payEnabled(env) {
-  return String(env.PAYMENT_PROVIDER ?? "").trim().toLowerCase() === "stripe" && Boolean(env.PAYMENT_SECRET_KEY);
+  return String(env.PAYMENT_PROVIDER ?? "").trim().toLowerCase() === "stripe" && Boolean(payKey(env));
 }
 
 // ---- sessions ----
@@ -490,7 +496,7 @@ async function payCheckout(request, env, url) {
   if (user?.email) form.set("customer_email", user.email);
   const res = await fetch("https://api.stripe.com/v1/checkout/sessions", {
     method: "POST",
-    headers: { authorization: `Bearer ${env.PAYMENT_SECRET_KEY}`, "content-type": "application/x-www-form-urlencoded" },
+    headers: { authorization: `Bearer ${payKey(env)}`, "content-type": "application/x-www-form-urlencoded" },
     body: form,
   });
   const data = await res.json().catch(() => ({}));
@@ -513,7 +519,7 @@ async function payReturn(request, env, url) {
   const sessionId = url.searchParams.get("session_id");
   if (!sessionId) return redirect(`${url.origin}/pricing/?checkout=error`, 302);
   const res = await fetch(`https://api.stripe.com/v1/checkout/sessions/${encodeURIComponent(sessionId)}`, {
-    headers: { authorization: `Bearer ${env.PAYMENT_SECRET_KEY}` },
+    headers: { authorization: `Bearer ${payKey(env)}` },
   });
   if (!res.ok) return redirect(`${url.origin}/pricing/?checkout=error`, 302);
   const session = await res.json().catch(() => ({}));
@@ -576,7 +582,7 @@ async function payPortal(request, env, url) {
   const sub = await env.DB.prepare(`SELECT processor_ref FROM subscriptions WHERE user_id = ?1`).bind(user.id).first();
   if (!sub?.processor_ref) return json({ error: "no_subscription" }, 404);
   const subRes = await fetch(`https://api.stripe.com/v1/subscriptions/${encodeURIComponent(sub.processor_ref)}`, {
-    headers: { authorization: `Bearer ${env.PAYMENT_SECRET_KEY}` },
+    headers: { authorization: `Bearer ${payKey(env)}` },
   });
   const subData = await subRes.json().catch(() => ({}));
   const customer = subData?.customer;
@@ -584,7 +590,7 @@ async function payPortal(request, env, url) {
   const form = new URLSearchParams({ customer, return_url: `${url.origin}/account/` });
   const res = await fetch("https://api.stripe.com/v1/billing_portal/sessions", {
     method: "POST",
-    headers: { authorization: `Bearer ${env.PAYMENT_SECRET_KEY}`, "content-type": "application/x-www-form-urlencoded" },
+    headers: { authorization: `Bearer ${payKey(env)}`, "content-type": "application/x-www-form-urlencoded" },
     body: form,
   });
   const data = await res.json().catch(() => ({}));
@@ -612,6 +618,13 @@ async function route(request, env, url) {
   if (path === "/api/_site/contact") return json({ error: "method_not_allowed" }, 405);
   if (path === "/api/_site/events" && (method === "GET" || method === "POST")) return events(request, env, url, method);
 
+  if (path === "/api/pay/status" && method === "GET") {
+    const key = String(payKey(env) ?? "");
+    return json({
+      keysBound: payEnabled(env),
+      mode: /^(sk|rk)_live_/.test(key) ? "live" : "test",
+    });
+  }
   if (path === "/api/pay/plan" && method === "GET") return payPlan(env);
   if (path === "/api/pay/checkout" && method === "GET") return payCheckout(request, env, url);
   if (path === "/api/pay/return" && method === "GET") return payReturn(request, env, url);
