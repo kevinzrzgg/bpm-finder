@@ -189,7 +189,8 @@ function FaqSection({ section }: { section: PageSection }) {
   );
 }
 
-function renderSection(section: PageSection, strings: UiStrings, analyzeCta: { label: string; href: string } | undefined) {
+function renderSection(section: PageSection, strings: UiStrings, analyzeCta: { label: string; href: string } | undefined, siteFaq?: { question: string; answer: string }[]) {
+  if (section.id === "faq" && siteFaq?.length) return <FaqSection key={section.id} section={{ ...section, faq: siteFaq } as unknown as PageSection} />;
   if (section.id === "plans") return <PlansSection key={section.id} section={section} strings={strings} analyzeCta={analyzeCta} />;
   if (section.table) return <ComparisonSection key={section.id} section={section} strings={strings} />;
   if ((section as unknown as { faq?: unknown }).faq) return <FaqSection key={section.id} section={section} />;
@@ -235,7 +236,7 @@ export function PricingPage({ content, config }: Props) {
               <a className="link-quiet" href="/bpm-finder-vs-tunebat/">BPM Finder vs Tunebat</a>
             </div>
           </div>
-          {content.sections.map((s) => renderSection(s, strings, analyzeCta))}
+          {content.sections.map((s) => renderSection(s, strings, analyzeCta, content.faq))}
         </div>
       </main>
       <SiteFooter config={config} strings={strings} />

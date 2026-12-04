@@ -1027,6 +1027,9 @@ button:not(:disabled){cursor:pointer}
 .plan-card{padding:22px 20px}
 .account-hero-row{grid-template-columns:minmax(0,2fr) minmax(0,3fr)}
 .split figure img{aspect-ratio:4/3;object-fit:cover}
+/* 4: home depth: the two tall side photos read as a band, not a screen each */
+#what-is-bpm .split figure.wide img,#faq .split figure img{aspect-ratio:16/7}
+@media (max-width:900px){#what-is-bpm .split figure.wide img,#faq .split figure img{aspect-ratio:4/3}}
 .closing-band{padding-bottom:56px}
 .hand-back-wide{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:18px;align-items:center}
 @media (max-width:900px){.stage{grid-template-columns:1fr}.account-hero-row{grid-template-columns:1fr}.hand-back-wide{grid-template-columns:1fr}}
@@ -1138,3 +1141,20 @@ button:not(:disabled){cursor:pointer}
 @media (max-width:640px){
   .example-row .example-cta{min-height:44px;display:inline-flex;align-items:center}
 }
+
+/* 6: break headings and leads between phrases, avoid orphan lines in prose */
+h1, h2, h3, .lede, .section-lede { text-wrap: balance; }
+p, li { text-wrap: pretty; }
+.lede { max-width: 880px; }
+
+/* 4: home reads in about five screens: depth stays on the pages whose job it is */
+@media (min-width:901px){.home-main .section{padding-block:84px}}
+@media (min-width:901px){#faq .hand-back{flex-direction:column;align-items:flex-start;padding:24px}}
+
+/* 4: home reads in about five screens at 1440: same rhythm, less air between blocks */
+@media (min-width:901px){
+  .home-main .section{padding-block:60px}
+  .home-main #batch-analysis,.home-main #tap-tempo{padding-block:40px}
+  .home-main .stage{padding-bottom:24px;margin-bottom:0}
+}
+@media (min-width:901px){.home-main .intro-band{padding-block:40px}}

@@ -198,8 +198,8 @@ export function HomePage({ content, config }: { content: PageContent; config: Si
                 </p>
               ) : null}
               <FaqList entries={faq} />
-              
             </div>
+            <div>
             <figure>
               <img src={p.src} alt={p.alt} loading="lazy" />
               <figcaption>
@@ -215,6 +215,7 @@ export function HomePage({ content, config }: { content: PageContent; config: Si
                   {strings.handBackCta}
                 </a>
               </div>
+            </div>
           </div>
         </section>
       );
@@ -227,7 +228,7 @@ export function HomePage({ content, config }: { content: PageContent; config: Si
             <SectionBody section={section} />
             <div>
               <BeatGridDiagram />
-              <figure style={{ marginTop: 24 }}>
+              <figure style={{ marginTop: 24 }} className="wide">
                 <img src={p.src} alt={p.alt} loading="lazy" />
                 <figcaption>
                   {p.caption}
