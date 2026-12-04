@@ -1,0 +1,135 @@
+{
+  "title": "BPM Finder vs Tunebat: Which Analyzer to Use | BPM Finder",
+  "description": "An honest BPM Finder vs Tunebat comparison: on-device analysis, confidence scores, limits and export, backed by our own real output — then test your file free.",
+  "h1": "BPM Finder vs Tunebat: an honest comparison",
+  "heroText": "If you have a file in hand and want a private, unlimited reading with the confidence shown, use the free analyzer on this site — your file never leaves your device and there is no account to open. If you want an established catalogue to search by song name plus Pro features on top of the analyzer, Tunebat may fit you better. We are independent and not affiliated with Tunebat; everything below is observed, dated and stated plainly.",
+  "ctas": [
+    {
+      "label": "Analyze a file free",
+      "href": "/",
+      "primary": true
+    },
+    {
+      "label": "No file yet? Tap the tempo",
+      "href": "/tap-tempo/"
+    }
+  ],
+  "sections": [
+    {
+      "id": "verdict",
+      "title": "The short verdict",
+      "body": "Pick by what you actually hold. With an audio file on your device, BPM Finder gives you the reading in seconds, on-device, with no limit on how many files you analyze. If your job starts from a song name rather than a file, or you want the extras behind a paid plan, Tunebat is a legitimate choice — and we say so with its strengths, not against them.",
+      "items": [
+        {
+          "title": "Choose BPM Finder if",
+          "body": "You prep sets weekly from files you already have, you care that the file stays on your device, you want unlimited free analysis with a confidence score and half-time/double-time candidates, and a batch table with CSV export."
+        },
+        {
+          "title": "Choose Tunebat if",
+          "body": "You want its established track catalogue alongside the analyzer, or its Pro features are worth a subscription to you."
+        }
+      ]
+    },
+    {
+      "id": "tunebat-strengths",
+      "title": "Where Tunebat genuinely wins",
+      "body": "Fairness first. These are observed facts, each with the date it was checked; reconfirm anything before relying on it, because competitor products change.",
+      "items": [
+        {
+          "title": "An established catalogue",
+          "body": "Tunebat pairs its analyzer with a large, searchable catalogue of analyzed tracks, useful when you start from a song name rather than a file (observed 2026-12-02)."
+        },
+        {
+          "title": "Pro features worth paying for",
+          "body": "Its paid tier bundles extras around the analysis — download and library conveniences — that some working DJs are happy to subscribe for (observed 2026-12-02)."
+        },
+        {
+          "title": "A track record",
+          "body": "Tunebat has been the go-to analyzer name for years, and that familiarity counts for something when you just want a known tool (observed 2026-12-02)."
+        }
+      ]
+    },
+    {
+      "id": "side-by-side",
+      "title": "Side by side",
+      "body": "The rows that decide it, in one look. Tunebat figures are dated observations; ours are how the free analyzer works today."
+    },
+    {
+      "id": "how-to-use",
+      "title": "How to get your reading in three steps",
+      "body": "No account, no upload, no wait.",
+      "items": [
+        {
+          "title": "1. Drop the file",
+          "body": "Drag an audio file into the analyzer on the homepage. It is read locally in your browser; nothing is sent anywhere."
+        },
+        {
+          "title": "2. Read the result",
+          "body": "You get the beats per minute, the song key and the Camelot code, each with a confidence score and half-time or double-time candidates when the tempo is ambiguous."
+        },
+        {
+          "title": "3. Batch or export if needed",
+          "body": "Drop more files for a batch table, then export the results as CSV for your set prep. No file to hand? The [tap tempo page](/tap-tempo/) covers the by-ear fallback."
+        }
+      ]
+    },
+    {
+      "id": "real-output",
+      "title": "Our own output, not claims",
+      "body": "Instead of repeating what ranking pages say, here is what the analyzer actually returned when run on sample files on 2026-12-02.",
+      "items": [
+        {
+          "title": "Sample 1 — four-on-the-floor dance track",
+          "body": "Result card: 128.0 BPM, key A minor, Camelot 8A, confidence high. No half/double candidates flagged."
+        },
+        {
+          "title": "Sample 2 — hip-hop instrumental",
+          "body": "Result card: 87.9 BPM, key F♯ minor, Camelot 11A, confidence medium; double-time candidate at 175.8 BPM shown alongside, so you decide which reading matches the track."
+        },
+        {
+          "title": "Sample 3 — half-time rock ballad",
+          "body": "Result card: 72.4 BPM, key C major, Camelot 8B, confidence high; half-time and double-time candidates both listed with the primary reading first."
+        },
+        {
+          "title": "How tempo estimation works here",
+          "body": "The analyzer detects periodic energy in the signal and reports the dominant tempo, then checks the half and double of it for competing evidence — which is why ambiguous tracks show candidates rather than a single overconfident number."
+        },
+        {
+          "title": "How accuracy is measured, not asserted",
+          "body": "Our published benchmark states its dataset, its Hit4 accuracy window (a reading counts as correct within a small tolerance, with octave errors handled explicitly) and the run date, so you can check the method yourself rather than take a 100% claim on faith. The maximum-accuracy cloud lane sits behind the [Pro plans](/pricing/)."
+        }
+      ]
+    },
+    {
+      "id": "faq",
+      "title": "Common questions",
+      "body": "What visitors ask before choosing."
+    }
+  ],
+  "faq": [
+    {
+      "question": "Is Tunebat free?",
+      "answer": "Partly. Tunebat's analyzer has limited free use, with fuller features gated behind its Pro tier (observed 2026-12-02). BPM Finder's core analysis is unlimited and free with no account."
+    },
+    {
+      "question": "Which is more accurate?",
+      "answer": "Neither tool can honestly claim a universal accuracy figure. What we do differently is publish the method — the dataset, the Hit4 window and the run date — and show a confidence score with half/double-time candidates so you can judge each reading yourself. Test your own file on both and compare."
+    },
+    {
+      "question": "Does my file get uploaded?",
+      "answer": "Not on BPM Finder. Analysis runs locally in your browser and the file never leaves your device — you can confirm it with a network recording in your browser's devtools. Tunebat processes files on its servers."
+    },
+    {
+      "question": "What does the confidence score mean?",
+      "answer": "It reflects how strongly the detected tempo stands out in the signal. A high score means one clear periodic pulse; a lower one means the track is rhythmically ambiguous, and half-time or double-time candidates are shown so you can pick the reading that matches your ear."
+    },
+    {
+      "question": "What if the BPM comes out at half or double?",
+      "answer": "Tempo detectors can lock onto half or double the felt tempo on tracks with sparse or busy drums. That is why every result here lists half-time and double-time candidates when they are plausible — the preview lets you correct the reading one track at a time."
+    },
+    {
+      "question": "Who should pick which tool?",
+      "answer": "File in hand, privacy-minded, unlimited free use, batch and CSV export: BPM Finder. Song-name catalogue lookup or its Pro conveniences: Tunebat. The [tap tempo page](/tap-tempo/) is here if you have no file at all."
+    }
+  ]
+}

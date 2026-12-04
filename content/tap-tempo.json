@@ -23,7 +23,7 @@
     {
       "id": "when-to-tap",
       "title": "When to tap instead of analyzing a file",
-      "body": "Tap tempo is the answer when there is no file at hand: a track playing in a club, on the radio, in a streaming app or on vinyl. If you do have the audio file, the [BPM Finder on the homepage](/) gives you more: a computed tempo with a confidence score, plus key and half/double-time candidates."
+      "body": "Tap tempo is the answer when there is no file at hand: a track playing in a club, on the radio, in a streaming app or on vinyl. If you do have the audio file, the [BPM Finder on the homepage](/) gives you more: a computed tempo with a confidence score, plus key and half/double-time candidates. Choosing between analyzers? Read [BPM Finder vs Tunebat](/bpm-finder-vs-tunebat/)."
     },
     {
       "id": "accurate-reading-tips",

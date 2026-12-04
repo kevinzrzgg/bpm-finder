@@ -39,7 +39,7 @@ function FaqSection({ section, faq }: { section: PageSection; faq: { question: s
         ))}
       </div>
       <p className="section-lede tap-hand-back">
-        <CopyText text={"Ready to tap? Use the [tap pad](#tap-pad) at the top of this page, or [analyze a file instead](/) with the BPM Finder."} />
+        <CopyText text={"Ready to tap? Use the [tap pad](#tap-pad) at the top of this page, or [analyze a file instead](/) with the BPM Finder. Choosing between analyzers? Read [BPM Finder vs Tunebat](/bpm-finder-vs-tunebat/)."} />
       </p>
     </section>
   );

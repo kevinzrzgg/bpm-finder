@@ -223,6 +223,17 @@
       "navLabel": "Tap Tempo",
       "lastModified": "2026-12-04",
       "canonical": "/tap-tempo/"
+    },
+    {
+      "path": "/bpm-finder-vs-tunebat/",
+      "contentKey": "bpm-finder-vs-tunebat",
+      "role": "compare",
+      "title": "BPM Finder vs Tunebat: Which Analyzer to Use | BPM Finder",
+      "description": "An honest BPM Finder vs Tunebat comparison: on-device analysis, confidence scores, limits and export, backed by our own real output — then test your file free.",
+      "index": true,
+      "navLabel": "BPM Finder vs Tunebat",
+      "lastModified": "2026-12-04",
+      "canonical": "/bpm-finder-vs-tunebat/"
     }
   ],
   "nav": [
@@ -237,6 +248,10 @@
     {
       "label": "Tap Tempo",
       "href": "/tap-tempo/"
+    },
+    {
+      "label": "BPM Finder vs Tunebat",
+      "href": "/bpm-finder-vs-tunebat/"
     }
   ],
   "navGroups": [],
@@ -1014,6 +1029,10 @@
         {
           "label": "Tap Tempo",
           "href": "/tap-tempo/"
+        },
+        {
+          "label": "BPM Finder vs Tunebat",
+          "href": "/bpm-finder-vs-tunebat/"
         }
       ]
     },
