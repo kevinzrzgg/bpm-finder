@@ -11,7 +11,7 @@ An owner decision that relays your words reads `- date · intent — owner's wor
 - 2026-12-04 · The site footer carries no "Made with ShipSite.ai" credit or shipsite.ai link, on any page. — owner's words: "the footer still shows ”Made with ShipSite.ai”. The owner asked to remove that line from the home footer." — examples, not rules: home footer — why: QA run run_f8ee7884-0df blocked the launch on it (owner request orq_ru64sd21ct, D09); the line lived in the shared footer, so it showed on /, /pricing/ and /contact/. (from run_f8ee7884-0df-infra-qa)
 
 ## Never do
-_(none yet)_
+- 2026-12-04 · Stripe key in backend/api.mjs is chosen by SHIPSITE_ENVIRONMENT (payKey): preview uses PAYMENT_TEST_SECRET_KEY, production PAYMENT_SECRET_KEY; never register a test-mode webhook or put its secret on a Worker before go-li — why: An earlier turn created a test webhook pointing at a preview address and had to delete it with its secret; the rules forbid a webhook before live sales. (from run_70323afb-dcf)
 
 ## Product decisions
 - 2026-12-04 · Maker chose build: On / the analyzer's empty result area shows its empty-state copy ("Your result lights up here — BPM, key, Camelot and confidence") at 390 wide as it does at 144 — why: QA run run_e82be508-462 blocked on one finding: at 390 wide the analyzer's empty result area is a blank dark bar, while the same empty state shows "Your result lights up here — BPM, key, Camelot and confidence" at 1440. The tester confirms (from run_e82be508-462-infra-qa)
