@@ -1161,4 +1161,5 @@ p, li { text-wrap: pretty; }
 @media (min-width:901px){
   .home-main .stage{padding-bottom:24px;margin-bottom:0}
 }
-@media (min-width:901px){.home-main .intro-band{padding-block:40px}}
+/* one section rhythm with /pricing/ (88px of room): 44px on each side of a home section */
+@media (min-width:901px){.home-main .section{padding-block:44px}.home-main .intro-band{padding-block:44px}}
