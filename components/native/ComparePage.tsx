@@ -22,6 +22,29 @@ function ItemsSection({ section }: { section: PageSection }) {
           ))}
         </div>
       ) : null}
+      {section.table?.rows?.length ? (
+        <div className="cmp-wrap">
+          <table className="data-table">
+            {section.table.caption ? <caption className="visually-hidden">{section.table.caption}</caption> : null}
+            <thead><tr>{section.table.columns.filter((c) => c !== "Row").map((c) => <th key={c} scope="col">{c}</th>)}</tr></thead>
+            <tbody>
+              {section.table.rows.map((row) => (
+                <tr key={row.cells[0]}>
+                  {row.cells.map((cell, j) => j === 0 ? <th key={j} scope="row">{cell}</th> : <td key={j}>{cell}</td>)}
+                </tr>
+              ))}
+            </tbody>
+          </table>
+          {section.table.rows.some((r) => r.sourceUrl) ? (
+            <p className="table-checked">
+              Tunebat figures read {section.table.rows.find((r) => r.observedAt)?.observedAt} on{" "}
+              {[...new Set(section.table.rows.map((r) => r.sourceUrl).filter(Boolean))].map((u, i) => (
+                <span key={u}>{i ? " and " : ""}<a href={String(u)} target="_blank" rel="noopener noreferrer">{new URL(String(u)).hostname + new URL(String(u)).pathname}</a></span>
+              ))}.
+            </p>
+          ) : null}
+        </div>
+      ) : null}
     </section>
   );
 }
