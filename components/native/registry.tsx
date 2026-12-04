@@ -7,6 +7,7 @@ import type { PageContent } from "../../lib/content";
 import { HomePage } from "./HomePage";
 import { ComparePage } from "./ComparePage";
 import { ContactPage } from "./ContactPage";
+import { AccountPage } from "./AccountPage";
 import { CookiePolicyPage } from "./CookiePolicyPage";
 import { PricingPage } from "./PricingPage";
 import { TapTempoPage } from "./TapTempoPage";
@@ -28,6 +29,7 @@ export const nativeRoutes: Record<string, ComponentType<NativeRouteProps>> = {
   "/": HomePage,
   "/bpm-finder-vs-tunebat/": ComparePage,
   "/contact/": ContactPage,
+  "/account/": AccountPage,
   "/cookie-policy/": CookiePolicyPage,
   "/pricing/": PricingPage,
   "/tap-tempo/": TapTempoPage,

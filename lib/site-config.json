@@ -234,6 +234,31 @@
       "navLabel": "BPM Finder vs Tunebat",
       "lastModified": "2026-12-04",
       "canonical": "/bpm-finder-vs-tunebat/"
+    },
+    {
+      "path": "/account/",
+      "contentKey": "account",
+      "title": "Your Account – BPM Finder Pro",
+      "description": "Manage your BPM Finder Pro plan: sync up to 500 tracks per library, bulk-fix up to 500 per batch, export results as CSV, or cancel anytime.",
+      "index": false,
+      "canonical": "/account/",
+      "role": "account",
+      "routeArchetype": "article_guide",
+      "indexPolicy": "noindex",
+      "routeCompositionRequired": true,
+      "compositionIdOrTemplateFamily": "route:/account/",
+      "coverageMode": "inherited_template",
+      "representativeScreenId": null,
+      "requiredStates": [
+        "ready"
+      ],
+      "requiredActions": [
+        "navigate_context"
+      ],
+      "copyContractRef": "copy:67f3e26377b1b76e982e5231268732bcf55f62a60f04f1fcce51c60210cc80e7",
+      "verdict": "not_applicable",
+      "publicExposure": true,
+      "lastModified": "2026-12-04"
     }
   ],
   "nav": [

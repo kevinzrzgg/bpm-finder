@@ -128,6 +128,12 @@ const primaryStrings = {
   checkedPrefix: "Prices checked against the billing contract on",
 
   // Account page
+  accountPanelTitle: "Your session",
+  notSignedIn: "You are not signed in. The free tools work without an account.",
+  signedInAs: "Signed in as",
+  yourPlan: "Plan",
+  accountLoading: "Checking your session…",
+  manageBilling: "Manage billing",
 } as const;
 
 export type UiStrings = { readonly [K in keyof typeof primaryStrings]: string };
