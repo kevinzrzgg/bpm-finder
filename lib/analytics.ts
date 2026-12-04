@@ -6,9 +6,14 @@ import config from "./site-config.json";
 export type EventProps = Record<string, string | number | boolean | null | undefined>;
 
 type AnalyticsTags = {
-  gtagId?: string | null;
-  plausibleDomain?: string | null;
-  clarityProjectId?: string | null;
+  ga4?: string | null;
+  clarity?: string | null;
+};
+
+type TagWindow = Window & {
+  dataLayer?: unknown[];
+  gtag?: (...args: unknown[]) => void;
+  clarity?: { (...args: unknown[]): void; q?: unknown[][] };
 };
 
 const tags: AnalyticsTags = (config as unknown as { analyticsTags?: AnalyticsTags }).analyticsTags ?? {};
@@ -48,36 +53,14 @@ export function pageEntrance(): boolean {
   }
 }
 
-function loadScript(id: string, src: string, inline?: string): void {
-  if (typeof document === "undefined" || document.getElementById(id)) return;
-  const s = document.createElement("script");
-  s.id = id;
-  s.async = true;
-  if (inline) s.textContent = inline;
-  else s.src = src;
-  document.head.appendChild(s);
-}
-
+// The tags themselves are loaded once, on the production build only, by
+// components/site/AnalyticsTags.tsx in the layout; this only hands an event to
+// the vendor's global when it is there.
 function fireTags(name: string, props: EventProps): void {
   if (typeof window === "undefined") return;
-  const w = window as unknown as Record<string, unknown>;
-  if (tags.gtagId) {
-    if (!w.dataLayer) {
-      w.dataLayer = [];
-      loadScript("shipsite-gtag-src", `https://www.googletagmanager.com/gtag/js?id=${tags.gtagId}`);
-      loadScript(
-        "shipsite-gtag-cfg",
-        "",
-        `window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','${tags.gtagId}',{send_page_view:false});`
-      );
-    }
-    w.dataLayer = (w.dataLayer as unknown[]).concat([[name, props]]);
-    const g = w.gtag as undefined | ((...a: unknown[]) => void);
-    if (typeof g === "function") g("event", name, props);
-  }
-  if (tags.clarityProjectId && typeof (w.clarity as undefined | ((...a: unknown[]) => void)) === "function") {
-    (w.clarity as (...a: unknown[]) => void)("set", name, String(props.value ?? ""));
-  }
+  const w = window as TagWindow;
+  if (tags.ga4 && typeof w.gtag === "function") w.gtag("event", name, props);
+  if (tags.clarity && typeof w.clarity === "function") w.clarity("set", name, String(props.value ?? ""));
 }
 
 /** Report one event. `name` is the event's name; `props` are short scalars only. */
@@ -118,19 +101,3 @@ export function trackOnPageHide(name: string, props: EventProps = {}): void {
   }
 }
 
-/** Load the owner's page tags once (only when an id is set in lib/site-config.json). */
-export function loadPageTags(): void {
-  if (typeof document === "undefined") return;
-  if (tags.plausibleDomain) {
-    loadScript("shipsite-plausible", `https://plausible.io/js/script.js`);
-    const el = document.getElementById("shipsite-plausible");
-    if (el) el.setAttribute("data-domain", tags.plausibleDomain);
-  }
-  if (tags.clarityProjectId) {
-    loadScript(
-      "shipsite-clarity",
-      "",
-      `(function(c,l,a,r,i,t,y){c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);})(window,document,"clarity","script","${tags.clarityProjectId}");`
-    );
-  }
-}
