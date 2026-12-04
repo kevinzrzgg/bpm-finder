@@ -390,7 +390,31 @@ async function contactPost(request, env, url) {
     JSON.stringify({ name: name.slice(0, 500), email: email.slice(0, 320), message: message.slice(0, 5000) }),
     new Date().toISOString(),
   ).run();
+  await sendContactMail(env, { name, email, message, path });
   return json({ ok: true });
+}
+
+// The message also goes to the owner's inbox: Email Routing forwards the
+// site's hello@ address to the owner, so a form message is never left in a
+// table nobody reads. A mail failure never fails the stored message.
+async function sendContactMail(env, { name, email, message, path }) {
+  if (!env.CONTACT_MAIL?.send) return;
+  try {
+    await env.CONTACT_MAIL.send({
+      from: "BPM Finder contact form <hello@bpmfindertool.com>",
+      to: "hello@bpmfindertool.com",
+      subject: `BPM Finder contact: ${name || email}`,
+      text: [
+        `From: ${name || "(no name)"} <${email}>`,
+        `Page: ${path}`,
+        `Time: ${new Date().toISOString()}`,
+        "",
+        message,
+      ].join("\n"),
+    });
+  } catch (error) {
+    console.error("contact mail failed", error?.message ?? error);
+  }
 }
 
 // ---- events (the site's own counters; no platform involvement) ----

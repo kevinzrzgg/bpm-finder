@@ -127,6 +127,11 @@ export function SiteFooter({ config, strings }: { config: SiteConfig; strings: U
         {config.footerNote ? <p className="foot-note">{config.footerNote}</p> : null}
         <div className="foot-base">
           <span>{strings.footerCopyright.replace("{year}", String(new Date().getFullYear()))}</span>
+          {config.contactEmail ? (
+            <a className="foot-mail" href={`mailto:${config.contactEmail}`}>
+              {config.contactEmail}
+            </a>
+          ) : null}
           <a href="https://shipsite.ai" target="_blank" rel="noopener">
             Made with ShipSite.ai
           </a>

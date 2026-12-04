@@ -64,25 +64,6 @@
       ]
     },
     {
-      "id": "what-is-bpm",
-      "title": "What is BPM?",
-      "body": "BPM stands for beats per minute: how many steady beats a track carries in one minute. It is the number that tells you whether two songs can sit at the same speed.",
-      "items": [
-        {
-          "title": "The tempo scale",
-          "body": "Ambient and downtempo sit near 60–90 BPM, house around 120–128, drum and bass near 170–180. A reading far outside its genre's usual range is often a half or double reading, not a mistake."
-        },
-        {
-          "title": "Why key matters just as much",
-          "body": "Tempo makes two tracks matchable; key makes them pleasant together. Pairing tracks a Camelot step or two apart keeps harmonic mixing clean."
-        },
-        {
-          "title": "From reading to practice",
-          "body": "Producers set their project tempo to the track's before chopping samples; DJs set the deck's pitch range around it. One number, settled early, saves rework later."
-        }
-      ]
-    },
-    {
       "id": "accuracy",
       "title": "Why there is a confidence score",
       "body": "No detector is right every time, and this page will not pretend otherwise. Syncopated intros, half-time drums and heavy swing all produce readings that look plausible and are not.",
@@ -90,10 +71,6 @@
         {
           "title": "What the score means",
           "body": "A high score means the beat pattern was clean and consistent; a low score means the tempo estimation saw more than one possible grid and is telling you so."
-        },
-        {
-          "title": "Half and double candidates",
-          "body": "Many songs sit equally well at half tempo or double tempo. Both candidates are shown, so an 87 that is really a 174 is one glance away, not a trap."
         },
         {
           "title": "Verify in one click",
@@ -109,14 +86,6 @@
         {
           "title": "The results table",
           "body": "Track name, beats per minute, key, Camelot code and confidence score, one row per file. Sort by any column to find the slow track or the odd key."
-        },
-        {
-          "title": "CSV export",
-          "body": "Export the whole table as a CSV and drop it into your planning spreadsheet or your DJ software's notes field."
-        },
-        {
-          "title": "Private while it batches",
-          "body": "Each file is analysed on your device and never leaves it, so a folder of unreleased material is as safe as a single commercial track."
         }
       ]
     },
@@ -157,6 +126,18 @@
     {
       "question": "How accurate are the results?",
       "answer": "Every result carries its own confidence score instead of a blanket accuracy claim, so you know when to trust a number and when to check. When a reading is uncertain, the half-tempo and double-tempo candidates and the click-along metronome let you settle it by ear in seconds."
+    },
+    {
+      "question": "What is BPM?",
+      "answer": "BPM stands for beats per minute: how many steady beats a track carries in one minute. It is the number that tells you whether two songs can sit at the same speed. Ambient and downtempo sit near 60–90 BPM, house around 120–128, drum and bass near 170–180. A reading far outside its genre's usual range is often a half or double reading, not a mistake."
+    },
+    {
+      "question": "Why does key matter as much as tempo?",
+      "answer": "Tempo makes two tracks matchable; key makes them pleasant together. Pairing tracks a Camelot step or two apart keeps harmonic mixing clean."
+    },
+    {
+      "question": "What do I do with the number once I have it?",
+      "answer": "Producers set their project tempo to the track's before chopping samples; DJs set the deck's pitch range around it. One number, settled early, saves rework later."
     },
     {
       "question": "Something looks wrong: who do I write to?",

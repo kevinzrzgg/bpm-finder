@@ -77,3 +77,14 @@ database_id = "406c7433-986c-4b70-b472-d47a015d2c75"
 binding = "DB"
 database_name = "bpm-finder-db-production"
 database_id = "80cc5b40-8cb7-492d-b6dc-deaba04e1417"
+
+# The contact form's message reaches the owner's inbox through the site's own
+# Cloudflare Email Routing: hello@bpmfindertool.com forwards to the owner.
+
+[[env.preview.send_email]]
+name = "CONTACT_MAIL"
+destination_address = "hello@bpmfindertool.com"
+
+[[env.production.send_email]]
+name = "CONTACT_MAIL"
+destination_address = "hello@bpmfindertool.com"

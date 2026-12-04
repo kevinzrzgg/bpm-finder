@@ -19,6 +19,11 @@ export function ContactPage({ content, config }: { content: PageContent; config:
           <header className="page-head">
             <h1>{content.h1}</h1>
             {content.heroText ? <p className="lede"><CopyText text={content.heroText} /></p> : null}
+            {config.contactEmail ? (
+              <p className="contact-mail">
+                <a className="btn btn-secondary" href={`mailto:${config.contactEmail}`}>{config.contactEmail}</a>
+              </p>
+            ) : null}
             {asideCta ? (
               <p className="head-ctas">
                 <a className="btn btn-secondary" href={asideCta.href}>{asideCta.label}</a>
