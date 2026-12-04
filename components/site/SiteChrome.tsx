@@ -68,10 +68,14 @@ export function SiteHeader({ config, path, strings, currentPath }: HeaderProps) 
   );
   const account = me?.signed_in ? (
     <span className="signin-state" data-shipsite-plan={me.plan ?? undefined}>
-      <span className="signin-email">{me.email}</span>
-      <a className="signin-link" href="/api/auth/signout">
-        {strings.signOut}
+      <a className="signin-email" href="/account/" title="Your account">
+        {me.email}
       </a>
+      <form className="signin-signout" action="/api/auth/signout" method="post">
+        <button className="signin-link" type="submit">
+          {strings.signOut}
+        </button>
+      </form>
     </span>
   ) : signIn;
   const here = normalizePath(currentPath ?? pathname ?? path ?? "/");
