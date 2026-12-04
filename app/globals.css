@@ -1025,7 +1025,6 @@ button:not(:disabled){cursor:pointer}
 .plan-specs li::before{content:"";position:absolute;left:0;top:.55em;width:7px;height:7px;border-radius:1px;background:var(--secondary)}
 .plans-grid{gap:16px}
 .plan-card{padding:22px 20px}
-.account-hero-row{grid-template-columns:minmax(0,2fr) minmax(0,3fr)}
 .split figure img{aspect-ratio:4/3;object-fit:cover}
 /* 4: home depth: the two tall side photos read as a band, not a screen each */
 #what-is-bpm .split figure.wide img,#faq .split figure img{aspect-ratio:16/7}

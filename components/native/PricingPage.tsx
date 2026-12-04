@@ -114,6 +114,9 @@ function PlansSection({ section, strings, analyzeCta, manageLink }: { section: P
           in one synced library, and fixes a whole batch's octave at once.
         </figcaption>
       </figure>
+      <p className="plan-note">
+        <a data-shipsite-billing-portal href="/api/pay/portal">{strings.planManageBilling}</a>
+      </p>
     </section>
   );
 }

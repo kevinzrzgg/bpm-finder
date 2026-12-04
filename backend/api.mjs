@@ -65,13 +65,13 @@ function expiredStateCookie() {
 
 const PLANS = [
   { id: "free", label: "Free", price_usd: 0, billing: "none", library_limit: 0,
-    bulk_octave_fix: "preview, one track at a time", saved_settings: false, support: "help pages", renewal: "never, nothing to renew" },
+    bulk_octave_fix: "preview, one track at a time", bulk_fix_tracks_per_batch: 0, saved_settings: false, support: "help pages", renewal: "never, nothing to renew" },
   { id: "pro_monthly", label: "Pro monthly", price_usd: 9, billing: "monthly", library_limit: 500,
-    bulk_octave_fix: "500 tracks per batch", saved_settings: true, support: "priority email", renewal: "monthly, cancel anytime" },
+    bulk_octave_fix: "500 tracks per batch", bulk_fix_tracks_per_batch: 500, saved_settings: true, support: "priority email", renewal: "monthly, cancel anytime" },
   { id: "pro_annual", label: "Pro yearly", price_usd: 90, billing: "yearly", library_limit: 500,
-    bulk_octave_fix: "500 tracks per batch", saved_settings: true, support: "priority email", renewal: "yearly, cancel anytime" },
+    bulk_octave_fix: "500 tracks per batch", bulk_fix_tracks_per_batch: 500, saved_settings: true, support: "priority email", renewal: "yearly, cancel anytime" },
   { id: "pro_lifetime", label: "Pro Lifetime", price_usd: 99, billing: "once", library_limit: 1000,
-    bulk_octave_fix: "500 tracks per batch", saved_settings: true, support: "priority email", renewal: "none, ever" },
+    bulk_octave_fix: "500 tracks per batch", bulk_fix_tracks_per_batch: 500, saved_settings: true, support: "priority email", renewal: "none, ever" },
 ];
 
 const CHECKOUT_PLAN_IDS = new Map([
@@ -157,11 +157,16 @@ async function eventLogged(env, metric, eventId) {
   return Boolean(row?.results?.[0]?.hit);
 }
 
-async function recordEvent(env, metric, props) {
+// Payment events are written only by the Worker's own checkout route and webhook.
+const WORKER_ONLY_EVENTS = /^(purchase|refund|checkout_started|checkout_completed|plan_purchased|plan_cancelled)$/;
+function recordWorkerEvent(env, metric, props) { return recordEvent(env, metric, props, true); }
+async function recordEvent(env, metric, props, trusted = false) {
   if (!env.DB) return;
+  if (!trusted && WORKER_ONLY_EVENTS.test(String(metric))) return;
   await ensureEventTables(env);
   const clean = sanitizeMetric(metric);
   if (!clean) return;
+  if (WORKER_ONLY_EVENTS.test(clean)) return;
   await env.DB.prepare(
     `INSERT INTO shipsite_events (metric, total, updated_at) VALUES (?1, 1, datetime('now'))
      ON CONFLICT(metric) DO UPDATE SET total = total + 1, updated_at = datetime('now')`,
@@ -457,7 +462,7 @@ async function events(request, env, url, method) {
   const metric = sanitizeMetric(raw);
   if (!metric) return json({ error: "invalid_metric" }, 400);
   // The four checkout events are the payment webhook's to record, with its own amounts.
-  if (/^(purchase|refund|checkout_started|checkout_completed|plan_purchased|plan_cancelled)$/.test(metric)) {
+  if (WORKER_ONLY_EVENTS.test(metric)) {
     return json({ error: "checkout_events_come_from_the_webhook" }, 400);
   }
   if (isEvent && typeof body?.props?.path === "string") {
@@ -534,7 +539,7 @@ async function payCheckout(request, env, url) {
   });
   const data = await res.json().catch(() => ({}));
   if (!res.ok || !data?.url) return json({ error: "checkout_failed" }, 502);
-  await recordEvent(env, "checkout_started", { id: `evs_${String(data.id ?? "")}`, plan: CHECKOUT_PLAN_IDS.get((url.searchParams.get("plan") ?? "").trim()) ?? plan.id, amount_usd: plan.price_usd, currency: "usd" });
+  await recordWorkerEvent(env, "checkout_started", { id: `evs_${String(data.id ?? "")}`, plan: CHECKOUT_PLAN_IDS.get((url.searchParams.get("plan") ?? "").trim()) ?? plan.id, amount_usd: plan.price_usd, currency: "usd" });
   return redirect(data.url, 303);
 }
 
@@ -592,10 +597,10 @@ async function payWebhook(request, env) {
     if (plan && obj?.payment_status === "paid" && email) {
       await setPlan(env, email, plan.id, String(obj.id ?? "checkout"), "active");
       const amountUsd = typeof obj.amount_total === "number" ? obj.amount_total / 100 : null;
-      await recordEvent(env, "purchase", { tier: plan.id, plan: plan.id, amount_usd: amountUsd, currency: "usd" });
+      await recordWorkerEvent(env, "purchase", { tier: plan.id, plan: plan.id, amount_usd: amountUsd, currency: "usd" });
       // once per checkout: the event id is the checkout session's own
       if (await eventLogged(env, "checkout_completed", String(obj.id ?? ""))) return json({ received: true });
-      await recordEvent(env, "checkout_completed", { id: `evs_${String(obj.id ?? "")}`, plan: plan.id, amount_usd: amountUsd, currency: "usd" });
+      await recordWorkerEvent(env, "checkout_completed", { id: `evs_${String(obj.id ?? "")}`, plan: plan.id, amount_usd: amountUsd, currency: "usd" });
     }
   } else if (type === "customer.subscription.deleted") {
     if (env.DB) {
@@ -607,7 +612,7 @@ async function payWebhook(request, env) {
   } else if (type === "charge.refunded") {
     const email = obj?.customer_email ?? obj?.receipt_email;
     if (email && env.DB) await env.DB.prepare(`UPDATE users SET plan = 'free' WHERE email = ?1`).bind(email).run();
-    await recordEvent(env, "refund", { amount_usd: typeof obj?.amount_refunded === "number" ? obj.amount_refunded / 100 : null });
+    await recordWorkerEvent(env, "refund", { amount_usd: typeof obj?.amount_refunded === "number" ? obj.amount_refunded / 100 : null });
   }
   return json({ received: true });
 }
@@ -615,10 +620,10 @@ async function payWebhook(request, env) {
 async function payPortal(request, env, url) {
   if (!payEnabled(env)) return payHtmlPage("The account portal isn't connected yet", "Subscription management is still being switched on. Nothing was charged, and your plan is unaffected. Write to us through the contact page if you need help with a plan.", 503);
   const user = await userFromRequest(env, request);
-  if (!user) return json({ error: "not_signed_in" }, 401);
+  if (!user) return redirect(303, `/api/auth/google/start?returnTo=${encodeURIComponent("/api/pay/portal")}`);
   if (!env.DB) return json({ error: "storage_unavailable" }, 503);
   const sub = await env.DB.prepare(`SELECT processor_ref FROM subscriptions WHERE user_id = ?1`).bind(user.id).first();
-  if (!sub?.processor_ref) return json({ error: "no_subscription" }, 404);
+  if (!sub?.processor_ref) return payHtmlPage("No subscription on this account", "This Google account has no active subscription. If you pay for Pro with another address, sign in with that one; otherwise write to", 404);
   const subRes = await fetch(`https://api.stripe.com/v1/subscriptions/${encodeURIComponent(sub.processor_ref)}`, {
     headers: { authorization: `Bearer ${payKey(env)}` },
   });
