@@ -2,7 +2,7 @@
   "title": "BPM Finder vs Tunebat: Which Analyzer to Use | BPM Finder",
   "description": "An honest BPM Finder vs Tunebat comparison: on-device analysis, confidence scores, limits and export, backed by our own real output — then test your file free.",
   "h1": "BPM Finder vs Tunebat: an honest comparison",
-  "heroText": "If you have a file in hand and want a private, unlimited reading with the confidence shown, use the free analyzer on this site — your file never leaves your device and there is no account to open. If you want an established catalogue to search by song name plus Pro features on top of the analyzer, Tunebat may fit you better. We are independent and not affiliated with Tunebat; everything below is observed, dated and stated plainly.",
+  "heroText": "If you have a file in hand and want a private reading with the confidence shown, use the free analyzer on this site — your file never leaves your device and there is no account to open. If you want an established catalogue to search by song name plus Pro features on top of the analyzer, Tunebat may fit you better. We are independent and not affiliated with Tunebat; everything below is observed, dated and stated plainly.",
   "ctas": [
     {
       "label": "Analyze a file free",
@@ -22,7 +22,7 @@
       "items": [
         {
           "title": "Choose BPM Finder if",
-          "body": "You prep sets weekly from files you already have, you care that the file stays on your device, you want unlimited free analysis with a confidence score and half-time/double-time candidates, and a batch table with CSV export."
+          "body": "You prep sets weekly from files you already have, you care that the file stays on your device, you want free analysis with a confidence score and half-time/double-time candidates, and a batch table with CSV export."
         },
         {
           "title": "Choose Tunebat if",
@@ -65,7 +65,7 @@
         },
         {
           "title": "2. Read the result",
-          "body": "You get the beats per minute, the song key and the Camelot code, each with a confidence score and half-time or double-time candidates when the tempo is ambiguous."
+          "body": "You get the beats per minute with a confidence score, plus the song key and the Camelot code; half-time or double-time candidates appear when the tempo is ambiguous."
         },
         {
           "title": "3. Batch or export if needed",
@@ -96,7 +96,7 @@
         },
         {
           "title": "How accuracy is measured, not asserted",
-          "body": "Our published benchmark states its dataset, its Hit4 accuracy window (a reading counts as correct within a small tolerance, with octave errors handled explicitly) and the run date, so you can check the method yourself rather than take a 100% claim on faith. The maximum-accuracy cloud lane sits behind the [Pro plans](/pricing/)."
+          "body": "Our published benchmark states its dataset, its Hit4 accuracy window (a reading counts as correct within a small tolerance, with octave errors handled explicitly) and the run date, so you can check the method yourself rather than take a 100% claim on faith."
         }
       ]
     },
@@ -109,7 +109,7 @@
   "faq": [
     {
       "question": "Is Tunebat free?",
-      "answer": "Partly. Tunebat's analyzer has limited free use, with fuller features gated behind its Pro tier (observed 2026-12-02). BPM Finder's core analysis is unlimited and free with no account."
+      "answer": "Partly. Tunebat's analyzer has limited free use, with fuller features gated behind its Pro tier (observed 2026-12-02). BPM Finder's analyzer is free with no account."
     },
     {
       "question": "Which is more accurate?",
@@ -117,7 +117,7 @@
     },
     {
       "question": "Does my file get uploaded?",
-      "answer": "Not on BPM Finder. Analysis runs locally in your browser and the file never leaves your device — you can confirm it with a network recording in your browser's devtools. Tunebat processes files on its servers."
+      "answer": "Not on BPM Finder. The analyzer runs locally in your browser and the file never leaves your device — you can confirm it with a network recording in your browser's devtools. Tunebat processes files on its servers."
     },
     {
       "question": "What does the confidence score mean?",
@@ -129,7 +129,7 @@
     },
     {
       "question": "Who should pick which tool?",
-      "answer": "File in hand, privacy-minded, unlimited free use, batch and CSV export: BPM Finder. Song-name catalogue lookup or its Pro conveniences: Tunebat. The [tap tempo page](/tap-tempo/) is here if you have no file at all."
+      "answer": "File in hand, privacy-minded, free use, batch and CSV export: BPM Finder. Song-name catalogue lookup or its Pro conveniences: Tunebat. The [tap tempo page](/tap-tempo/) is here if you have no file at all."
     }
   ]
 }

@@ -390,7 +390,24 @@ async function contactPost(request, env, url) {
     JSON.stringify({ name: name.slice(0, 500), email: email.slice(0, 320), message: message.slice(0, 5000) }),
     new Date().toISOString(),
   ).run();
-  return json({ ok: true });
+  // Forward to the owner's inbox; the stored row above is the record, so a
+  // mail that cannot go out never fails the visitor's send.
+  let mailed = false;
+  if (env.SEND_EMAIL && env.CONTACT_MAIL_TO) {
+    try {
+      await env.SEND_EMAIL.send({
+        from: `BPM Finder contact <hello@bpmfindertool.com>`,
+        to: [env.CONTACT_MAIL_TO],
+        subject: `Contact form: ${name || email}${path && path !== "/" ? ` (${path})` : ""}`,
+        text: `From: ${name || "(no name)"} <${email}>\nPage: ${path}\nSent: ${new Date().toISOString()}\n\n${message}`,
+        replyTo: email,
+      });
+      mailed = true;
+    } catch (err) {
+      console.error("contact mail failed", err?.message ?? err);
+    }
+  }
+  return json({ ok: true, mailed });
 }
 
 // ---- events (the site's own counters; no platform involvement) ----

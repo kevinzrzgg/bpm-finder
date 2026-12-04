@@ -126,6 +126,7 @@ export function SiteFooter({ config, strings }: { config: SiteConfig; strings: U
         </div>
         {config.footerNote ? <p className="foot-note">{config.footerNote}</p> : null}
         <div className="foot-base">
+          <span><a className="foot-mail" href="mailto:hello@bpmfindertool.com">hello@bpmfindertool.com</a></span>
           <span>{strings.footerCopyright.replace("{year}", String(new Date().getFullYear()))}</span>
         </div>
       </div>

@@ -815,6 +815,7 @@ figcaption .credit {
   font-size: 13px;
   max-width: 70ch;
 }
+.foot-mail{font-weight:600;text-decoration:underline;text-underline-offset:3px}
 .foot-base {
   margin-top: 20px;
   display: flex;
@@ -1078,7 +1079,7 @@ button:not(:disabled){cursor:pointer}
 .drop-pad:focus-within{outline:2px solid var(--accent);outline-offset:2px}
 
 /* Pricing CTA slot while checkout is not connected: clearly not a button */
-.plan-soon{display:flex;align-items:center;justify-content:center;min-height:48px;margin:0;padding:0 16px;color:var(--text-dim);font-size:14px;text-align:center}
+.plan-soon{display:flex;align-items:center;justify-content:flex-start;min-height:48px;margin:0;padding:0 16px;color:var(--text-dim);font-size:14px;text-align:left}
 
 /* Tap strip lives inside the analyzer tool card (dark card context) */
 .tool-card .tap-strip{background:rgba(255,255,255,0.05);border:1px solid rgba(255,255,255,0.14);margin-top:14px}
@@ -1129,3 +1130,11 @@ button:not(:disabled){cursor:pointer}
 .tap-tempo-page .lede{margin-top:28px}
 .tap-hand-back{margin-top:28px}
 @media (max-width:640px){.tool-card.tap-tempo-tool{padding:20px 16px 16px}.tap-tempo-tool .tap-pad{min-height:96px;font-size:24px}}
+
+/* ---- owner: home in a wide layout; example button reachable on a phone ---- */
+@media (min-width:1280px){
+  .home-main .container-site{max-width:1400px}
+}
+@media (max-width:640px){
+  .example-row .example-cta{min-height:44px;display:inline-flex;align-items:center}
+}

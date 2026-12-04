@@ -3,7 +3,7 @@
   "description": "Free BPM finder in your browser: drop in any song file and get its beats per minute, musical key and Camelot code, plus a confidence score. No account, no audio uploaded.",
   "dateModified": "2026-12-03",
   "h1": "BPM Finder: find any song's tempo and key, free in your browser",
-  "heroText": "BPM Finder reads any song file and gives you its tempo and key in seconds, right in your browser. Drop in an MP3 or WAV and you get the beats per minute and the musical key, each reading with a confidence score. No audio uploads: your track never leaves your device. DJs use it for beatmatching, producers for sample work. Free, with no account.",
+  "heroText": "BPM Finder reads any song file and gives you its tempo and key in seconds, right in your browser. Drop in an MP3 or WAV and you get the beats per minute with a confidence score, plus the musical key. No audio uploads: your track never leaves your device. DJs use it for beatmatching, producers for sample work. Free, with no account.",
   "ctas": [
     {
       "label": "Analyze a file now",
@@ -148,7 +148,7 @@
     },
     {
       "question": "Is it really free, and do I need an account?",
-      "answer": "Yes, and no. Analysis is free and unlimited: no sign-up, no quota and no payment for the core job. Files never leave your device, so there is nothing an account would add. The paid Pro plan adds workflow extras, a synced library and bulk octave fixes, which are set out on the [pricing page](/pricing/)."
+      "answer": "Yes, and no. Analysis is free: no sign-up, no quota and no payment for the core job. Files never leave your device, so there is nothing an account would add. The paid Pro plan adds workflow extras, a synced library and bulk octave fixes, which are set out on the [pricing page](/pricing/)."
     },
     {
       "question": "Where do my files go?",
@@ -196,7 +196,7 @@
             "name": "Is it really free, and do I need an account?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "Analysis is free and unlimited: no sign-up, no quota and no payment for the core job. Files never leave your device. The paid Pro plan adds a synced library and bulk octave fixes."
+              "text": "Analysis is free: no sign-up, no quota and no payment for the core job. Files never leave your device. The paid Pro plan adds a synced library and bulk octave fixes."
             }
           },
           {

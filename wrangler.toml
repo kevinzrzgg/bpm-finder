@@ -42,6 +42,15 @@ binding = "CF_VERSION_METADATA"
 SHIPSITE_PROJECT_ID = "prj_b4cbddc3-7bb"
 NEXT_PUBLIC_SITE_URL = "https://prj-b4cbddc3-7bb-bpm-finder.shipsite-preview.dev"
 SHIPSITE_ENVIRONMENT = "preview"
+CONTACT_MAIL_TO = "kevinzrzgg@gmail.com"
+
+# Every message from the contact form is forwarded to the owner (verified
+# destination of the hello@ routing rule).
+[[env.preview.send_email]]
+name = "SEND_EMAIL"
+
+[env.preview.send_email.allowed_destinations]
+"kevinzrzgg@gmail.com" = "owner"
 
 [env.production]
 name = "shipsite-site-prj-b4cbddc3-7bb-bpm-finder"
@@ -63,6 +72,13 @@ binding = "CF_VERSION_METADATA"
 SHIPSITE_PROJECT_ID = "prj_b4cbddc3-7bb"
 NEXT_PUBLIC_SITE_URL = "https://bpmfindertool.com"
 SHIPSITE_ENVIRONMENT = "production"
+CONTACT_MAIL_TO = "kevinzrzgg@gmail.com"
+
+[[env.production.send_email]]
+name = "SEND_EMAIL"
+
+[env.production.send_email.allowed_destinations]
+"kevinzrzgg@gmail.com" = "owner"
 
 # The site's own D1 databases (recorded per environment so QA's test rows
 # never reach the visitors' data). Migrations: migrations/, applied by hand

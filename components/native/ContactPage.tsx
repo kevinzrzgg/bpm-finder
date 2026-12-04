@@ -19,6 +19,7 @@ export function ContactPage({ content, config }: { content: PageContent; config:
           <header className="page-head">
             <h1>{content.h1}</h1>
             {content.heroText ? <p className="lede"><CopyText text={content.heroText} /></p> : null}
+            <p className="contact-mail">Email us directly: <a className="foot-mail" href="mailto:hello@bpmfindertool.com">hello@bpmfindertool.com</a></p>
             {asideCta ? (
               <p className="head-ctas">
                 <a className="btn btn-secondary" href={asideCta.href}>{asideCta.label}</a>
