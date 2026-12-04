@@ -948,7 +948,7 @@ export function BpmAnalyzer({ strings, heading, tapStrip }: { strings: UiStrings
 
               <div className="tool-foot">
                 <div className="actions-inline">
-                  <button type="button" className="link-quiet" onClick={exportCsv}>
+                  <button type="button" className="btn-export" onClick={exportCsv}>
                     {strings.exportCsv}
                   </button>
                   <span role="status" aria-live="polite" className="lbl">

@@ -1134,6 +1134,14 @@ button:not(:disabled){cursor:pointer}
 .tap-hand-back{margin-top:28px}
 @media (max-width:640px){.tool-card.tap-tempo-tool{padding:20px 16px 16px}.tap-tempo-tool .tap-pad{min-height:96px;font-size:24px}}
 
+/* ---- result finishing action (Export CSV): a real button with a 40px+ hit box ---- */
+.tool-foot .actions-inline{display:flex;align-items:center;gap:16px;flex-wrap:wrap}
+.btn-export{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:10px 20px;background:var(--surface-raised);color:var(--text);border:1px solid var(--edge-strong);border-radius:var(--radius-small);font-weight:600;font-size:15px;text-decoration:none}
+.btn-export:hover{border-color:var(--secondary);background:#26362f}
+.btn-export:active{background:#0a0f0d}
+.btn-export:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+@media (max-width:640px){.tool-foot .actions-inline{flex-direction:column;align-items:stretch;width:100%}.tool-foot .btn-export{width:100%}}
+
 /* ---- owner: home in a wide layout; example button reachable on a phone ---- */
 @media (min-width:1280px){
   .home-main .container-site{max-width:1400px}
