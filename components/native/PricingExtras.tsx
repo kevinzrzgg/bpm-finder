@@ -7,7 +7,7 @@ import type { UiStrings } from "../../lib/ui-strings";
 // What the pricing page shows once the site's own Worker has answered:
 // the visitor's plan and the way to manage or cancel it, and price_view (when the
 // prices are seen); cta_click comes from the marked buy buttons (lib/shipsite-funnel.ts).
-export function PricingExtras({ strings }: { strings: UiStrings }) {
+export function PricingExtras({ strings, salesAllowed }: { strings: UiStrings; salesAllowed: boolean }) {
   const [me, setMe] = useState<{ signed_in: boolean; plan?: string } | null>(null);
   useEffect(() => {
     track("price_view", { path: "/pricing/" });
@@ -17,8 +17,10 @@ export function PricingExtras({ strings }: { strings: UiStrings }) {
       .then((d) => (d && typeof d.signed_in === "boolean" ? setMe(d) : null))
       .catch(() => {});
   }, []);
-  // The way to manage or cancel a subscription is listed for everyone: a
-  // signed-out visitor who follows it is signed in first and then reaches it.
+  // The way to manage or cancel a subscription is listed once the site sells:
+  // while sales are paused (free-first) nobody holds a plan, so no /api/pay
+  // link is rendered; when sales are on, a signed-out visitor who follows it
+  // is signed in first and then reaches it.
   return (
     <p className="price-note plan-status">
       {me?.signed_in ? (
@@ -26,9 +28,11 @@ export function PricingExtras({ strings }: { strings: UiStrings }) {
           {me.plan && me.plan !== "free" ? strings.planActive.replace("{plan}", me.plan) : strings.planFreeAccount}
         </span>
       ) : null}{" "}
-      <a className="link-quiet" href="/api/pay/portal" data-shipsite-billing-portal>
-        {strings.managePlan}
-      </a>
+      {salesAllowed ? (
+        <a className="link-quiet" href="/api/pay/portal" data-shipsite-billing-portal>
+          {strings.managePlan}
+        </a>
+      ) : null}
     </p>
   );
 }

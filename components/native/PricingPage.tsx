@@ -30,7 +30,7 @@ function formatDate(iso: string): string {
   }
 }
 
-function PlansSection({ section, strings, analyzeCta }: { section: PageSection; strings: UiStrings; analyzeCta?: { label: string; href: string } }) {
+function PlansSection({ section, strings, analyzeCta, salesAllowed }: { section: PageSection; strings: UiStrings; analyzeCta?: { label: string; href: string }; salesAllowed: boolean }) {
   const items = section.items ?? [];
   const free = items[0];
   const pro = items[1];
@@ -39,7 +39,7 @@ function PlansSection({ section, strings, analyzeCta }: { section: PageSection; 
     <section id={section.id} className="section">
       <h2>{section.title}</h2>
       <p className="section-lede">{section.body ? <CopyText text={section.body} /> : null}</p>
-      <FreeNowNote text="Paid plans are coming soon. Everything on the Free plan — the BPM and key analyzer, the batch table and CSV export — is free to use now, no account needed." />
+      <FreeNowNote salesAllowed={salesAllowed} text="Paid plans are coming soon. Everything on the Free plan — the BPM and key analyzer, the batch table and CSV export — is free to use now, no account needed." />
       <BillingToggle strings={strings}>
         <div className="plans-grid">
           {free ? (
@@ -81,8 +81,7 @@ function PlansSection({ section, strings, analyzeCta }: { section: PageSection; 
                 ))}
               </ul>
               <div className="plan-cta">
-                <PlanBuy comingSoon="Coming soon"><a className="btn btn-primary only-monthly" href="/api/pay/checkout?plan=pro" data-shipsite-checkout data-shipsite-cta data-product="pro" data-shipsite-moment="page" data-shipsite-offer="pro">Start Pro monthly</a>
-                <a className="btn btn-primary only-annual" href="/api/pay/checkout?plan=pro-annual" data-shipsite-checkout data-shipsite-cta data-product="pro-annual" data-shipsite-moment="page" data-shipsite-offer="pro-annual">Start Pro yearly</a></PlanBuy>
+                <PlanBuy comingSoon="Coming soon" salesAllowed={salesAllowed} links={[{ plan: "pro", label: "Start Pro monthly", className: "btn btn-primary only-monthly" }, { plan: "pro-annual", label: "Start Pro yearly", className: "btn btn-primary only-annual" }]} />
               </div>
             </article>
           ) : null}
@@ -100,13 +99,13 @@ function PlansSection({ section, strings, analyzeCta }: { section: PageSection; 
                 ))}
               </ul>
 <div className="plan-cta">
-                <PlanBuy comingSoon="Coming soon"><a className="btn btn-primary" href="/api/pay/checkout?plan=pro-lifetime" data-shipsite-checkout data-shipsite-cta data-product="pro-lifetime" data-shipsite-moment="page" data-shipsite-offer="pro-lifetime">Buy Pro Lifetime</a></PlanBuy>
+                <PlanBuy comingSoon="Coming soon" salesAllowed={salesAllowed} links={[{ plan: "pro-lifetime", label: "Buy Pro Lifetime" }]} />
               </div>
             </article>
           ) : null}
         </div>
       </BillingToggle>
-      <PricingExtras strings={strings} />
+      <PricingExtras strings={strings} salesAllowed={salesAllowed} />
       <figure className="photo-band">
         <img
           src="/images/account-library.png"
@@ -187,9 +186,9 @@ function FaqSection({ section }: { section: PageSection }) {
   );
 }
 
-function renderSection(section: PageSection, strings: UiStrings, analyzeCta: { label: string; href: string } | undefined, siteFaq?: { question: string; answer: string }[]) {
+function renderSection(section: PageSection, strings: UiStrings, analyzeCta: { label: string; href: string } | undefined, salesAllowed: boolean, siteFaq?: { question: string; answer: string }[]) {
   if (section.id === "faq" && siteFaq?.length) return <FaqSection key={section.id} section={{ ...section, faq: siteFaq } as unknown as PageSection} />;
-  if (section.id === "plans") return <PlansSection key={section.id} section={section} strings={strings} analyzeCta={analyzeCta} />;
+  if (section.id === "plans") return <PlansSection key={section.id} section={section} strings={strings} analyzeCta={analyzeCta} salesAllowed={salesAllowed} />;
   if (section.table) return <ComparisonSection key={section.id} section={section} strings={strings} />;
   if ((section as unknown as { faq?: unknown }).faq) return <FaqSection key={section.id} section={section} />;
   return (
@@ -234,7 +233,7 @@ export function PricingPage({ content, config }: Props) {
               <a className="link-quiet" href="/bpm-finder-vs-tunebat/">BPM Finder vs Tunebat</a>
             </div>
           </div>
-          {content.sections.map((s) => renderSection(s, strings, analyzeCta, content.faq))}
+          {content.sections.map((s) => renderSection(s, strings, analyzeCta, config.publicSalesAllowed !== false, content.faq))}
         </div>
       </main>
       <SiteFooter config={config} strings={strings} />
