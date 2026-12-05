@@ -993,7 +993,24 @@ figcaption .credit {
 .contact-aside p{color:#b9c8c0;font-size:15px;line-height:1.55;margin:0 0 10px}
 @media (max-width:960px){.contact-grid{grid-template-columns:1fr}}
 
-/* ————— Account ————— */
+/* /account/: the analyzer deck and the synced-library panel */
+.account-page .account-deck { margin-block: 24px 40px; }
+.account-page .account-deck .tool-analyzer { padding-inline: 0; border: 0; background: none; }
+.account-page .account-deck [data-capability] { max-width: none; }
+.account-section .account-panel, .account-grid { max-width: 1100px; }
+.account-page .account-card { max-width: none; }
+.account-page .account-card .btn, .account-actions .btn { min-height: 44px; margin-top: 8px; margin-right: 8px; }
+.account-page .account-card > p { margin-block: 0 8px; }
+.lib-table.data-table-wrap { overflow-x: auto; }
+.lib-table table { width: 100%; min-width: 720px; }
+.lib-table th:first-child, .lib-table td:first-child { width: 44px; }
+.lib-table td input[type=checkbox] { width: 20px; height: 20px; accent-color: var(--accent, #e8c547); }
+.lib-table .name-cell { max-width: 320px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.lib-actions { display: flex; flex-wrap: wrap; gap: 8px 0; margin-top: 20px; }
+.lib-actions .btn, .lib-actions .btn-export { min-height: 44px; }
+.lib-confirm { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; margin-top: 16px; min-height: 48px; }
+.lib-confirm .btn { margin: 0; }
+
 .account-hero-row{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:40px;align-items:start;padding-top:44px}
 .account-hero .head-actions{justify-content:flex-start;margin-top:22px}
 .account-hero .lede{max-width:44ch}

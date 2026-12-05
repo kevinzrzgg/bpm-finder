@@ -85,7 +85,13 @@ function beatsFor(duration: number, bpm: number, firstBeatSec: number): number[]
   return out;
 }
 
-export function BpmAnalyzer({ strings, heading, tapStrip }: { strings: UiStrings; heading?: ReactNode; tapStrip?: ReactNode }) {
+export type AnalyzerTrack = Track;
+export type AnalyzerResult = AnalysisResult;
+// An extra action on the finished result (the account page's "Save to
+// library"); the home page passes none.
+export type AnalyzerResultActions = (a: { track: Track; result: AnalysisResult; bpm: number }) => ReactNode;
+
+export function BpmAnalyzer({ strings, heading, tapStrip, resultActions }: { strings: UiStrings; heading?: ReactNode; tapStrip?: ReactNode; resultActions?: AnalyzerResultActions }) {
   const [tracks, setTracksState] = useState<Track[]>([]);
   const tracksRef = useRef<Track[]>([]);
   const [selectedId, setSelectedId] = useState<string | null>(null);
@@ -841,7 +847,7 @@ export function BpmAnalyzer({ strings, heading, tapStrip }: { strings: UiStrings
         ) : null}
       </div>
 
-      <div className="readout" data-tool-output={state === "idle" ? undefined : ""} data-state={state} aria-live="off">
+      <div className="readout" data-tool-output="" data-state={state} aria-live="off">
         <div className="grid-lines" aria-hidden="true">
           <i />
           <i />
@@ -951,6 +957,9 @@ export function BpmAnalyzer({ strings, heading, tapStrip }: { strings: UiStrings
                   <button type="button" className="btn-export" onClick={exportCsv}>
                     {strings.exportCsv}
                   </button>
+                  {resultActions && current?.result
+                    ? resultActions({ track: current, result: current.result, bpm: displayBpm(current) ?? current.result.bpm })
+                    : null}
                   <span role="status" aria-live="polite" className="lbl">
                     {copiedNote ?? ""}
                   </span>

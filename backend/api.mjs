@@ -12,7 +12,10 @@
 //   POST /api/auth/signout           → { ok: true } (GET redirects)
 //   GET  /api/library                → { tracks, limit, plan }
 //   POST /api/library                → whole-library replace { saved, limit }
+//   POST /api/library/track          → save one result { ok, id, limit } (Pro)
+//   POST /api/library/octave         → { ids, factor: 0.5 | 2 } bulk halve/double (Pro)
 //   DEL  /api/library/:id            → { deleted: true }
+//   (every library route: 401 signed out, 402 pro_required on a free plan)
 //   POST /api/_site/contact          → shipsite_contact_messages, { ok: true }
 //   GET  /api/_site/events?metric=x  → { count }; POST bumps the counter
 //   GET  /api/pay/status             → { keysBound, mode }
@@ -329,11 +332,83 @@ function googleGate(env) {
   return googleReady(env) ? null : json({ error: "google_not_connected" }, 503);
 }
 
+// The synced library is a Pro feature: a free account is refused with a clear
+// reason, and the plan's track limit is enforced here, not on the page.
+function proGate(user) {
+  if (!user) return json({ error: "not_signed_in" }, 401);
+  const limit = planLimit(user.plan);
+  if (limit <= 0) return json({ error: "pro_required", reason: "The synced library is a Pro feature.", upgrade: "/pricing/" }, 402);
+  return null;
+}
+
+function cleanTrack(t) {
+  if (!t || typeof t.filename !== "string" || !t.filename.trim() || typeof t.bpm !== "number" || !Number.isFinite(t.bpm)) return null;
+  return {
+    filename: t.filename.trim().slice(0, 500),
+    bpm: t.bpm,
+    octave: optStr(t.octave),
+    key: optStr(t.key),
+    camelot: optStr(t.camelot),
+    confidence: optNum(t.confidence),
+    first_beat_offset: optNum(t.first_beat_offset),
+  };
+}
+
+async function libraryCount(env, userId) {
+  const row = await env.DB.prepare(`SELECT COUNT(*) AS n FROM library_tracks WHERE user_id = ?1`).bind(userId).first();
+  return (row && Number(row.n)) || 0;
+}
+
+// POST /api/library/track — save one result.
+async function libraryAdd(request, env) {
+  const gate = googleGate(env);
+  if (gate) return gate;
+  const user = await userFromRequest(env, request);
+  const blocked = proGate(user);
+  if (blocked) return blocked;
+  let body;
+  try { body = await request.json(); } catch { return json({ error: "invalid_json" }, 400); }
+  const clean = cleanTrack(body?.track ?? body);
+  if (!clean) return json({ error: "invalid_track" }, 400);
+  const limit = planLimit(user.plan);
+  if ((await libraryCount(env, user.id)) >= limit) return json({ error: "library_limit_reached", limit }, 409);
+  const id = trkId();
+  await env.DB.prepare(
+    `INSERT INTO library_tracks (id, user_id, filename, bpm, octave, "key", camelot, confidence, first_beat_offset, updated_at)
+     VALUES (?1, ?2, ?3, ?4, ?5, ?6, ?7, ?8, ?9, datetime('now'))`,
+  ).bind(id, user.id, clean.filename, clean.bpm, clean.octave, clean.key, clean.camelot, clean.confidence, clean.first_beat_offset).run();
+  return json({ ok: true, id, limit });
+}
+
+// POST /api/library/octave — halve or double the selected tracks' BPM in one request.
+async function libraryOctave(request, env) {
+  const gate = googleGate(env);
+  if (gate) return gate;
+  const user = await userFromRequest(env, request);
+  const blocked = proGate(user);
+  if (blocked) return blocked;
+  let body;
+  try { body = await request.json(); } catch { return json({ error: "invalid_json" }, 400); }
+  const factor = body?.factor;
+  if (factor !== 0.5 && factor !== 2) return json({ error: "invalid_factor" }, 400);
+  const ids = Array.isArray(body?.ids) ? body.ids.filter((x) => typeof x === "string").slice(0, 2000) : [];
+  if (!ids.length) return json({ error: "invalid_ids" }, 400);
+  const stmts = ids.map((id) =>
+    env.DB.prepare(
+      `UPDATE library_tracks SET bpm = ROUND(bpm * ?3, 2), octave = ?4, updated_at = datetime('now') WHERE id = ?1 AND user_id = ?2 AND bpm > 0`,
+    ).bind(id, user.id, factor, factor === 0.5 ? "half" : "double"),
+  );
+  const out = await env.DB.batch(stmts);
+  const changed = out.reduce((n, r) => n + (Number(r?.meta?.changes) || 0), 0);
+  return json({ ok: true, updated: changed, factor });
+}
+
 async function libraryGet(request, env) {
   const gate = googleGate(env);
   if (gate) return gate;
   const user = await userFromRequest(env, request);
-  if (!user) return json({ error: "not_signed_in" }, 401);
+  const blocked = proGate(user);
+  if (blocked) return blocked;
   const result = await env.DB.prepare(
     `SELECT id, filename, bpm, octave, "key" AS key, camelot, confidence, first_beat_offset, updated_at
      FROM library_tracks WHERE user_id = ?1 ORDER BY updated_at DESC, id DESC LIMIT 2000`,
@@ -345,7 +420,8 @@ async function libraryPost(request, env) {
   const gate = googleGate(env);
   if (gate) return gate;
   const user = await userFromRequest(env, request);
-  if (!user) return json({ error: "not_signed_in" }, 401);
+  const blocked = proGate(user);
+  if (blocked) return blocked;
   let body;
   try { body = await request.json(); } catch { return json({ error: "invalid_json" }, 400); }
   const tracks = body?.tracks;
@@ -384,7 +460,8 @@ async function libraryDelete(request, env, path) {
   const gate = googleGate(env);
   if (gate) return gate;
   const user = await userFromRequest(env, request);
-  if (!user) return json({ error: "not_signed_in" }, 401);
+  const blocked = proGate(user);
+  if (blocked) return blocked;
   let id;
   try { id = decodeURIComponent(path.slice("/api/library/".length)); } catch { id = ""; }
   if (!id) return json({ error: "not_found" }, 404);
@@ -749,6 +826,8 @@ async function route(request, env, url) {
 
   if (path === "/api/library" && method === "GET") return libraryGet(request, env);
   if (path === "/api/library" && method === "POST") return libraryPost(request, env);
+  if (path === "/api/library/track" && method === "POST") return libraryAdd(request, env);
+  if (path === "/api/library/octave" && method === "POST") return libraryOctave(request, env);
   if (path.startsWith("/api/library/") && method === "DELETE") return libraryDelete(request, env, path);
 
   if (path === "/api/_site/contact" && method === "POST") return contactPost(request, env, url);
