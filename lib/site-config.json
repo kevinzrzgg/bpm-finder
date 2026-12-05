@@ -259,6 +259,17 @@
       "verdict": "not_applicable",
       "publicExposure": true,
       "lastModified": "2026-12-04"
+    },
+    {
+      "path": "/bpm-key-finder/",
+      "contentKey": "bpm-key-finder",
+      "role": "guide",
+      "title": "BPM & Key Finder – Find a Song's Tempo and Key Free | BPM Finder",
+      "description": "Find the BPM and key of any song file in your browser. On-device analysis with confidence scores, no upload, no account. Free BPM and key finder.",
+      "index": true,
+      "navLabel": "BPM & Key Finder",
+      "lastModified": "2026-12-05",
+      "canonical": "/bpm-key-finder/"
     }
   ],
   "nav": [
@@ -277,6 +288,10 @@
     {
       "label": "BPM Finder vs Tunebat",
       "href": "/bpm-finder-vs-tunebat/"
+    },
+    {
+      "label": "BPM & Key Finder",
+      "href": "/bpm-key-finder/"
     }
   ],
   "navGroups": [],
