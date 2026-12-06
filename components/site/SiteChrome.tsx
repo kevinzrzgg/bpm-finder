@@ -159,11 +159,6 @@ export function SiteFooter({ config, strings }: { config: SiteConfig; strings: U
         <div className="foot-base">
           <span><a className="foot-mail" href="mailto:hello@bpmfindertool.com">hello@bpmfindertool.com</a></span>
           <span>{strings.footerCopyright.replace("{year}", String(new Date().getFullYear()))}</span>
-          <span>
-            <a href="https://shipsite.ai" rel="noopener">
-              Made with ShipSite.ai
-            </a>
-          </span>
         </div>
       </div>
     </footer>
