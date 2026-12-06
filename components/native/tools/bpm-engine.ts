@@ -373,8 +373,18 @@ async function tempoAndPhase(
   }
   const best0 = { L: best.L, s: best.s };
   let chosen: Cand = { L: best.L, s: best.s, g: -Infinity };
-  for (const c of cands) {
-    if (c.g > chosen.g) chosen = c;
+  // Pulse-grid scores lean to the coarser grid whenever the energy repeats
+  // at both levels (a two-beat chord change under a four-beat phrase), which
+  // read a clean 120 BPM click track as 60. Weight each candidate by a log
+  // tempo prior centred on 120 BPM (Ellis 2007: one octave wide), so a finer
+  // grid wins when both explain the onsets about equally.
+  const prior = (L: number): number => {
+    const oct = Math.log2((60 * fps) / L / 120);
+    return Math.exp(-0.5 * (oct / 0.9) ** 2);
+  };
+  const scored = cands.map((c) => ({ c, v: c.g * prior(c.L) }));
+  for (const { c, v } of scored) {
+    if (v > chosen.g * prior(chosen.L)) chosen = { L: c.L, s: c.s, g: c.g };
   }
   if (chosen.g > 0) best = { L: chosen.L, s: chosen.s };
 
@@ -515,7 +525,7 @@ async function tempoAndPhase(
   // Confidence: the winning tempo's dominance over the best non-family peak,
   // blended with the grid clarity.
   const rival = third ? third.s : med * 1.05;
-  const dominance = Math.max(0, Math.min(1, 1 - rival / Math.max(best.s, 1e-9)));
+  const dominance = Math.max(0, Math.min(1, 1 - rival / Math.max(best.s, 1e-9)));;
   const confidence = Math.max(1, Math.min(100, Math.round(100 * (0.55 * Math.pow(dominance, 0.6) + 0.45 * clarity))));
 
   return {
@@ -623,7 +633,11 @@ function refinePeriod(
   let bestSlope = -1;
   let bestScore = -Infinity;
   for (const c0 of cands) {
-    if (!(c0 > 0) || c0 < tSweep / 4 || c0 > tSweep * 4) continue;
+    // A refinement, not a second octave decision: the comb and the pulse-grid
+    // scoring above already chose the beat. On dense onsets (a melodic run
+    // between the beats) the median gap is a sixteenth and the best-supported
+    // fit jumped to the bar, reading a 120 BPM click track as 32.7.
+    if (!(c0 > 0) || c0 < tSweep * 0.9 || c0 > tSweep * 1.1) continue;
     const t0 = fit[0];
     const ks: number[] = [];
     const vs: number[] = [];
@@ -690,7 +704,119 @@ function refinePeriod(
       bestSlope = slope;
     }
   }
-  return bestSlope > 0 ? bestSlope * fps : -1;
+  if (bestSlope <= 0) return -1;
+  // Sample-level lock: the envelope hops are coarse (2-3 ms), so the median fit still
+  // carries a fraction of a percent of error. Re-measure the period against a
+  // sample-resolution energy-rise curve with a 2.5 ms window (short enough to see
+  // a click's attack): a coarse grid search (periods within ±1% of the fit at
+  // a 0.025% step, every phase) finds the grid collecting the most rise, a
+  // fine pass narrows it, then every beat is snapped to the start of its attack
+  // and a line is fitted through them (slope = the period). This is a
+  // measurement, not a snap: a track whose onsets are not evenly spaced lands
+  // wherever its attacks start.
+  if (!mono || !sr) return bestSlope * fps;
+  const n = mono.length;
+  const w = Math.max(3, Math.round(sr / 400));
+  const cum = new Float64Array(n + 1);
+  for (let i = 0; i < n; i += 1) cum[i + 1] = cum[i] + mono[i] * mono[i];
+  let rMax = 0;
+  for (let i = w; i + w <= n; i += 1) {
+    const v = cum[i + w] - 2 * cum[i] + cum[i - w];
+    if (v > rMax) rMax = v;
+  }
+  if (!(rMax > 0)) return bestSlope * fps;
+  const rise = new Float32Array(n);
+  for (let i = w; i + w <= n; i += 1) {
+    const v = cum[i + w] - 2 * cum[i] + cum[i - w];
+    rise[i] = v > 0 ? v / rMax : 0;
+  }
+  const mid = times[times.length >> 1];
+  const slopeSamples = bestSlope * sr;
+  const span = [w, n - w];
+  const gridScore = (p: number, origin: number): number => {
+    const k0 = Math.ceil((span[0] - p - origin) / p);
+    const k1 = Math.floor((span[1] + p - origin) / p);
+    let s = 0;
+    let c = 0;
+    for (let i = k0; i <= k1; i += 1) {
+      const x = origin + i * p;
+      if (x < w || x >= n - w) continue;
+      const j = Math.floor(x);
+      const f = x - j;
+      s += rise[j] + (rise[j + 1] - rise[j]) * f;
+      c += 1;
+    }
+    return c > 0 ? s / c : 0;
+  };
+  // Best phase for one period: the phase is swept no coarser than the rise
+  // window, so a narrow attack is never stepped over.
+  const bestPhase = (p: number): number => {
+    let origin = mid;
+    let bestV = -1;
+    const phStep = Math.max(1, Math.round(w / 4));
+    const phases = Math.ceil(p / phStep);
+    for (let ph = 0; ph < phases; ph += 1) {
+      const o = mid + (ph / phases) * p;
+      const v = gridScore(p, o);
+      if (v > bestV) {
+        bestV = v;
+        origin = o;
+      }
+    }
+    return origin;
+  };
+  // Coarse pass: the period within ±1% of the fit that collects the most rise.
+  let bestP = slopeSamples;
+  let bestOrigin = mid;
+  let bestV = -1;
+  for (let pi = -40; pi <= 40; pi += 1) {
+    const p = slopeSamples * (1 + pi / 4000);
+    const origin = bestPhase(p);
+    const v = gridScore(p, origin);
+    if (v > bestV) {
+      bestV = v;
+      bestP = p;
+      bestOrigin = origin;
+    }
+  }
+  // Fine pass: a hundredth of the coarse step around the best period, each with
+  // its own best phase.
+  const stepP = bestP / 4000;
+  let fineP = bestP;
+  let fineO = bestOrigin;
+  let fineV = bestV;
+  for (let pi = -100; pi <= 100; pi += 1) {
+    const p = bestP + (pi / 100) * stepP;
+    const origin = bestPhase(p);
+    const v = gridScore(p, origin);
+    if (v > fineV) {
+      fineV = v;
+      fineP = p;
+      fineO = origin;
+    }
+  }
+  // Snap every beat of the fine grid to its attack and fit
+  // a straight line through the snapped positions (slope = the period), which
+  // averages out the jitter of single attacks.
+  const k0 = Math.ceil((span[0] - fineO) / fineP);
+  const k1 = Math.floor((span[1] - fineO) / fineP);
+  let sn = 0, sx = 0, sy = 0, sxx = 0, sxy = 0;
+  for (let i = k0; i <= k1; i += 1) {
+    const x = Math.round(fineO + i * fineP);
+    if (x - w < w || x + w >= n - w) continue;
+    let top = -1;
+    for (let j = x - w; j <= x + w; j += 1) if (rise[j] > top) top = rise[j];
+    // The attack starts where the rise first climbs, not at its peak: a beat's
+    // peak lands wherever its own loudest sample is, its start is the beat.
+    const level = Math.max(0.03, 0.08 * top);
+    let at = x;
+    for (let j = x - w; j <= x + w; j += 1) {
+      if (rise[j] > level) { at = j; break; }
+    }
+    sn += 1; sx += i; sy += at; sxx += i * i; sxy += i * at;
+  }
+  const p = sn >= 2 && sn * sxx - sx * sx !== 0 ? (sn * sxy - sx * sy) / (sn * sxx - sx * sx) : fineP;
+  return (p / sr) * fps;
 }
 
 /** Chroma energies from a coarser pass, then Krumhansl-Schmuckler correlation. */
@@ -733,7 +859,12 @@ export async function keyFromChroma(
 
         const bass = midi < 55 ? 2.2 : midi < 67 ? 1.4 : 1;
 
-        chroma[pc] += Math.sqrt(mag) * bass;
+        // Magnitude, not its square root: the root compresses the peaks and
+        // lifts the noise floor, so on a quiet or 8-bit file the thousands of
+        // noise bins (clicks, quantisation) outvote the few tonal peaks and
+        // the key flips between sample rates (C major at 8 kHz, C minor at
+        // 11 kHz on one file). A tonal peak must dominate its own noise.
+        chroma[pc] += mag * bass;
       }
     }
     hooks.onProgress?.(0.55 + 0.4 * (end / frames));
