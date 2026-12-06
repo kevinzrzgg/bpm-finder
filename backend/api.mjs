@@ -117,7 +117,7 @@ function payKey(env) {
 }
 
 function payMode(env) {
-  return /^r?[sk]_live_/.test(payKey(env)) ? "live" : "test";
+  return /^(sk|rk)_live_/.test(payKey(env)) ? "live" : "test";
 }
 
 function payEnabled(env) {
