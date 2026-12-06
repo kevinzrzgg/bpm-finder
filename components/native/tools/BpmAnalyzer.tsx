@@ -4,7 +4,23 @@ import { track } from "../../../lib/analytics";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import type { ReactNode } from "react";
 import type { UiStrings } from "../../../lib/ui-strings";
-import { analyzeMono, CancelledError, monoDecimate, type AnalysisResult } from "./bpm-engine";
+import { analyzeMono, CancelledError, EmptyAudioError, monoDecimate, type AnalysisResult } from "./bpm-engine";
+
+/** RIFF/WAVE header whose "data" chunk declares zero bytes of audio. */
+export function isHeaderOnlyWav(bytes: ArrayBuffer): boolean {
+  const v = new DataView(bytes);
+  const four = (o: number) =>
+    String.fromCharCode(v.getUint8(o), v.getUint8(o + 1), v.getUint8(o + 2), v.getUint8(o + 3));
+  if (four(0) !== "RIFF" || four(8) !== "WAVE") return false;
+  let o = 12;
+  while (o + 8 <= bytes.byteLength) {
+    const id = four(o);
+    const size = v.getUint32(o + 4, true);
+    if (id === "data") return size === 0;
+    o += 8 + size + (size % 2);
+  }
+  return false;
+}
 
 const MAX_FILES = 20;
 const MAX_BYTES = 100 * 1024 * 1024;
@@ -463,9 +479,13 @@ export function BpmAnalyzer({ strings, heading, tapStrip, resultActions }: { str
           if (cancelRef.current) throw new CancelledError();
           patchTrack(next.id, { stage: "decode", progress: 0.08 });
           const ctx = getSharedContext();
+          // A WAV whose data chunk holds no bytes (an empty export) is refused
+          // by the browser's decoder; name the real cause instead.
+          if (bytes.byteLength >= 44 && isHeaderOnlyWav(bytes)) throw new EmptyAudioError();
           const buf = await ctx.decodeAudioData(bytes);
           cacheDecode(next.id, buf);
           if (cancelRef.current) throw new CancelledError();
+          if (buf.duration < 0.25) throw new EmptyAudioError();
           const { mono, sampleRate } = monoDecimate(buf);
           const { result, peaks } = await analyzeMono(mono, sampleRate, buf.duration, {
             onStage: (s) => patchTrack(next.id, { stage: s }),
@@ -504,11 +524,15 @@ export function BpmAnalyzer({ strings, heading, tapStrip, resultActions }: { str
             });
             break;
           }
+          const silent = err instanceof EmptyAudioError;
           patchTrack(next.id, {
             status: "error",
             progress: 1,
             provisional: null,
-            error: strings.errDecode.replace("{name}", next.name),
+            error: (silent ? strings.errNoAudio : strings.errDecode).replace(
+              "{name}",
+              next.name,
+            ),
           });
         }
       }

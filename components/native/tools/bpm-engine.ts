@@ -24,6 +24,8 @@ export type AnalysisHooks = {
   cancelled?: () => boolean;
 };
 
+/** A file that decodes to no usable audio (empty or shorter than a beat). */
+export class EmptyAudioError extends Error {}
 export class CancelledError extends Error {
   constructor() {
     super("cancelled");

@@ -69,6 +69,8 @@ const primaryStrings = {
   exportBeatGrid: "Beat grid CSV",
   moreOptions: "More options",
   errNotAudio: "{name} is not an audio file — the rest of the queue still runs.",
+  errNoAudio:
+    "{name} contains no audio to analyse — the file is empty or silent, so there is no tempo or key to read.",
   errDecode: "{name} could not be decoded — it may be damaged or in a format this browser cannot read.",
   errTooLarge: "{name} is over 100 MB — trim it or pick a smaller file.",
   errAllFailed: "No audio in this drop — nothing could be analysed.",
