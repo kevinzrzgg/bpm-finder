@@ -1088,6 +1088,15 @@
       ]
     },
     {
+      "title": "Pricing",
+      "links": [
+        {
+          "label": "Pricing",
+          "href": "/pricing/"
+        }
+      ]
+    },
+    {
       "title": "Help",
       "links": [
         {
