@@ -79,6 +79,14 @@ SHIPSITE_PROJECT_ID = "prj_b4cbddc3-7bb"
 NEXT_PUBLIC_SITE_URL = "https://bpmfindertool.com"
 SHIPSITE_ENVIRONMENT = "production"
 CONTACT_MAIL_TO = "kevinzrzgg@gmail.com"
+# Stripe live-mode prices and portal for the three Pro tiers (products tagged
+# shipsite_project_id / shipsite_tier_id).
+STRIPE_PRICE_PRO = "price_1UjaWnRw4ltPabwsGKODAUeg"
+STRIPE_PRICE_PRO_ANNUAL = "price_1UjaWnRw4ltPabwsxeQtrAcL"
+STRIPE_PRICE_PRO_LIFETIME = "price_1UjaWnRw4ltPabwsBYoBYtVF"
+STRIPE_PORTAL_CONFIG_ID = "bpc_1UjaaRRw4ltPabwsUIPrbPm8"
+# Pro monthly: first month $1 (first-time customers only)
+STRIPE_INTRO_PROMO = "promo_1Ujd7iRw4ltPabwsNUDC2uKJ"
 
 [[env.production.send_email]]
 name = "SEND_EMAIL"

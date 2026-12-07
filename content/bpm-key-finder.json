@@ -96,7 +96,7 @@
     },
     {
       "question": "Can I find the key without a file?",
-      "answer": "No. Tapping can get you a tempo by ear, but key detection needs the audio itself. If you only have a song name and no file, you will need a catalogue-style service rather than a file analyzer."
+      "answer": "No. A song name alone gives a file analyzer nothing to read. Catalogue-style services list a key from their own database, and that entry may not match your exact version or edit of a track, so check it against the file you plan to play."
     }
   ]
 }

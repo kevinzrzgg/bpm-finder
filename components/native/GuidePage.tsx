@@ -2,10 +2,13 @@ import type { PageContent, PageSection, SiteConfig } from "../../lib/content";
 import { uiStringsFor } from "../../lib/ui-strings";
 import { SiteFooter, SiteHeader, TaskEventObserver } from "../site/SiteChrome";
 import { CopyText } from "../copy/CopyText";
+import { formatUpdated } from "../../lib/content";
 
 type Props = { content: PageContent; config: SiteConfig; route: { path: string } };
 
 type FaqEntry = { question: string; answer: string };
+
+const LAST_UPDATED = "Last updated";
 
 function GuideSection({ section }: { section: PageSection }) {
   return (
@@ -62,6 +65,7 @@ function FaqSection({ section, faq }: { section: PageSection; faq: FaqEntry[] })
 // footer, type, palette and section components). Words come from content.
 export function GuidePage({ content, config, route }: Props) {
   const path = route.path;
+  const updated = config.routes.find((r) => r.path === path)?.lastModified;
   const strings = uiStringsFor(config.language ?? "en");
   const faq = ((content as unknown as { faq?: FaqEntry[] }).faq ?? []);
   const primary = content.ctas.find((c) => c.primary) ?? content.ctas[0];
@@ -76,6 +80,7 @@ export function GuidePage({ content, config, route }: Props) {
             <header className="page-head" style={{ paddingTop: 0 }}>
               <h1>{content.h1}</h1>
               {content.heroText ? <p className="lede"><CopyText text={content.heroText} /></p> : null}
+              {updated ? <p className="page-updated"><time dateTime={updated}>{LAST_UPDATED} {formatUpdated(updated).replace(/^Updated /, "")}</time></p> : null}
             </header>
             <div className="head-actions">
               {primary ? <a className="btn btn-secondary" href={primary.href}>{primary.label}</a> : null}

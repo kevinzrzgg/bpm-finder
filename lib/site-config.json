@@ -225,6 +225,17 @@
       "canonical": "/tap-tempo/"
     },
     {
+      "path": "/how-to-find-the-bpm-of-a-song/",
+      "contentKey": "how-to-find-the-bpm-of-a-song",
+      "role": "guide",
+      "title": "How to Find the BPM of a Song – 4 Methods Compared | BPM Finder",
+      "description": "How to find out a song's BPM: tap tempo, uploading the audio for automatic BPM analysis, DAW and metronome cross-checks, and streaming metadata, with accuracy tips and when each method works best.",
+      "index": true,
+      "navLabel": "How to Find BPM",
+      "lastModified": "2026-12-07",
+      "canonical": "/how-to-find-the-bpm-of-a-song/"
+    },
+    {
       "path": "/bpm-finder-vs-tunebat/",
       "contentKey": "bpm-finder-vs-tunebat",
       "role": "compare",
@@ -826,9 +837,9 @@
       "Count the visitor's taps on a button or keyboard key and show the tapped tempo in BPM as a rolling average with a reset control, entirely in the browser."
     ],
     "requiresAuth": true,
-    "requiresBilling": false
+    "requiresBilling": true
   },
-  "publicSalesAllowed": false,
+  "publicSalesAllowed": true,
   "runtimePrivacy": {
     "analytics": "aggregate",
     "requiresConsent": false
@@ -1082,6 +1093,10 @@
         {
           "label": "Contact",
           "href": "/contact/"
+        },
+        {
+          "label": "How to Find the BPM of a Song",
+          "href": "/how-to-find-the-bpm-of-a-song/"
         }
       ]
     },
@@ -1109,16 +1124,11 @@
   ],
   "footerNote": "BPM Finder is an independent site and is not affiliated with Tunebat, Serato, rekordbox or any DJ software maker. Detected tempos are estimates, not guaranteed values; Pro billing is handled by Stripe.",
   "attribution": false,
-  "freeFirstLaunch": {
-    "reason": "live_keys_missing",
-    "deferred": [
-      "live_payment_keys"
-    ]
-  },
   "analyticsTags": {
     "ga4": "G-WGEX634PTX",
     "clarity": "znqyh2zfot",
     "cloudflare": "614dd4d96ca54316bd60ba8a0f66f3f0",
+    "gtm": "GTM-N9QQN7MQ",
     "plausible": {
       "src": "https://plausible.shipsolo.io/js/script.js",
       "domain": "bpmfindertool.com"

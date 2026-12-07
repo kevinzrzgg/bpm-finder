@@ -117,7 +117,7 @@ function payKey(env) {
 }
 
 function payMode(env) {
-  return /^r?[sk]_live_/.test(payKey(env)) ? "live" : "test";
+  return /^(sk|rk)_live_/.test(payKey(env)) ? "live" : "test";
 }
 
 function payEnabled(env) {
@@ -669,7 +669,11 @@ async function payCheckout(request, env, url) {
   form.set("cancel_url", `${url.origin}/pricing/?cancelled=1`);
   form.set("line_items[0][quantity]", "1");
   form.set("line_items[0][price]", priceId);
-  if (!lifetime) form.set("subscription_data[metadata][shipsite_tier_id]", plan.id);
+  if (!lifetime) {
+    form.set("subscription_data[metadata][shipsite_tier_id]", plan.id);
+    // Lets customer.subscription.deleted find a row recorded from the checkout session.
+    form.set("subscription_data[metadata][shipsite_checkout_session]", "{CHECKOUT_SESSION_ID}");
+  }
   // Pro monthly's first month for $1: a Stripe promotion code (once, $8 off,
   // first-time customers only). STRIPE_INTRO_PROMO is set per environment.
   if (plan.id === "pro" && env.STRIPE_INTRO_PROMO) form.set("discounts[0][promotion_code]", env.STRIPE_INTRO_PROMO);
@@ -713,7 +717,10 @@ async function readSession(env, sessionId) {
   const plan = planByTier(session?.metadata?.shipsite_tier_id ?? session?.metadata?.shipsite_plan);
   const email = session?.customer_details?.email ?? session?.customer_email;
   if (!plan || plan.id === "free" || !email) return null;
-  await setPlan(env, email, plan, String(session.id ?? "checkout"), "active");
+  // A subscription is referred to by its subscription id (sub_…) so the portal and the cancel webhook can find it.
+  const subId = typeof session.subscription === "string" ? session.subscription : session.subscription?.id;
+  const ref = String(session.mode === "subscription" && subId ? subId : (session.id ?? "checkout"));
+  await setPlan(env, email, plan, ref, "active");
   return { plan, session, email };
 }
 
@@ -757,16 +764,23 @@ async function payWebhook(request, env) {
   if (type === "checkout.session.completed" || type === "checkout.session.async_payment_succeeded") {
     const email = obj?.customer_details?.email ?? obj?.customer_email;
     if (plan && obj?.payment_status === "paid" && email) {
-      await setPlan(env, email, plan, String(obj.id ?? "checkout"), "active");
+      // A subscription is managed by its subscription id (sub_…), not its checkout session (cs_…):
+      // the portal and the cancel webhook both look the plan up by it.
+      const subId = typeof obj.subscription === "string" ? obj.subscription : obj.subscription?.id;
+      const ref = String(obj.mode === "subscription" && subId ? subId : (subId || obj.id || "checkout"));
+      await setPlan(env, email, plan, ref, "active");
       const props = { plan_id: plan.id, plan: plan.id, amount_usd: amount, offer: meta.shipsite_offer ?? undefined, moment: meta.shipsite_moment ?? undefined, ref: meta.shipsite_ref ?? undefined, session_id: obj.id ?? null };
       await recordPayEvent(env, "checkout_completed", props);
       await recordPayEvent(env, "purchase", props);
     }
   } else if (type === "customer.subscription.deleted") {
     const ref = String(obj?.id ?? "");
-    if (env.DB) {
+    // Older rows may hold the checkout session id; match on either.
+    const sessionRef = typeof obj?.metadata?.shipsite_checkout_session === "string" ? obj.metadata.shipsite_checkout_session : "";
+    if (env.DB && ref) {
       await env.DB.prepare(`UPDATE subscriptions SET status = 'canceled', updated_at = datetime('now') WHERE processor_ref = ?1`).bind(ref).run();
-      const row = await env.DB.prepare(`SELECT user_id FROM subscriptions WHERE processor_ref = ?1`).bind(ref).first();
+      if (sessionRef) await env.DB.prepare(`UPDATE subscriptions SET status = 'canceled', updated_at = datetime('now') WHERE processor_ref = ?1`).bind(sessionRef).run();
+      const row = await env.DB.prepare(`SELECT user_id FROM subscriptions WHERE processor_ref = ?1 OR (?2 != '' AND processor_ref = ?2)`).bind(ref, sessionRef).first();
       if (row?.user_id) await env.DB.prepare(`UPDATE users SET plan = 'free' WHERE id = ?1`).bind(row.user_id).run();
     }
     if (plan || ref) await recordPayEvent(env, "plan_cancelled", { plan_id: plan ? plan.id : null, subscription_id: ref });
@@ -792,7 +806,7 @@ async function payPortal(request, env, url) {
     return payHtmlPage("The account portal isn't connected yet", "Subscription management is still being switched on. Nothing was charged, and your plan is unaffected. Write to us through the contact page if you need help with a plan.", 503);
   }
   if (!env.DB) return json({ error: "storage_unavailable" }, 503);
-  const sub = await env.DB.prepare(`SELECT processor_ref FROM subscriptions WHERE user_id = ?1`).bind(user.id).first();
+  const sub = await env.DB.prepare(`SELECT processor_ref FROM subscriptions WHERE user_id = ?1 AND processor_ref LIKE 'sub_%'`).bind(user.id).first();
   if (!sub?.processor_ref) {
     return isBrowser(request)
       ? redirect(`${url.origin}/pricing/?portal=none`, 302)
