@@ -30,6 +30,7 @@ export const nativeRoutes: Record<string, ComponentType<NativeRouteProps>> = {
   "/": HomePage,
   "/bpm-finder-vs-tunebat/": ComparePage,
   "/bpm-key-finder/": GuidePage,
+  "/how-to-find-the-bpm-of-a-song/": GuidePage,
   "/contact/": ContactPage,
   "/account/": AccountPage,
   "/cookie-policy/": CookiePolicyPage,
