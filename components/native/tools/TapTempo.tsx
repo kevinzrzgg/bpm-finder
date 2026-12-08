@@ -141,36 +141,40 @@ export function TapTempo({ strings, pageKeys }: { strings: UiStrings; pageKeys?:
       <button type="button" className="tap-pad" id="tap-pad" data-tap-pad data-tool-input="tappad" data-jtbd-action="tap" onClick={tap}>
         {strings.tapPad}
       </button>
-      <span className="tap-out" data-tool-output aria-live="polite">
-        {readout}
-      </span>
-      {warn ? (
-        <span className="tap-warn" role="status">
-          {warn}
+      <div className="tap-side">
+        <span className="tap-out" data-tool-output aria-live="polite">
+          {readout}
         </span>
-      ) : null}
-      <button
-        type="button"
-        className="link-quiet"
-        data-shipsite-example=""
-        aria-describedby="tap-example-credit"
-        onClick={runExample}
-      >
-        {demoRunning ? strings.tapExampleRunning : strings.tapExampleCta}
-      </button>
-      <button type="button" className="link-quiet" data-tap-reset onClick={() => setTaps([])}>
-        {strings.tapReset}
-      </button>
-      <a
-        id="tap-example-credit"
-        className="example-credit"
-        data-shipsite-example-credit={strings.tapExampleCredit}
-        href="https://incompetech.com/music/royalty-free/index.html?keywords=Electrodoodle"
-        target="_blank"
-        rel="noreferrer noopener"
-      >
-        {strings.tapExampleCredit}
-      </a>
+        {warn ? (
+          <span className="tap-warn" role="status">
+            {warn}
+          </span>
+        ) : null}
+      </div>
+      <div className="tap-actions">
+        <button
+          type="button"
+          className="link-quiet"
+          data-shipsite-example=""
+          aria-describedby="tap-example-credit"
+          onClick={runExample}
+        >
+          {demoRunning ? strings.tapExampleRunning : strings.tapExampleCta}
+        </button>
+        <button type="button" className="link-quiet" data-tap-reset onClick={() => setTaps([])}>
+          {strings.tapReset}
+        </button>
+        <a
+          id="tap-example-credit"
+          className="example-credit"
+          data-shipsite-example-credit={strings.tapExampleCredit}
+          href="https://incompetech.com/music/royalty-free/index.html?keywords=Electrodoodle"
+          target="_blank"
+          rel="noreferrer noopener"
+        >
+          {strings.tapExampleCredit}
+        </a>
+      </div>
     </div>
   );
 }
