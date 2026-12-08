@@ -585,6 +585,8 @@ h3 {
   color: var(--text-dim);
   font-size: 13px;
 }
+.tap-side{display:flex;flex-direction:column;gap:4px;flex:2;min-width:200px}
+.tap-actions{display:flex;gap:18px;align-items:center;flex-wrap:wrap;flex-basis:100%}
 .engine-line {
   color: #8fa39a;
   font-size: 13px;
@@ -1152,16 +1154,31 @@ button:not(:disabled){cursor:pointer}
 .page-updated{margin:0 auto;padding:0 24px 8px;max-width:1120px;font-size:14px;line-height:1.5;color:var(--text-dim);text-align:right}
 .pick-hint { color: var(--accent); font-size: 14px; font-weight: 600; text-align: center; margin: 10px 0 0; }
 
-/* /tap-tempo/: the tap pad on its own page, between the h1 and the lede */
+/* /tap-tempo/: the tap pad on its own page, between the h1 and the lede.
+   A tapper deck: big pad left, big readout right, actions underneath. */
 .tap-tempo-head{margin-bottom:0}
 .tap-tempo-head h1{margin-bottom:20px}
-.tool-card.tap-tempo-tool{max-width:720px;padding:28px 24px 22px}
-.tap-tempo-tool .tap-strip{border:0;background:transparent;margin:0;padding:0;gap:20px}
-.tap-tempo-tool .tap-pad{min-height:120px;font-size:30px}
-.tap-tempo-tool .tap-out{font-size:56px}
+.tool-card.tap-tempo-tool{max-width:none;padding:28px 32px 24px}
+.tap-tempo-tool .tap-strip{
+  display:grid;
+  grid-template-columns:minmax(280px,40%) 1fr;
+  grid-template-rows:auto auto;
+  gap:18px 32px;
+  align-items:stretch;
+  border:0;background:transparent;margin:0;padding:0;
+}
+.tap-tempo-tool .tap-pad{min-height:220px;font-size:32px}
+.tap-tempo-tool .tap-side{flex:none;min-width:0;justify-content:center;align-items:center;text-align:center}
+.tap-tempo-tool .tap-out{font-size:72px}
+.tap-tempo-tool .tap-actions{grid-column:1/-1;flex-basis:auto;justify-content:center}
 .tap-tempo-page .lede{margin-top:28px}
 .tap-hand-back{margin-top:28px}
-@media (max-width:640px){.tool-card.tap-tempo-tool{padding:20px 16px 16px}.tap-tempo-tool .tap-pad{min-height:96px;font-size:24px}}
+@media (max-width:640px){
+  .tool-card.tap-tempo-tool{padding:20px 16px 16px}
+  .tap-tempo-tool .tap-strip{grid-template-columns:1fr;gap:14px}
+  .tap-tempo-tool .tap-pad{min-height:140px;font-size:26px}
+  .tap-tempo-tool .tap-out{font-size:44px}
+}
 
 /* ---- result finishing action (Export CSV): a real button with a 40px+ hit box ---- */
 .tool-foot .actions-inline{display:flex;align-items:center;gap:16px;flex-wrap:wrap}

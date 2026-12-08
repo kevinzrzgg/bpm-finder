@@ -323,6 +323,21 @@ async function authSignout(request, env, url, method) {
       headers: { Location: new URL("/", url.origin).toString(), "Set-Cookie": expiredSessionCookie(), "Cache-Control": "no-store" },
     });
   }
+  // Both sign-out buttons are plain form posts that navigate. Answering the
+  // navigation with JSON left the visitor on a page of raw JSON, unable to
+  // leave. Every form sign-out gets a redirect to a normal site page instead
+  // (303: the browser follows it with GET); only an API-style caller
+  // (Sec-Fetch-Mode: cors) keeps the JSON answer.
+  const redirectHome = new Response(null, {
+    status: 303,
+    headers: {
+      Location: new URL("/", url.origin).toString(),
+      "Set-Cookie": expiredSessionCookie(),
+      "Cache-Control": "no-store",
+    },
+  });
+  const mode = request.headers.get("sec-fetch-mode");
+  if (mode && mode !== "cors") return redirectHome;
   return json({ ok: true }, 200, { "Set-Cookie": expiredSessionCookie() });
 }
 

@@ -10,7 +10,7 @@ const primaryStrings = {
   skipToContent: "Skip to content",
   mainNavLabel: "Main navigation",
   menuOpen: "Open menu",
-  signInGoogle: "Sign in with Google",
+  signInGoogle: "Sign in",
   signOut: "Sign out",
   menuClose: "Close menu",
   headerCta: "Analyze a file",
