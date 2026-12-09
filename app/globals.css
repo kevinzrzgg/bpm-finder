@@ -949,6 +949,12 @@ figcaption .credit {
 .section{margin-top:64px}
 .section h2{font-family:var(--font-display);font-size:26px;font-weight:700;color:var(--text);margin-bottom:12px;letter-spacing:-0.01em}
 .section-lede{color:#b9c8c0;font-size:16px;line-height:1.6;max-width:72ch;margin-bottom:6px}
+.guide-split{display:grid;grid-template-columns:minmax(0,72ch) minmax(260px,1fr);gap:40px;align-items:start}
+.guide-aside{display:grid;gap:16px;align-content:start}
+.guide-aside>div{background:var(--surface);border:1px solid var(--edge);border-radius:var(--radius);padding:18px 20px}
+.guide-aside h3{font-size:15px;margin:0 0 6px;color:var(--accent)}
+.guide-aside p{margin:0;color:var(--text-dim);font-size:15px;line-height:1.5}
+@media (max-width:960px){.guide-split{grid-template-columns:1fr}.guide-aside{align-content:stretch}}
 .pricing-page,.contact-page,.account-page{padding-bottom:96px}
 @media (max-width:960px){.page-head-row{grid-template-columns:1fr}.head-actions{justify-content:flex-start}}
 

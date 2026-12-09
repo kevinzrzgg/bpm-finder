@@ -58,6 +58,9 @@ export type PageSection = {
   id: string;
   title: string;
   body: string;
+  /** Render the section's items as an aside beside the lede, so the
+   *  desktop grid never leaves the right half of the container empty. */
+  aside?: boolean;
   items?: { title: string; body: string }[];
   image?: PageImage;
   video?: PageVideo;

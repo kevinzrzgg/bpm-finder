@@ -11,20 +11,40 @@ type FaqEntry = { question: string; answer: string };
 const LAST_UPDATED = "Last updated";
 
 function GuideSection({ section }: { section: PageSection }) {
+  const asideItems = section.aside && section.items?.length ? section.items : null;
+  const itemsList = section.items?.length ? (
+    <div className="item-grid">
+      {section.items.map((item) => (
+        <div key={item.title}>
+          <h3>{item.title}</h3>
+          <p><CopyText text={item.body ?? ""} /></p>
+        </div>
+      ))}
+    </div>
+  ) : null;
   return (
     <section id={section.id} className="section">
       <h2>{section.title}</h2>
-      {section.body ? <p className="section-lede"><CopyText text={section.body} /></p> : null}
-      {section.items?.length ? (
-        <div className="item-grid">
-          {section.items.map((item) => (
-            <div key={item.title}>
-              <h3>{item.title}</h3>
-              <p><CopyText text={item.body ?? ""} /></p>
-            </div>
-          ))}
+      {asideItems ? (
+        <div className="guide-split">
+          <div className="guide-split-main">
+            {section.body ? <p className="section-lede"><CopyText text={section.body} /></p> : null}
+          </div>
+          <aside className="guide-aside">
+            {asideItems.map((item) => (
+              <div key={item.title}>
+                <h3>{item.title}</h3>
+                <p><CopyText text={item.body ?? ""} /></p>
+              </div>
+            ))}
+          </aside>
         </div>
-      ) : null}
+      ) : (
+        <>
+          {section.body ? <p className="section-lede"><CopyText text={section.body} /></p> : null}
+          {itemsList}
+        </>
+      )}
       {section.table?.rows?.length ? (
         <div className="cmp-wrap">
           <table className="data-table">
