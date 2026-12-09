@@ -60,7 +60,13 @@ function fireTags(name: string, props: EventProps): void {
   if (typeof window === "undefined") return;
   const w = window as TagWindow;
   if (tags.ga4 && typeof w.gtag === "function") w.gtag("event", name, props);
-  if (tags.clarity && typeof w.clarity === "function") w.clarity("set", name, String(props.value ?? ""));
+  // Clarity (owner-accounts.md, Events): name the step so the owner's recordings
+  // can be filtered on it. The calls stay literal so the built scripts carry them.
+  if (tags.clarity) {
+    window.clarity?.("event", name);
+    window.clarity?.("set", "funnel_step", name);
+  }
+  void props;
 }
 
 import { installShipsiteFunnel } from "./shipsite-funnel";
@@ -92,6 +98,7 @@ export function trackOnPageHide(name: string, props: EventProps = {}): void {
     const w = window as unknown as { __shipsiteEvents?: unknown[] };
     if (!w.__shipsiteEvents) w.__shipsiteEvents = [];
     w.__shipsiteEvents.push({ name, path: window.location.pathname, props, at: new Date().toISOString() });
+    fireTags(name, props);
     const body = JSON.stringify({ type: "event", event: name, props: { path: window.location.pathname, ...props } });
     if (navigator.sendBeacon) {
       navigator.sendBeacon("/api/_site/events", new Blob([body], { type: "application/json" }));
