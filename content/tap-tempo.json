@@ -1,8 +1,8 @@
 {
-  "title": "Tap Tempo – Free BPM Tap Calculator | BPM Finder",
-  "description": "Find a song's BPM by tapping along to the beat. Free tap tempo calculator with live BPM, no file, no upload, no account. Works on desktop and phone.",
-  "h1": "Tap Tempo: Find the BPM by Tapping the Beat",
-  "heroText": "Tap along to any song and read its BPM live. No file, no upload, no account: just the pad above, a beat in your ears, and a reading that updates with every tap. Keep tapping until the number holds steady.",
+  "title": "BPM Tapper – Tap Along to Find a Song's BPM | BPM Finder",
+  "description": "BPM tapper: tap along to the beat and read a song's BPM live. Free, no file, no upload, no account. Works on desktop and phone.",
+  "h1": "BPM Tapper: Tap Along to Find a Song's BPM",
+  "heroText": "This tap-along BPM tapper reads any song's tempo live as you tap the beat: no file, no upload, no account, just the pad above and a reading that updates with every tap. Keep tapping until the number holds steady.",
   "ctas": [
     {
       "label": "Tap the beat",
