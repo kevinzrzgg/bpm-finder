@@ -41,6 +41,7 @@
     },
     {
       "id": "method-tap-tempo",
+      "aside": true,
       "title": "Method 1: tap tempo",
       "body": "Play the track from any source, tap a key or pad in time with the kick, and let the tool average your taps into a rolling BPM figure. Because it needs no file, tap tempo is the only method that works when the music is playing somewhere you cannot drag audio from. Its precision depends entirely on your finger: tap a steady element like the kick rather than the vocal, keep the taps relaxed and even, and tap at least 15 times so the average smooths out early wobble. The [tap tempo guide](/tap-tempo/) walks through the whole technique. Budget about 20–30 seconds per track, and treat readings within about ±1 BPM as agreement.",
       "items": [
@@ -56,6 +57,7 @@
     },
     {
       "id": "method-audio-analysis",
+      "aside": true,
       "title": "Method 2: upload the audio for automatic analysis",
       "body": "When you have the file, automatic analysis is the fastest precise route. An analyzer detects the beat grid from the audio itself, so it is repeatable — you get the same reading for the same file every time, with no human tapping to wobble. Choose an analyzer that shows a confidence score, not just a bare number: a low score tells you the file needs an ear check before you trust it. The [BPM Finder](/) reads the file entirely in your browser, keeps it on your device, and pairs the tempo with the key and half/double-time candidates, which matters because ambiguous tracks are where naive analyzers mislead. Batch drops work too: a whole folder becomes one results table you can export as CSV for set prep. Comparing analyzers? Read [BPM Finder vs Tunebat](/bpm-finder-vs-tunebat/).",
       "items": [
@@ -71,6 +73,7 @@
     },
     {
       "id": "method-daw-metronome",
+      "aside": true,
       "title": "Method 3: DAW or metronome cross-check",
       "body": "A [digital audio workstation](https://en.wikipedia.org/wiki/Digital_audio_workstation) or a plain metronome confirms a tempo instead of finding one. Take a candidate reading from any other method, set the project tempo or click to it, and play the track alongside: clicks that lock onto the beat confirm the reading; clicks that drift or sit on the off-beat mean the candidate is off — halve it, double it, or nudge it and try again. This is the step that settles half/double disputes in seconds, by ear, and it is how producers lock a sample's tempo before chopping it. The BPM Finder builds it in: every result comes with a metronome you can play against the track. Budget about a minute per track, and get the most reliable verification of the four.",
       "items": [
@@ -86,6 +89,7 @@
     },
     {
       "id": "method-streaming-metadata",
+      "aside": true,
       "title": "Method 4: streaming metadata and tempo databases",
       "body": "Services like Tunebat, and the metadata carried by some streaming platforms, list a BPM for millions of tracks with zero listening on your part. That speed is real and it is the fastest of the four — but the number is submitted or scraped, not measured for your file, and it carries no confidence information. Listings are sometimes half or double the true tempo, sometimes rounded to a whole number that is a few BPM off, and sometimes describe a different master of the track than the one you play. Treat metadata as a starting hypothesis: check it with one of the methods above before you mix against it.",
       "items": [
