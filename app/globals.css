@@ -968,6 +968,7 @@ figcaption .credit {
 .billing-toggle button:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
 .billing[data-billing="annual"] .only-monthly{display:none}
 .billing[data-billing="month"] .only-annual{display:none}
+.pricing-page{max-width:1400px}
 .plans-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;align-items:stretch;margin-top:24px}
 .plan-card{background:var(--surface);border:1px solid var(--edge);border-radius:var(--radius);padding:26px 26px 24px;display:flex;flex-direction:column;gap:12px}
 .plan-card.plan-featured{border:2px solid var(--accent)}
@@ -1061,7 +1062,7 @@ button:not(:disabled){cursor:pointer}
 .drop-pad .btn-primary{min-width:min(62%,300px)}
 .page-head .lede,.page-head-row .lede{max-width:56ch}
 .plan-specs{margin:10px 0 0;padding:0;list-style:none;display:grid;gap:8px}
-.plan-specs li{margin:0;padding-left:16px;position:relative}
+.plan-specs li{margin:0;padding-left:16px;position:relative;font-size:14px;line-height:1.6}
 .plan-specs li::before{content:"";position:absolute;left:0;top:.55em;width:7px;height:7px;border-radius:1px;background:var(--secondary)}
 .plans-grid{gap:16px}
 .plan-card{padding:22px 20px}
