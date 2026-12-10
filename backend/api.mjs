@@ -542,6 +542,30 @@ async function contactPost(request, env, url) {
 let eventTablesReady = false;
 async function ensureEventTables(env) {
   if (eventTablesReady || !env.DB) return;
+  // A database created by an older build holds shipsite_events in the old
+  // per-metric counter shape (metric/created_at, no name column); every
+  // contract-shaped insert then failed with "no such column: name". Rebuild
+  // it in place: rename the old table, create the contract shape, copy what
+  // the old rows carried. migrations/0002_events_contract.sql does the same
+  // thing permanently; this keeps a database that never got the migration
+  // working too.
+  try {
+    const info = await env.DB.prepare(`PRAGMA table_info(shipsite_events)`).all();
+    const cols = (info.results ?? []).map((c) => String(c.name));
+    if (cols.length && !cols.includes("name")) {
+      await env.DB.prepare(`ALTER TABLE shipsite_events RENAME TO shipsite_events_old_shape`).run();
+      await env.DB.prepare(
+        `CREATE TABLE shipsite_events (id TEXT PRIMARY KEY, name TEXT NOT NULL, path TEXT, props TEXT, occurred_at TEXT NOT NULL, sid TEXT)`,
+      ).run();
+      try {
+        await env.DB.prepare(
+          `INSERT OR IGNORE INTO shipsite_events (id, name, path, props, occurred_at, sid)
+           SELECT 'evt_legacy_' || rowid, metric, NULL, props, created_at, NULL FROM shipsite_events_old_shape`,
+        ).run();
+        await env.DB.prepare(`DROP TABLE shipsite_events_old_shape`).run();
+      } catch { /* keep the rebuilt table even if the copy fails */ }
+    }
+  } catch { /* a missing table just falls through to CREATE IF NOT EXISTS */ }
   await env.DB.prepare(
     `CREATE TABLE IF NOT EXISTS shipsite_events (id TEXT PRIMARY KEY, name TEXT NOT NULL, path TEXT, props TEXT, occurred_at TEXT NOT NULL, sid TEXT)`,
   ).run();
@@ -578,7 +602,17 @@ async function events(request, env, url, method) {
     const metric = sanitizeMetric(url.searchParams.get("metric") ?? "analysis");
     if (!metric) return json({ count: 0 });
     const row = await env.DB.prepare(`SELECT COUNT(*) AS n FROM shipsite_events WHERE name = ?1`).bind(metric).first();
-    return json({ count: row && typeof row.n === "number" ? row.n : 0 });
+    // Weekly window: ?days=7 counts only the events of the last 7 days (the
+    // trust note reads it; the site's own record, never an invented number).
+    const days = Number(url.searchParams.get("days") ?? "0");
+    if (!Number.isFinite(days) || days <= 0 || days > 90) {
+      return json({ count: row && typeof row.n === "number" ? row.n : 0 });
+    }
+    const since = new Date(Date.now() - days * 24 * 60 * 60 * 1000).toISOString();
+    const week = await env.DB.prepare(
+      `SELECT COUNT(*) AS n FROM shipsite_events WHERE name = ?1 AND occurred_at >= ?2`,
+    ).bind(metric, since).first();
+    return json({ count: week && typeof week.n === "number" ? week.n : 0, days });
   }
   let body = {};
   try { body = await request.json(); } catch { body = {}; }
@@ -604,6 +638,17 @@ async function events(request, env, url, method) {
     if (!limited) return json({ error: "rate_limited" }, 429);
   }
   await recordEvent(env, metric, body?.props, typeof body?.sid === "string" ? body.sid : null);
+  // Paid use: the first event a paying account sends is the funnel's last step
+  // (first_paid_use), recorded once per account from the site's own session —
+  // never invented on the page.
+  try {
+    const user = await userFromRequest(env, request);
+    if (user && user.plan && tierOfStorage(user.plan) !== (PLANS[0] && PLANS[0].id)) {
+      await env.DB.prepare(
+        `INSERT OR IGNORE INTO shipsite_events (id, name, path, props, occurred_at, sid) VALUES (?1, 'first_paid_use', NULL, ?2, ?3, NULL)`,
+      ).bind(`first_paid_use_${user.id}`, JSON.stringify({ plan: tierOfStorage(user.plan) }), new Date().toISOString()).run();
+    }
+  } catch {}
   if (Math.random() < 0.05) {
     await env.DB.prepare(
       `DELETE FROM shipsite_events WHERE occurred_at < ?1`,

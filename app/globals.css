@@ -975,6 +975,10 @@ figcaption .credit {
 .plan-card h3{font-family:var(--font-display);font-size:19px;font-weight:700;color:var(--text)}
 .plan-body{color:#b9c8c0;font-size:15px;line-height:1.55;margin:0}
 .plan-cta{margin-top:auto;padding-top:10px}
+.refund-line{margin:0;font-size:13px;line-height:1.55;color:var(--ink-soft,inherit)}
+.refund-line a{color:inherit}
+.refund-inline{display:inline-flex;flex-direction:column;gap:4px;align-items:flex-start}
+.weekly-results{margin:0;font-size:13px;line-height:1.55;color:var(--ink-soft,inherit)}
 .price{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap}
 .price .amount{font-family:var(--font-display);font-size:42px;font-weight:700;color:var(--text);letter-spacing:-0.02em;line-height:1.05}
 .price .per{color:#aebfb6;font-size:15px}

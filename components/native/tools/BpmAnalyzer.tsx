@@ -1,5 +1,6 @@
 "use client";
 import { track } from "../../../lib/analytics";
+import { RefundLine } from "../RefundNote";
 
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import type { ReactNode } from "react";
@@ -124,6 +125,7 @@ export function BpmAnalyzer({ strings, heading, tapStrip, resultActions }: { str
   const inputRef = useRef<HTMLInputElement>(null);
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const cancelRef = useRef(false);
+  const toolStartRef = useRef(false);
   const busyRef = useRef(false);
   const startRef = useRef<number | null>(null);
   const playerRef = useRef<Player | null>(null);
@@ -201,7 +203,7 @@ export function BpmAnalyzer({ strings, heading, tapStrip, resultActions }: { str
   // ---- device count line (T7) -------------------------------------------
   useEffect(() => {
     let alive = true;
-    fetch(`${EVENTS_URL}?metric=analysis`)
+    fetch(`${EVENTS_URL}?metric=result`)
       .then((r) => (r.ok ? r.json() : null))
       .then((d: { count?: number } | null) => {
         if (alive && d && typeof d.count === "number" && d.count > 0) {
@@ -466,6 +468,16 @@ export function BpmAnalyzer({ strings, heading, tapStrip, resultActions }: { str
     if (busyRef.current) return;
     busyRef.current = true;
     cancelRef.current = false;
+    // Funnel: tool_start once per visit, when the tool first begins a job.
+    if (!toolStartRef.current) {
+      toolStartRef.current = true;
+      void fetch(EVENTS_URL, {
+        method: "POST",
+        headers: { "content-type": "application/json" },
+        body: JSON.stringify({ name: "tool_start" }),
+        keepalive: true,
+      }).catch(() => {});
+    }
     if (startRef.current == null) startRef.current = Date.now();
     try {
       for (;;) {
@@ -508,7 +520,7 @@ export function BpmAnalyzer({ strings, heading, tapStrip, resultActions }: { str
             method: "POST",
             headers: { "content-type": "application/json" },
             body: JSON.stringify({
-              type: "analysis",
+              name: "result",
               props: { format: ext, seconds: Math.round(result.durationSec) },
             }),
             keepalive: true,
@@ -1014,6 +1026,7 @@ export function BpmAnalyzer({ strings, heading, tapStrip, resultActions }: { str
                       // The one upgrade prompt, shown with the result when a batch is too
                       // big for the free lane. lib/shipsite-funnel.ts reads the marks and
                       // reports paywall_shown here and cta_click when it is pressed.
+                      <>
                       <a
                         className="link-quiet"
                         href="/pricing/"
@@ -1024,6 +1037,8 @@ export function BpmAnalyzer({ strings, heading, tapStrip, resultActions }: { str
                       >
                         {strings.applyAllPro}
                       </a>
+                      <RefundLine />
+                      </>
                     ) : null}
                   </div>
                 </details>

@@ -6,6 +6,7 @@ import { uiStringsFor } from "../../lib/ui-strings";
 import { SiteFooter, SiteHeader, TaskEventObserver } from "../site/SiteChrome";
 import { CopyText } from "../copy/CopyText";
 import { BpmAnalyzer, type AnalyzerResultActions } from "./tools/BpmAnalyzer";
+import { RefundLine } from "./RefundNote";
 
 type Me = { signed_in: boolean; email: string | null; plan: string };
 type LibTrack = {
@@ -141,6 +142,7 @@ function LibraryPanel({ strings, me, savedTick }: { strings: ReturnType<typeof u
           <strong>{strings.libProTitle}.</strong> {strings.libProBody}
         </p>
         {proCard}
+        <RefundLine />
       </div>
     );
   } else if (!tracks) {
@@ -279,9 +281,12 @@ export function AccountPage({ content, config }: { content: PageContent; config:
     }
     if (!pro) {
       return () => (
-        <a className="btn btn-secondary" href="/pricing/" data-shipsite-paywall data-shipsite-cta data-shipsite-moment="save" data-shipsite-offer="pro">
-          {strings.saveToLibrary} · Pro
-        </a>
+        <span className="refund-inline">
+          <a className="btn btn-secondary" href="/pricing/" data-shipsite-paywall data-shipsite-cta data-shipsite-moment="save" data-shipsite-offer="pro">
+            {strings.saveToLibrary} · Pro
+          </a>
+          <RefundLine />
+        </span>
       );
     }
     return ({ track, result, bpm }) => (
