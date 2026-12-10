@@ -23,7 +23,21 @@
     {
       "id": "when-to-tap",
       "title": "When to tap instead of analyzing a file",
-      "body": "Tap tempo is the answer when there is no file at hand: a track playing in a club, on the radio, in a streaming app or on vinyl. If you do have the audio file, the [BPM Finder on the homepage](/) gives you more: a computed tempo with a confidence score, plus key and half/double-time candidates. Choosing between analyzers? Read [BPM Finder vs Tunebat](/bpm-finder-vs-tunebat/). If what you need is the key as well as the tempo, the [BPM & Key Finder guide](/bpm-key-finder/) walks through both."
+      "body": "Tap tempo is the answer when there is no file at hand: a track playing in a club, on the radio, in a streaming app or on vinyl.",
+      "items": [
+        {
+          "title": "If you do have the audio file",
+          "body": "The [BPM Finder on the homepage](/) gives you more: a computed tempo with a confidence score, plus key and half/double-time candidates."
+        },
+        {
+          "title": "Choosing between analyzers?",
+          "body": "Read [BPM Finder vs Tunebat](/bpm-finder-vs-tunebat/)."
+        },
+        {
+          "title": "If you need the key as well as the tempo",
+          "body": "The [BPM & Key Finder guide](/bpm-key-finder/) walks through both."
+        }
+      ]
     },
     {
       "id": "accurate-reading-tips",
@@ -51,7 +65,25 @@
     {
       "id": "half-double-tempo",
       "title": "Half and double tempo",
-      "body": "A reading exactly half or double what you expect is not an error: it depends on which element you tapped: a [beat](https://en.wikipedia.org/wiki/Beat_%28music%29) can be counted at more than one level of the same rhythm. Tap a slow vocal pulse and you may read 70 where the kick says 140; tap a busy hi-hat pattern and you may read 280. DJs and musicians decide by feel and by use: check which reading matches a track you know in the same genre, or beatmatch a known tune against it. Half-time genres like dubstep are usually labeled by the faster pulse, even though the snare lands at half that rate."
+      "body": "A reading exactly half or double what you expect is not an error: it depends on which element you tapped: a [beat](https://en.wikipedia.org/wiki/Beat_%28music%29) can be counted at more than one level of the same rhythm.",
+      "items": [
+        {
+          "title": "A slow vocal pulse reads low",
+          "body": "Tap a slow vocal pulse and you may read 70 where the kick says 140."
+        },
+        {
+          "title": "A busy hi-hat pattern reads high",
+          "body": "Tap a busy hi-hat pattern and you may read 280."
+        },
+        {
+          "title": "How DJs and musicians decide",
+          "body": "By feel and by use: check which reading matches a track you know in the same genre, or beatmatch a known tune against it."
+        },
+        {
+          "title": "Half-time genres",
+          "body": "Half-time genres like dubstep are usually labeled by the faster pulse, even though the snare lands at half that rate."
+        }
+      ]
     },
     {
       "id": "input-methods",
