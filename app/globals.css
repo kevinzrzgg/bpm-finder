@@ -680,12 +680,12 @@ h3 {
 }
 .split {
   display: grid;
-  grid-template-columns: minmax(0, 72ch) minmax(0, 1fr);
+  grid-template-columns: minmax(0, 56ch) minmax(0, 1fr);
   gap: var(--space-group);
   align-items: start;
 }
 .prose-col {
-  max-width: 72ch;
+  max-width: 56ch;
 }
 .prose-col p {
   color: var(--text);
@@ -793,7 +793,7 @@ figcaption .credit {
 }
 .faq-item .faq-body {
   color: var(--text-dim);
-  max-width: 70ch;
+  max-width: 56ch;
   padding: 0 0 12px;
 }
 .faq-item .faq-body a {
@@ -911,7 +911,8 @@ figcaption .credit {
 }
 .item-grid {
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
+  /* two columns keep each card's prose near the site's 45-90 cpl measure */
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 32px;
   margin-top: 8px;
 }
@@ -942,15 +943,15 @@ figcaption .credit {
 /* ————— Inner-page shells ————— */
 .page-head{max-width:880px;padding-top:44px}
 .page-head h1{margin-bottom:14px}
-.page-head-row{display:grid;grid-template-columns:minmax(0,72ch) minmax(260px,1fr);gap:40px;align-items:end;padding-top:44px}
+.page-head-row{display:grid;grid-template-columns:minmax(0,56ch) minmax(260px,1fr);gap:40px;align-items:end;padding-top:44px}
 .page-head-row .lede{margin-bottom:0}
 .head-actions{display:flex;gap:14px;justify-content:flex-end;align-items:center;flex-wrap:wrap}
 .head-actions .btn{white-space:nowrap}
 .head-ctas{display:flex;gap:18px;align-items:center;margin-top:20px;flex-wrap:wrap}
 .section{margin-top:64px}
 .section h2{font-family:var(--font-display);font-size:26px;font-weight:700;color:var(--text);margin-bottom:12px;letter-spacing:-0.01em}
-.section-lede{color:#b9c8c0;font-size:16px;line-height:1.6;max-width:72ch;margin-bottom:6px}
-.guide-split{display:grid;grid-template-columns:minmax(0,72ch) minmax(260px,1fr);gap:40px;align-items:start}
+.section-lede{color:#b9c8c0;font-size:16px;line-height:1.6;max-width:56ch;margin-bottom:6px}
+.guide-split{display:grid;grid-template-columns:minmax(0,56ch) minmax(260px,1fr);gap:40px;align-items:start}
 .guide-aside{display:grid;gap:16px;align-content:start}
 .guide-aside>div{background:var(--surface);border:1px solid var(--edge);border-radius:var(--radius);padding:18px 20px}
 .guide-aside h3{font-size:15px;margin:0 0 6px;color:var(--accent)}
@@ -1046,7 +1047,7 @@ figcaption .credit {
 @media (max-width:960px){.account-hero-row,.acct-section-grid,.photo-panel{grid-template-columns:1fr}}
 
 /* ————— Legal documents ————— */
-.legal{max-width:76ch;padding-block:48px 88px}
+.legal{max-width:56ch;padding-block:48px 88px}
 .legal-head h1{margin-bottom:12px}
 .legal section{margin-top:46px}
 .legal h2{font-size:21px;margin-bottom:12px}
@@ -1054,11 +1055,11 @@ figcaption .credit {
 
 /* ————— First-screen trims ————— */
 .intro-band{display:flex;flex-direction:column;gap:18px;padding-block:64px 28px}
-.intro-band .lede{max-width:68ch}
+.intro-band .lede{max-width:56ch}
 .intro-band .cta-row{gap:26px}
 button:not(:disabled){cursor:pointer}
 .drop-pad .btn-primary{min-width:min(62%,300px)}
-.page-head .lede,.page-head-row .lede{max-width:68ch}
+.page-head .lede,.page-head-row .lede{max-width:56ch}
 .plan-specs{margin:10px 0 0;padding:0;list-style:none;display:grid;gap:8px}
 .plan-specs li{margin:0;padding-left:16px;position:relative}
 .plan-specs li::before{content:"";position:absolute;left:0;top:.55em;width:7px;height:7px;border-radius:1px;background:var(--secondary)}
@@ -1078,11 +1079,11 @@ button:not(:disabled){cursor:pointer}
 .intro-band .cta-row { justify-content: flex-start; margin-top: 0; }
 .display-h1 { font-family: "Schibsted Grotesk", "Instrument Sans", sans-serif; font-size: var(--type-display); line-height: 1.1; letter-spacing: -0.01em; margin: 0 0 14px; }
 .privacy-line { color: var(--text-dim); font-size: 14px; margin: 0; }
-:where(.section, .intro-band) :where(p, li, .lede) { max-width: 72ch; }
+:where(.section, .intro-band) :where(p, li, .lede) { max-width: 56ch; }
 :where(.section) :where(h2) { max-width: 36ch; }
 
 @media (max-width:720px){.header-cta > a,.header-cta > .signin-link,.header-cta > .signin-state{display:none}}
-.stage-hint{border:0;background:none;padding:0;min-height:0;font-size:13px;color:var(--text-dim);max-width:72ch;margin:2px 0 0}
+.stage-hint{border:0;background:none;padding:0;min-height:0;font-size:13px;color:var(--text-dim);max-width:56ch;margin:2px 0 0}
 .diagram{margin:0;max-width:460px}
 .diagram svg{width:100%;height:auto;display:block}
 .diagram figcaption{font-size:13px;color:var(--text-dim);margin-top:8px;line-height:1.45}
@@ -1101,7 +1102,7 @@ button:not(:disabled){cursor:pointer}
 }
 
 .account-hero h1{font-size:clamp(30px,3.2vw,44px);max-width:24ch;text-wrap:balance}
-.section-lede{max-width:72ch}
+.section-lede{max-width:56ch}
 
 /* Brand logo (config.brandLogo) in the header row */
 .brand-logo{width:28px;height:28px;border-radius:7px;display:block}
@@ -1212,7 +1213,11 @@ button:not(:disabled){cursor:pointer}
 /* 6: break headings and leads between phrases, avoid orphan lines in prose */
 h1, h2, h3, .lede, .section-lede { text-wrap: balance; }
 p, li { text-wrap: pretty; }
-.lede { max-width: 880px; }
+.lede { max-width: 56ch; }
+/* Item 8: Tailwind's preflight zeroes paragraph margins; prose that stacks
+   paragraphs one under another gets its gap back from the spacing scale. */
+main .lede + p, main .lede + .page-updated, main .lede + .contact-mail { margin-top: 16px; }
+main .prose-col p + p, main .intro-band p + p { margin-top: 12px; }
 
 /* 4: home reads in about five screens: depth stays on the pages whose job it is */
 @media (min-width:901px){#faq .hand-back{flex-direction:column;align-items:flex-start;padding:24px}}
