@@ -629,6 +629,25 @@ h3 {
   white-space: nowrap;
   vertical-align: middle;
 }
+/* Tables fit a phone: cells wrap instead of pushing the table past the
+   viewport, and the library table drops its desktop min-width. */
+@media (max-width: 900px) {
+  .data-table th,
+  .data-table td,
+  .batch-table th,
+  .batch-table td {
+    white-space: normal;
+  }
+  .lib-table table {
+    min-width: 0;
+  }
+  .lib-table .name-cell {
+    white-space: normal;
+  }
+  table {
+    max-width: 100%;
+  }
+}
 .data-table tbody tr {
   cursor: pointer;
 }
@@ -1254,8 +1273,11 @@ main .prose-col p + p, main .intro-band p + p { margin-top: 12px; }
    552px matches the guide's grid columns so item copy and prose share a line. */
 :root { --measure: 552px; }
 /* Item 1: the FAQ section's second column starts on the same line as the
-   "No file?" split's column 2 (x=736, the item-grid line) instead of 681. */
-.home-main .split { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+   "No file?" split's column 2 (x=736, the item-grid line) instead of 681.
+   Desktop only: left unscoped it also overrode the ≤900px `.split{1fr}`
+   stack, pinning home's two columns on phones and pushing the batch
+   diagram's table past the viewport. */
+@media (min-width:901px){ .home-main .split { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 /* Item 2: the guide's head actions align with the .guide-split aside column. */
 .head-actions { justify-content: flex-start; }
 /* Item 3: one section rhythm on the legal page and /account/ too. */

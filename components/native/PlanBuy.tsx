@@ -47,6 +47,16 @@ export function PlanBuy({
   salesAllowed: boolean;
 }) {
   const ready = useSignInReady();
+  // Funnel: the visitor pressed buy — report the checkout step the moment it
+  // happens (the payment webhook records the charge itself, not the click).
+  const reportCheckout = (plan: string) => {
+    void fetch("/api/_site/events", {
+      method: "POST",
+      headers: { "content-type": "application/json" },
+      body: JSON.stringify({ name: "checkout", props: { plan } }),
+      keepalive: true,
+    }).catch(() => {});
+  };
   if (!salesAllowed || ready === false) {
     return (
       <p className="plan-coming-soon" role="status">
@@ -66,6 +76,7 @@ export function PlanBuy({
           data-product={l.plan}
           data-shipsite-moment="page"
           data-shipsite-offer={l.plan}
+          onClick={() => reportCheckout(l.plan)}
         >
           {l.label}
         </a>
