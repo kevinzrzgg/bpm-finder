@@ -169,25 +169,28 @@ function rateLimit(key, max, windowMs) {
 
 function sanitizeMetric(value) {
   const clean = String(value).toLowerCase().replace(/[^a-z0-9_]/g, "_").replace(/_+/g, "_").replace(/^_+|_+$/g, "").slice(0, 64);
-  return clean || null;
+  // The event record's contract: name matches ^[a-z][a-z0-9_]{1,39}$.
+  return /^[a-z][a-z0-9_]{1,39}$/.test(clean) ? clean : null;
 }
 
 const optStr = (v) => (typeof v === "string" && v.trim() ? v.trim().slice(0, 120) : null);
 const optNum = (v) => (typeof v === "number" && Number.isFinite(v) ? v : null);
 
-async function recordEvent(env, metric, props) {
+async function recordEvent(env, metric, props, sid = null) {
   if (!env.DB) return;
   await ensureEventTables(env);
   const clean = sanitizeMetric(metric);
   if (!clean) return;
-  await env.DB.prepare(
-    `INSERT INTO shipsite_events (metric, total, updated_at) VALUES (?1, 1, datetime('now'))
-     ON CONFLICT(metric) DO UPDATE SET total = total + 1, updated_at = datetime('now')`,
-  ).bind(clean).run();
+  let path = null;
+  let storedProps = null;
   if (props && typeof props === "object") {
-    await env.DB.prepare(`INSERT INTO shipsite_event_log (metric, props, created_at) VALUES (?1, ?2, ?3)`)
-      .bind(clean, JSON.stringify(props), new Date().toISOString()).run();
+    storedProps = JSON.stringify(props);
+    if (typeof props.path === "string" && props.path.trim()) path = String(props.path).slice(0, 200).split("?")[0] || null;
+    if (typeof props.sid === "string" && props.sid.trim()) sid = props.sid.trim().slice(0, 64);
   }
+  await env.DB.prepare(
+    `INSERT INTO shipsite_events (id, name, path, props, occurred_at, sid) VALUES (?1, ?2, ?3, ?4, ?5, ?6)`,
+  ).bind(`evt_${hexId(16)}`, clean, path, storedProps, new Date().toISOString(), sid).run();
 }
 
 async function hmacHex(secret, message) {
@@ -540,7 +543,13 @@ let eventTablesReady = false;
 async function ensureEventTables(env) {
   if (eventTablesReady || !env.DB) return;
   await env.DB.prepare(
-    `CREATE TABLE IF NOT EXISTS shipsite_events (metric TEXT PRIMARY KEY, total INTEGER NOT NULL DEFAULT 0, updated_at TEXT NOT NULL DEFAULT (datetime('now')))`,
+    `CREATE TABLE IF NOT EXISTS shipsite_events (id TEXT PRIMARY KEY, name TEXT NOT NULL, path TEXT, props TEXT, occurred_at TEXT NOT NULL, sid TEXT)`,
+  ).run();
+  await env.DB.prepare(
+    `CREATE INDEX IF NOT EXISTS shipsite_events_name_idx ON shipsite_events (name)`,
+  ).run();
+  await env.DB.prepare(
+    `CREATE INDEX IF NOT EXISTS shipsite_events_occurred_idx ON shipsite_events (occurred_at)`,
   ).run();
   await env.DB.prepare(
     `CREATE TABLE IF NOT EXISTS shipsite_event_log (id INTEGER PRIMARY KEY AUTOINCREMENT, metric TEXT NOT NULL, props TEXT, created_at TEXT NOT NULL DEFAULT (datetime('now')))`,
@@ -568,8 +577,8 @@ async function events(request, env, url, method) {
   if (method === "GET") {
     const metric = sanitizeMetric(url.searchParams.get("metric") ?? "analysis");
     if (!metric) return json({ count: 0 });
-    const row = await env.DB.prepare(`SELECT total FROM shipsite_events WHERE metric = ?1`).bind(metric).first();
-    return json({ count: row && typeof row.total === "number" ? row.total : 0 });
+    const row = await env.DB.prepare(`SELECT COUNT(*) AS n FROM shipsite_events WHERE name = ?1`).bind(metric).first();
+    return json({ count: row && typeof row.n === "number" ? row.n : 0 });
   }
   let body = {};
   try { body = await request.json(); } catch { body = {}; }
@@ -587,9 +596,21 @@ async function events(request, env, url, method) {
   if (isEvent && typeof body?.props?.path === "string") {
     body.props = { ...body.props, path: String(body.props.path).slice(0, 200).split("?")[0] };
   }
-  await recordEvent(env, metric, body?.props);
-  const row = await env.DB.prepare(`SELECT total FROM shipsite_events WHERE metric = ?1`).bind(metric).first();
-  return json({ ok: true, count: row && typeof row.total === "number" ? row.total : 1 });
+  // Rate-limit per visitor (QA sends x-shipsite-qa-visit so it is exempt from
+  // per-session effects); and prune the record to the contract's 90 days.
+  const visitor = request.headers.get("x-shipsite-qa-visit") || request.headers.get("cf-connecting-ip") || "anon";
+  if (!request.headers.get("x-shipsite-qa-visit")) {
+    const limited = rateLimit(`evt:${visitor}`, 120, 60_000);
+    if (!limited) return json({ error: "rate_limited" }, 429);
+  }
+  await recordEvent(env, metric, body?.props, typeof body?.sid === "string" ? body.sid : null);
+  if (Math.random() < 0.05) {
+    await env.DB.prepare(
+      `DELETE FROM shipsite_events WHERE occurred_at < ?1`,
+    ).bind(new Date(Date.now() - 90 * 24 * 60 * 60 * 1000).toISOString()).run();
+  }
+  const row = await env.DB.prepare(`SELECT COUNT(*) AS n FROM shipsite_events WHERE name = ?1`).bind(metric).first();
+  return json({ ok: true, count: row && typeof row.n === "number" ? row.n : 1 });
 }
 
 // ---- pay ----
