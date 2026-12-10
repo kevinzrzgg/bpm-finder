@@ -222,12 +222,13 @@ h3 {
 /* ---- first screen ---- */
 .stage {
   display: grid;
-  grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+  grid-template-columns: minmax(0, 1fr);
   grid-template-areas:
-    "head tool"
-    "lede tool"
-    "sub sub";
-  gap: 12px clamp(24px, 3vw, 48px);
+    "head"
+    "lede"
+    "tool"
+    "sub";
+  gap: 12px;
   align-items: center;
   padding-block: clamp(14px, 1.6vw, 22px);
 }
@@ -941,7 +942,7 @@ figcaption .credit {
 /* ————— Inner-page shells ————— */
 .page-head{max-width:880px;padding-top:44px}
 .page-head h1{margin-bottom:14px}
-.page-head-row{display:grid;grid-template-columns:minmax(0,8fr) minmax(0,4fr);gap:32px;align-items:end;padding-top:44px}
+.page-head-row{display:grid;grid-template-columns:minmax(0,72ch) minmax(260px,1fr);gap:40px;align-items:end;padding-top:44px}
 .page-head-row .lede{margin-bottom:0}
 .head-actions{display:flex;gap:14px;justify-content:flex-end;align-items:center;flex-wrap:wrap}
 .head-actions .btn{white-space:nowrap}
@@ -1085,6 +1086,12 @@ button:not(:disabled){cursor:pointer}
 .diagram{margin:0;max-width:460px}
 .diagram svg{width:100%;height:auto;display:block}
 .diagram figcaption{font-size:13px;color:var(--text-dim);margin-top:8px;line-height:1.45}
+.batch-table table{width:100%;border-collapse:collapse;font-size:14px;background:var(--surface-raised);border:1px solid var(--edge-strong);border-radius:var(--radius-medium);overflow:hidden}
+.batch-table caption{caption-side:top;text-align:left;font-size:13px;color:var(--text-dim);padding:0 0 8px}
+.batch-table th,.batch-table td{padding:10px 12px;border-bottom:1px solid var(--edge);text-align:left}
+.batch-table thead th{font-size:12px;text-transform:uppercase;letter-spacing:.06em;color:var(--text-dim)}
+.batch-table tbody th{font-weight:500}
+.batch-table tbody tr:last-child th,.batch-table tbody tr:last-child td{border-bottom:0}
 @media (max-width: 900px) {
   .stage {
     grid-template-columns: 1fr;
