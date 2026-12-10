@@ -711,6 +711,13 @@ export function BpmAnalyzer({ strings, heading, tapStrip, resultActions }: { str
 
   const exportCsv = useCallback(() => {
     jobDone("download");
+    // Funnel: the visitor exported the results — report it the moment it happens.
+    void fetch(EVENTS_URL, {
+      method: "POST",
+      headers: { "content-type": "application/json" },
+      body: JSON.stringify({ name: "export", props: { kind: "csv" } }),
+      keepalive: true,
+    }).catch(() => {});
     downloadBlob("bpm-finder-results.csv", csvText());
   }, [csvText, downloadBlob]);
 
@@ -727,6 +734,12 @@ export function BpmAnalyzer({ strings, heading, tapStrip, resultActions }: { str
       lines.push(`${Math.floor(k / 4) + 1},${(k % 4) + 1},${t.toFixed(3)}`);
     }
     const base = track.name.replace(/\.[^.]+$/, "").replace(/[^\w-]+/g, "-").slice(0, 40);
+    void fetch(EVENTS_URL, {
+      method: "POST",
+      headers: { "content-type": "application/json" },
+      body: JSON.stringify({ name: "export", props: { kind: "beat-grid" } }),
+      keepalive: true,
+    }).catch(() => {});
     downloadBlob(`bpm-finder-beat-grid-${base || "track"}.csv`, lines.join("\n"));
   }, [current, displayBpm, downloadBlob]);
 
