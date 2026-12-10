@@ -122,6 +122,43 @@ function ConfidenceMeter({ strings }: { strings: UiStrings }) {
   );
 }
 
+// The batch table the section describes: one row per file, the columns the
+// CSV export carries — the same table the analyzer and /account/ draw.
+function BatchTableDiagram() {
+  const rows = [
+    { name: "01 — Night Drive.mp3", bpm: "124.0", key: "8A", conf: 92 },
+    { name: "02 — Rooftop Set.wav", bpm: "96.5", key: "11B", conf: 88 },
+    { name: "03 — Late Bus.flac", bpm: "128.0", key: "5A", conf: 95 },
+    { name: "04 — Closing Hour.mp3", bpm: "112.0", key: "2A", conf: 90 },
+  ];
+  return (
+    <figure className="diagram batch-table">
+      <table>
+        <caption>Batch results — one row per file, exportable as CSV</caption>
+        <thead>
+          <tr>
+            <th scope="col">File</th>
+            <th scope="col">BPM</th>
+            <th scope="col">Key</th>
+            <th scope="col">Conf.</th>
+          </tr>
+        </thead>
+        <tbody>
+          {rows.map((r) => (
+            <tr key={r.name}>
+              <th scope="row">{r.name}</th>
+              <td>{r.bpm}</td>
+              <td>{r.key}</td>
+              <td>{`${r.conf}%`}</td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+      <figcaption>Every file in the folder analysed, lined up and ready to export.</figcaption>
+    </figure>
+  );
+}
+
 function SectionBody({ section }: { section: Section }) {
   const steps = section.steps ?? [];
   const items = section.items ?? [];
@@ -250,6 +287,16 @@ export function HomePage({ content, config }: { content: PageContent; config: Si
         </section>
       );
     }
+    if (section.id === "batch-analysis") {
+      return (
+        <section key={section.id} id={section.id} className="section">
+          <div className="container-site split">
+            <SectionBody section={section} />
+            <BatchTableDiagram />
+          </div>
+        </section>
+      );
+    }
     const p = photo(section.id);
     if (p) {
       return (
@@ -290,10 +337,6 @@ export function HomePage({ content, config }: { content: PageContent; config: Si
             <p className="lede">
               {heroLead ? <CopyText text={heroLead} /> : null}
             </p>
-            <figure className="stage-figure">
-              <img src="/images/how-it-works-mixer.png" alt={strings.stageFigureAlt} width={650} height={108} loading="eager" />
-              <figcaption>{strings.stageFigureCaption}</figcaption>
-            </figure>
           </div>
           <div id="analyzer" className="stage-tool">
             <BpmAnalyzer
@@ -301,7 +344,13 @@ export function HomePage({ content, config }: { content: PageContent; config: Si
               heading={<h2 className="tool-h1">{strings.cardLabel}</h2>}
               tapStrip={<TapTempo strings={strings} />}
             />
-                    <p className="privacy-line stage-sub">{strings.privacyLine}</p>
+          </div>
+          <div className="stage-sub">
+            <figure className="stage-figure">
+              <img src="/images/how-it-works-mixer.png" alt={strings.stageFigureAlt} width={650} height={108} loading="eager" />
+              <figcaption>{strings.stageFigureCaption}</figcaption>
+            </figure>
+            <p className="privacy-line">{strings.privacyLine}</p>
         </div>
         </section>
         <div className="container-site intro-band">
