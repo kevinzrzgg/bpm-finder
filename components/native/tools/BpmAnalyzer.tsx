@@ -69,6 +69,8 @@ type Track = {
   progress: number;
   provisional: number | null;
   error: string | null;
+  /** Short failure code for task_error (too_large, unsupported_format, no_audio, decode_failed). */
+  reason: string | null;
   result: AnalysisResult | null;
   peaks: Float32Array | null;
   octave: 0.5 | 1 | 2;
@@ -115,6 +117,7 @@ export function BpmAnalyzer({ strings, heading, tapStrip, resultActions }: { str
   const [drag, setDrag] = useState(false);
   const [capNote, setCapNote] = useState(false);
   const [copiedNote, setCopiedNote] = useState<string | null>(null);
+  const [exampleError, setExampleError] = useState(false);
   const [countLabel, setCountLabel] = useState<string | null>(null);
   const [playing, setPlaying] = useState(false);
   const playheadRef = useRef(0);
@@ -164,18 +167,19 @@ export function BpmAnalyzer({ strings, heading, tapStrip, resultActions }: { str
     if (tracks.some((t) => t.status === "working")) return "working";
     if (doneTracks.length > 0) return "success";
     if (tracks.some((t) => t.status === "error")) return "error";
+    if (exampleError) return "error";
     return "idle";
-  }, [tracks, doneTracks]);
+  }, [tracks, doneTracks, exampleError]);
 
-  const errorReason = useMemo(
-    () =>
-      tracks.some((t) => t.error?.includes("not an audio file"))
-        ? "not_audio"
-        : tracks.some((t) => t.error)
-          ? "decode_failed"
-          : undefined,
-    [tracks],
-  );
+  // Short codes only (owner-accounts: too_large, unsupported_format, …), never
+  // the error's own text. First failing track wins so one event tells the
+  // failure apart from the next one.
+  const errorReason = useMemo(() => {
+    const failed = tracks.find((t) => t.status === "error" && t.reason);
+    if (failed?.reason) return failed.reason;
+    if (exampleError && tracks.every((t) => t.status !== "working" && t.status !== "done")) return "example_unavailable";
+    return undefined;
+  }, [tracks, exampleError]);
 
   const overallProgress = useMemo(() => {
     if (!tracks.length) return 0;
@@ -541,6 +545,7 @@ export function BpmAnalyzer({ strings, heading, tapStrip, resultActions }: { str
             status: "error",
             progress: 1,
             provisional: null,
+            reason: silent ? "no_audio" : "decode_failed",
             error: (silent ? strings.errNoAudio : strings.errDecode).replace(
               "{name}",
               next.name,
@@ -585,6 +590,7 @@ export function BpmAnalyzer({ strings, heading, tapStrip, resultActions }: { str
         stage: "decode",
         progress: tooLarge || !audio ? 1 : 0,
         provisional: null,
+        reason: tooLarge ? "too_large" : !audio ? "unsupported_format" : null,
         error: tooLarge ? "__tooLarge" : !audio ? "placeholder" : null,
         result: null,
         peaks: null,
@@ -768,7 +774,6 @@ export function BpmAnalyzer({ strings, heading, tapStrip, resultActions }: { str
   // Example track control (data-shipsite-example): fetches the bundled
   // example file and feeds it through the same queue as a dropped file.
   const [exampleLoading, setExampleLoading] = useState(false);
-  const [exampleError, setExampleError] = useState(false);
   const [picking, setPicking] = useState(false);
   const [hint, setHint] = useState(false);
   useEffect(() => {
@@ -809,6 +814,7 @@ export function BpmAnalyzer({ strings, heading, tapStrip, resultActions }: { str
         data-capability="bpm-analyzer"
         data-operation="tool-spec"
         data-state={state}
+        data-error={state === "error" ? errorReason : undefined}
         data-task-reason={state === "error" ? errorReason : undefined}
       >
       {heading}

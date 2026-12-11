@@ -172,6 +172,16 @@ type TelemetryState = {
   errored: Set<Element>;
 };
 
+// A short code that tells one failure from another (too_large, no_audio,
+// decode_failed), never the error's own text. The analyzer names it on
+// data-task-reason; the kit names it on data-error. null when neither is a
+// real code yet: a bare "error" cannot tell failures apart, so it is never stored.
+function taskReason(el: Element): string | null {
+  const raw = (el.getAttribute("data-task-reason") || el.getAttribute("data-error") || "").trim().toLowerCase();
+  const clean = raw.replace(/[^a-z0-9_]/g, "_").replace(/_+/g, "_").replace(/^_+|_+$/g, "").slice(0, 40);
+  return /^[a-z][a-z0-9_]{1,39}$/.test(clean) ? clean : null;
+}
+
 export function TaskEventObserver() {
   const stateRef = useRef<TelemetryState | null>(null);
   useEffect(() => {
@@ -180,7 +190,14 @@ export function TaskEventObserver() {
         ? crypto.randomUUID()
         : `at_${Math.random().toString(36).slice(2)}`;
     const st: TelemetryState = { working: new Set(), worked: new Set(), completed: new Set(), errored: new Set() };
+    const pending = new Set<Element>();
     stateRef.current = st;
+    const sendError = (el: Element, reason: string) => {
+      if (st.errored.has(el)) return;
+      st.errored.add(el);
+      pending.delete(el);
+      send({ event: "task_error", capability: el.getAttribute("data-capability"), props: { reason } });
+    };
     const send = (payload: Record<string, unknown>) => {
       try {
         void fetch(
@@ -213,16 +230,25 @@ export function TaskEventObserver() {
           st.completed.add(el);
           send({ event: "task_complete", capability, props: {} });
         } else if (state === "error" && !st.errored.has(el)) {
-          st.errored.add(el);
-          send({
-            event: "task_error",
-            capability,
-            props: { reason: el.getAttribute("data-task-reason") ?? "error" },
-          });
+          // data-state and the reason attribute are set together, but a mutation
+          // record names only the attribute that changed. Record the event only
+          // once a short code is present (too_large, unsupported_format,
+          // no_audio, decode_failed). A bare "error" is never stored.
+          const reason = taskReason(el);
+          if (reason) {
+            sendError(el, reason);
+          } else if (m.attributeName === "data-state") {
+            pending.add(el);
+            requestAnimationFrame(() => {
+              if (!pending.has(el) || st.errored.has(el)) return;
+              const later = taskReason(el);
+              if (later) sendError(el, later);
+            });
+          }
         }
       }
     });
-    obs.observe(document.body, { attributes: true, attributeFilter: ["data-state"], subtree: true });
+    obs.observe(document.body, { attributes: true, attributeFilter: ["data-state", "data-task-reason", "data-error"], subtree: true });
     return () => {
       obs.disconnect();
       stateRef.current = null;

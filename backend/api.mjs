@@ -173,6 +173,17 @@ function sanitizeMetric(value) {
   return /^[a-z][a-z0-9_]{1,39}$/.test(clean) ? clean : null;
 }
 
+// task_error must carry a short site code (too_large, no_audio, decode_failed).
+// A missing reason, the error's own text, or a bare "error" cannot tell
+// failures apart, so it is never stored.
+function taskErrorReason(props) {
+  const raw = props && typeof props === "object" ? props.reason : null;
+  if (typeof raw !== "string") return null;
+  const clean = raw.trim().toLowerCase().replace(/[^a-z0-9_]/g, "_").replace(/_+/g, "_").replace(/^_+|_+$/g, "").slice(0, 40);
+  if (clean === "error" || clean === "unknown") return null;
+  return /^[a-z][a-z0-9_]{1,39}$/.test(clean) ? clean : null;
+}
+
 const optStr = (v) => (typeof v === "string" && v.trim() ? v.trim().slice(0, 120) : null);
 const optNum = (v) => (typeof v === "number" && Number.isFinite(v) ? v : null);
 
@@ -626,6 +637,11 @@ async function events(request, env, url, method) {
   // The checkout and purchase events are the payment flow's to record, with its own amounts.
   if (candidates.some((c) => /^checkout_(started|completed)$|^plan_(purchased|cancelled)$|^purchase$|^refund$/.test(sanitizeMetric(c) ?? ""))) {
     return json({ error: "checkout_events_come_from_the_webhook" }, 400);
+  }
+  if (metric === "task_error") {
+    const reason = taskErrorReason(body?.props);
+    if (!reason) return json({ error: "task_error_needs_reason" }, 400);
+    body.props = { ...(body?.props && typeof body.props === "object" ? body.props : {}), reason };
   }
   if (isEvent && typeof body?.props?.path === "string") {
     body.props = { ...body.props, path: String(body.props.path).slice(0, 200).split("?")[0] };
