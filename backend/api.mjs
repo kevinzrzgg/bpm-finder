@@ -6,7 +6,7 @@
 //
 // Routes:
 //   GET  /api/auth/config            → { sign_in_ready } (exactly this JSON)
-//   GET  /api/auth/me                → { signed_in, email, plan }
+//   GET  /api/auth/me                → { signed_in, email, name, picture, plan }
 //   GET  /api/auth/google/start      → 302 to Google, or 409/302 honest state
 //   GET  /api/auth/google/callback   → code exchange, session, 302 home
 //   POST /api/auth/signout           → { ok: true } (GET redirects)
@@ -134,7 +134,7 @@ async function userFromRequest(env, request) {
   const token = getCookie(request, SESSION_COOKIE);
   if (!token || !env.DB) return null;
   return await env.DB.prepare(
-    `SELECT u.id, u.email, u.plan FROM sessions s JOIN users u ON u.id = s.user_id
+    `SELECT u.id, u.email, u.plan, u.name, u.picture FROM sessions s JOIN users u ON u.id = s.user_id
      WHERE s.token = ?1 AND s.expires_at > datetime('now')`,
   ).bind(token).first();
 }
@@ -227,8 +227,14 @@ async function authMe(request, env) {
   const ip = request.headers.get("cf-connecting-ip") ?? "unknown";
   if (!rateLimit(`me:${ip}`, 60, 60_000)) return json({ error: "rate_limited" }, 429);
   const user = await userFromRequest(env, request);
-  if (!user) return json({ signed_in: false, email: null, plan: "free" });
-  return json({ signed_in: true, email: user.email, plan: tierOfStorage(user.plan) });
+  if (!user) return json({ signed_in: false, email: null, name: null, picture: null, plan: "free" });
+  return json({
+    signed_in: true,
+    email: user.email,
+    name: user.name ?? null,
+    picture: user.picture ?? null,
+    plan: tierOfStorage(user.plan),
+  });
 }
 
 async function authStart(request, env, url) {
@@ -303,13 +309,19 @@ async function authCallback(request, env, url) {
     info = await infoRes.json();
   } catch { return fail(); }
   if (!info?.sub || !info?.email) return fail();
+  // Only a name Google actually returned. Never invent one from the email.
+  const profileName = typeof info.name === "string" && info.name.trim() ? info.name.trim().slice(0, 120) : null;
+  const picture = typeof info.picture === "string" && /^https:\/\//.test(info.picture) ? info.picture.slice(0, 500) : null;
 
   await env.DB.prepare(
-    `INSERT INTO users (id, google_sub, email, plan, created_at)
-     VALUES (?1, ?2, ?3, 'free', datetime('now'))
-     ON CONFLICT(google_sub) DO UPDATE SET email = excluded.email`,
-  ).bind(`usr_${hexId(24)}`, info.sub, String(info.email).slice(0, 320)).run();
-  const user = await env.DB.prepare(`SELECT id, email, plan FROM users WHERE google_sub = ?1`).bind(info.sub).first();
+    `INSERT INTO users (id, google_sub, email, plan, created_at, name, picture)
+     VALUES (?1, ?2, ?3, 'free', datetime('now'), ?4, ?5)
+     ON CONFLICT(google_sub) DO UPDATE SET
+       email = excluded.email,
+       name = COALESCE(excluded.name, users.name),
+       picture = COALESCE(excluded.picture, users.picture)`,
+  ).bind(`usr_${hexId(24)}`, info.sub, String(info.email).slice(0, 320), profileName, picture).run();
+  const user = await env.DB.prepare(`SELECT id, email, name, picture, plan FROM users WHERE google_sub = ?1`).bind(info.sub).first();
   if (!user) return fail();
 
   const token = `${hexId(32)}${hexId(32)}`;
@@ -736,6 +748,7 @@ async function stripe(path, key, form) {
 
 async function payCheckout(request, env, url) {
   if (!payEnabled(env)) {
+    await recordEvent(env, "checkout_error", { path: url.pathname, error: "payment_not_configured" });
     return payHtmlPage("Checkout isn't connected yet", "Card payments for BPM Finder Pro are still being switched on, so this checkout isn't live yet. Nothing was charged, and the analyzer itself stays free.", 503);
   }
   const tier = CHECKOUT_PLAN_IDS.get((url.searchParams.get("plan") ?? "").trim());
@@ -743,6 +756,7 @@ async function payCheckout(request, env, url) {
   if (!plan || plan.id === "free") return payHtmlPage("That plan link doesn't exist", "The checkout link you followed doesn't match a plan. Head back to pricing and pick a plan there.", 400);
   const priceId = payPriceId(env, plan);
   if (!priceId) {
+    await recordEvent(env, "checkout_error", { path: url.pathname, error: "price_missing", tier: plan.id });
     return payHtmlPage("Checkout isn't connected yet", "Card payments for BPM Finder Pro are still being switched on, so this checkout isn't live yet. Nothing was charged, and the analyzer itself stays free.", 503);
   }
   const lifetime = plan.billing === "once";
@@ -780,6 +794,7 @@ async function payCheckout(request, env, url) {
   // checkout with no second press (owner-accounts.md, checkout).
   if (!user?.id) {
     const back = `/api/pay/checkout?plan=${encodeURIComponent(plan.id)}${ref ? `&sfr=${ref}` : ""}`;
+    await recordEvent(env, "sign_in_required", { path: url.pathname, tier: plan.id, returnTo: back });
     return Response.redirect(`${url.origin}/api/auth/google/start?returnTo=${encodeURIComponent(back)}`, 302);
   }
   if (user?.email) form.set("customer_email", user.email);
@@ -788,9 +803,13 @@ async function payCheckout(request, env, url) {
   const data = await res.json().catch(() => ({}));
   if (!res.ok || !data?.url) {
     console.error(`checkout-failed:${data?.error?.code ?? res.status}`);
+    await recordEvent(env, "checkout_error", { path: url.pathname, error: "checkout_failed", tier: plan.id });
     return payHtmlPage("The checkout could not start", "Stripe did not open the payment page just now. Nothing was charged. Try the plan's button again in a moment, or write to us through the contact page.", 502);
   }
   await recordPayEvent(env, "checkout_started", { plan_id: plan.id, offer_id: meta.shipsite_offer ?? null, variant: meta.shipsite_variant ?? null, moment: moment || null, ref: ref || null, session_id: data.id });
+  // Hosted page is about to open. Count every open so the gap between a buy
+  // click and a payment is visible (conversion check step 7).
+  await recordEvent(env, "checkout_open", { path: url.pathname, tier: plan.id, plan: plan.id, session_id: data.id });
   return redirect(data.url, 303);
 }
 
@@ -898,7 +917,10 @@ async function payPortal(request, env, url) {
   const signIn = new URL("/api/auth/google/start", url.origin);
   signIn.searchParams.set("returnTo", "/pricing/");
   const user = await userFromRequest(env, request);
-  if (!user) return isBrowser(request) ? redirect(signIn.toString(), 302) : json({ error: "not_signed_in" }, 401);
+  if (!user) {
+    await recordEvent(env, "sign_in_required", { path: url.pathname, returnTo: "/pricing/" });
+    return isBrowser(request) ? redirect(signIn.toString(), 302) : json({ error: "not_signed_in" }, 401);
+  }
   if (!payEnabled(env)) {
     return payHtmlPage("The account portal isn't connected yet", "Subscription management is still being switched on. Nothing was charged, and your plan is unaffected. Write to us through the contact page if you need help with a plan.", 503);
   }
