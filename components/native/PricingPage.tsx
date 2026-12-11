@@ -108,6 +108,12 @@ function PlansSection({ section, strings, analyzeCta, salesAllowed }: { section:
           ) : null}
         </div>
       </BillingToggle>
+      {salesAllowed ? (
+        <p className="guest-recover">
+          {strings.guestRecover}{" "}
+          <a href="/api/auth/google/start?returnTo=/pricing/" data-shipsite-google-login rel="nofollow">{strings.signInGoogle}</a>
+        </p>
+      ) : null}
       <WeeklyResults />
       <PricingExtras strings={strings} salesAllowed={salesAllowed} />
       <figure className="photo-band">

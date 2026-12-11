@@ -1423,6 +1423,7 @@ main .prose-col p + p, main .intro-band p + p { margin-top: 12px; }
 /* one section rhythm site-wide: every page's sections use --space-section (as /pricing/ does) */
 .plan-buy{display:contents}
 .plan-buy-pending{display:block;min-height:44px}
+.guest-recover{margin-top:var(--space-4);max-width:62ch}
 .plan-coming-soon{margin:0;padding:10px 14px;min-height:44px;display:flex;align-items:center;justify-content:center;border:1px solid var(--line);border-radius:8px;color:var(--text-muted);font-weight:600}
 .free-now-note{margin:14px 0 0;padding:10px 14px;border-left:3px solid var(--accent);background:var(--surface-2, var(--surface));border-radius:0 8px 8px 0}
 

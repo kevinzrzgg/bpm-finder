@@ -890,11 +890,14 @@ async function payReturn(request, env, url) {
   // Payment is in. Sign-in is offered only now, never before Stripe opened.
   const me = await userFromRequest(env, request);
   if (me) return redirect(`${url.origin}/account/?paid=1&plan=${encodeURIComponent(granted.plan.id)}`, 302);
+  const checkoutEmail = String(granted.email ?? "").replace(/[<>"&]/g, "");
   return payHtmlPage(
     "Payment received",
-    "Your payment was received. Sign in with Google to use Pro on this device.",
+    checkoutEmail
+      ? `Your payment was received and held for ${checkoutEmail}. Sign in with that same email and the plan moves onto the account, on this device or any other.`
+      : "Your payment was received. Sign in with the email you used at checkout and the plan moves onto the account, on this device or any other.",
     200,
-    `<p><a href="/api/auth/google/start?returnTo=${encodeURIComponent("/account/")}">Sign in with Google</a></p>`,
+    `<p><a href="/api/auth/google/start?returnTo=${encodeURIComponent("/account/")}">Sign in</a></p><p>Already on another device? Open the pricing page and sign in with the checkout email to get the plan back.</p>`,
   );
 }
 

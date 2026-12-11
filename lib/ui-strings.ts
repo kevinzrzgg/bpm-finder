@@ -130,6 +130,7 @@ const primaryStrings = {
   planActive: "You are on {plan}.",
   planFreeAccount: "You are signed in on the free plan.",
   managePlan: "Manage or cancel your plan",
+  guestRecover: "Bought without signing in? Sign in with the same email you used at checkout and the plan moves onto that account, on this device or any other.",
   checkedPrefix: "Prices checked against the billing contract on",
 
   // Account page
