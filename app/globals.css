@@ -761,6 +761,53 @@ a.account-upgrade:hover {
   .batch-table td {
     white-space: normal;
   }
+  /* Plan names stay on one line. At 390px the last column was ~90px and
+     "Pro Lifetime" wrapped onto two lines and was cut off. On a phone the
+     comparison lists each feature with its plan values underneath, so the
+     plan name has the full width instead of a squeezed column. */
+  .cmp-wrap .data-table thead {
+    display: none;
+  }
+  .cmp-wrap .data-table,
+  .cmp-wrap .data-table tbody,
+  .cmp-wrap .data-table tr,
+  .cmp-wrap .data-table th,
+  .cmp-wrap .data-table td {
+    display: block;
+    width: 100%;
+    min-width: 0;
+    max-width: none;
+    white-space: normal;
+  }
+  .cmp-wrap .data-table tr {
+    padding: 12px 14px;
+    border-top: 1px solid var(--line);
+  }
+  .cmp-wrap .data-table tr:first-child {
+    border-top: 0;
+  }
+  .cmp-wrap .data-table th[scope="row"] {
+    padding: 0 0 8px;
+    border: 0;
+    color: var(--text);
+    font-size: 15px;
+  }
+  .cmp-wrap .data-table td {
+    display: grid;
+    grid-template-columns: 7.75rem 1fr;
+    gap: 8px;
+    padding: 4px 0;
+    border: 0;
+    white-space: normal;
+  }
+  .cmp-wrap .data-table td::before {
+    content: attr(data-plan);
+    font-family: "Schibsted Grotesk", sans-serif;
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--text-dim);
+    white-space: nowrap;
+  }
   .lib-table table {
     min-width: 0;
   }

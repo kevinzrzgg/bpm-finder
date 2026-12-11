@@ -153,7 +153,7 @@ function ComparisonSection({ section, strings }: { section: PageSection; strings
                     j === 0 ? (
                       <th key={j} scope="row">{cellText(cell)}</th>
                     ) : (
-                      <td key={j}>{cellText(cell)}</td>
+                      <td key={j} data-plan={cellText(columns[j])}>{cellText(cell)}</td>
                     ),
                   )}
                 </tr>
