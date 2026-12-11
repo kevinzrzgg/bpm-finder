@@ -313,6 +313,7 @@ async function authCallback(request, env, url) {
   const profileName = typeof info.name === "string" && info.name.trim() ? info.name.trim().slice(0, 120) : null;
   const picture = typeof info.picture === "string" && /^https:\/\//.test(info.picture) ? info.picture.slice(0, 500) : null;
 
+  const email = String(info.email).slice(0, 320).toLowerCase();
   await env.DB.prepare(
     `INSERT INTO users (id, google_sub, email, plan, created_at, name, picture)
      VALUES (?1, ?2, ?3, 'free', datetime('now'), ?4, ?5)
@@ -320,9 +321,11 @@ async function authCallback(request, env, url) {
        email = excluded.email,
        name = COALESCE(excluded.name, users.name),
        picture = COALESCE(excluded.picture, users.picture)`,
-  ).bind(`usr_${hexId(24)}`, info.sub, String(info.email).slice(0, 320), profileName, picture).run();
+  ).bind(`usr_${hexId(24)}`, info.sub, email, profileName, picture).run();
   const user = await env.DB.prepare(`SELECT id, email, name, picture, plan FROM users WHERE google_sub = ?1`).bind(info.sub).first();
   if (!user) return fail();
+  // A checkout that finished before this Google account existed is applied now.
+  await claimPendingEntitlement(env, user);
 
   const token = `${hexId(32)}${hexId(32)}`;
   await env.DB.prepare(
@@ -730,10 +733,10 @@ function safeTag(value) {
 }
 
 // A visitor who opens a checkout link lands on a readable page, never raw JSON.
-function payHtmlPage(title, message, status) {
+function payHtmlPage(title, message, status, extra) {
   const esc = (x) => String(x).replace(/&/g, "&amp;").replace(/</g, "&lt;");
   return new Response(
-    `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${esc(title)} – BPM Finder</title><style>body{margin:0;min-height:100vh;display:grid;place-items:center;background:#0e1512;color:#e8f2e4;font:16px/1.55 system-ui,-apple-system,sans-serif}main{max-width:32rem;padding:2.5rem}h1{font-size:1.35rem;margin:0 0 .6rem}p{margin:.4rem 0;color:#b9c9bd}a{color:#d9f24d}</style></head><body><main><h1>${esc(title)}</h1><p>${esc(message)}</p><p><a href="/pricing/">Back to pricing</a> · <a href="/">Open the analyzer</a> · <a href="/contact/">Contact us</a></p></main></body></html>`,
+    `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${esc(title)} – BPM Finder</title><style>body{margin:0;min-height:100vh;display:grid;place-items:center;background:#0e1512;color:#e8f2e4;font:16px/1.55 system-ui,-apple-system,sans-serif}main{max-width:32rem;padding:2.5rem}h1{font-size:1.35rem;margin:0 0 .6rem}p{margin:.4rem 0;color:#b9c9bd}a{color:#d9f24d}</style></head><body><main><h1>${esc(title)}</h1><p>${esc(message)}</p>${extra ?? `<p><a href="/pricing/">Back to pricing</a> · <a href="/">Open the analyzer</a> · <a href="/contact/">Contact us</a></p>`}</main></body></html>`,
     { status, headers: { "content-type": "text/html; charset=utf-8", "cache-control": "no-store" } },
   );
 }
@@ -789,14 +792,9 @@ async function payCheckout(request, env, url) {
   // first-time customers only). STRIPE_INTRO_PROMO is set per environment.
   if (plan.id === "pro" && env.STRIPE_INTRO_PROMO) form.set("discounts[0][promotion_code]", env.STRIPE_INTRO_PROMO);
   for (const [k, v] of Object.entries(meta)) form.set(`metadata[${k}]`, v);
+  // Guest checkout: a signed-out visitor opens Stripe with no Google wall.
+  // customer_email and client_reference_id are set only when a session exists.
   const user = await userFromRequest(env, request);
-  // A signed-out visitor is signed in first and lands back on this same
-  // checkout with no second press (owner-accounts.md, checkout).
-  if (!user?.id) {
-    const back = `/api/pay/checkout?plan=${encodeURIComponent(plan.id)}${ref ? `&sfr=${ref}` : ""}`;
-    await recordEvent(env, "sign_in_required", { path: url.pathname, tier: plan.id, returnTo: back });
-    return Response.redirect(`${url.origin}/api/auth/google/start?returnTo=${encodeURIComponent(back)}`, 302);
-  }
   if (user?.email) form.set("customer_email", user.email);
   if (user?.id) form.set("client_reference_id", user.id);
   const res = await stripe("checkout/sessions", payKey(env), form);
@@ -809,18 +807,57 @@ async function payCheckout(request, env, url) {
   await recordPayEvent(env, "checkout_started", { plan_id: plan.id, offer_id: meta.shipsite_offer ?? null, variant: meta.shipsite_variant ?? null, moment: moment || null, ref: ref || null, session_id: data.id });
   // Hosted page is about to open. Count every open so the gap between a buy
   // click and a payment is visible (conversion check step 7).
-  await recordEvent(env, "checkout_open", { path: url.pathname, tier: plan.id, plan: plan.id, session_id: data.id });
+  await recordEvent(env, "checkout_open", {
+    path: url.pathname,
+    tier: plan.id,
+    plan: plan.id,
+    plan_id: plan.id,
+    session_id: data.id,
+    ...(meta.shipsite_offer ? { offer: meta.shipsite_offer } : {}),
+    ...(meta.shipsite_variant ? { variant: meta.shipsite_variant } : {}),
+    ...(moment ? { moment } : {}),
+  });
   return redirect(data.url, 303);
 }
 
 async function setPlan(env, email, plan, processorRef, status) {
   if (!env.DB) return;
-  await env.DB.prepare(`UPDATE users SET plan = ?1 WHERE email = ?2`).bind(plan.storage, email).run();
+  const addr = String(email).slice(0, 320).toLowerCase();
+  await env.DB.prepare(`UPDATE users SET plan = ?1 WHERE lower(email) = ?2`).bind(plan.storage, addr).run();
   await env.DB.prepare(
     `INSERT INTO subscriptions (user_id, processor_ref, plan, status, updated_at)
-     SELECT id, ?2, ?3, ?4, datetime('now') FROM users WHERE email = ?1
+     SELECT id, ?2, ?3, ?4, datetime('now') FROM users WHERE lower(email) = ?1
      ON CONFLICT(user_id) DO UPDATE SET processor_ref = excluded.processor_ref, plan = excluded.plan, status = excluded.status, updated_at = datetime('now')`,
-  ).bind(email, processorRef, plan.storage, status).run();
+  ).bind(addr, processorRef, plan.storage, status).run();
+  // No users row yet: keep the paid entitlement until that email signs in.
+  const applied = await env.DB.prepare(`SELECT id FROM users WHERE lower(email) = ?1`).bind(addr).first();
+  if (!applied) {
+    await env.DB.prepare(
+      `INSERT INTO pending_entitlements (email, plan, processor_ref, status, created_at, updated_at)
+       VALUES (?1, ?2, ?3, ?4, datetime('now'), datetime('now'))
+       ON CONFLICT(email) DO UPDATE SET plan = excluded.plan, processor_ref = excluded.processor_ref, status = excluded.status, updated_at = datetime('now')`,
+    ).bind(addr, plan.storage, processorRef, status).run();
+  } else {
+    await env.DB.prepare(`DELETE FROM pending_entitlements WHERE email = ?1`).bind(addr).run();
+  }
+}
+
+async function claimPendingEntitlement(env, user) {
+  if (!env.DB || !user?.id || !user?.email) return;
+  const addr = String(user.email).toLowerCase();
+  const pending = await env.DB.prepare(
+    `SELECT plan, processor_ref, status FROM pending_entitlements WHERE email = ?1`,
+  ).bind(addr).first();
+  if (!pending) return;
+  if (pending.status === "active") {
+    await env.DB.prepare(`UPDATE users SET plan = ?1 WHERE id = ?2`).bind(pending.plan, user.id).run();
+    await env.DB.prepare(
+      `INSERT INTO subscriptions (user_id, processor_ref, plan, status, updated_at)
+       VALUES (?1, ?2, ?3, 'active', datetime('now'))
+       ON CONFLICT(user_id) DO UPDATE SET processor_ref = excluded.processor_ref, plan = excluded.plan, status = excluded.status, updated_at = datetime('now')`,
+    ).bind(user.id, pending.processor_ref, pending.plan).run();
+  }
+  await env.DB.prepare(`DELETE FROM pending_entitlements WHERE email = ?1`).bind(addr).run();
 }
 
 async function readSession(env, sessionId) {
@@ -850,7 +887,15 @@ async function payReturn(request, env, url) {
   if (!sessionId) return redirect(`${url.origin}/pricing/?checkout=error`, 302);
   const granted = await grantFromSession(env, sessionId);
   if (!granted) return redirect(`${url.origin}/pricing/?cancelled=1`, 302);
-  return redirect(`${url.origin}/pricing/?paid=1&plan=${encodeURIComponent(granted.plan.id)}`, 302);
+  // Payment is in. Sign-in is offered only now, never before Stripe opened.
+  const me = await userFromRequest(env, request);
+  if (me) return redirect(`${url.origin}/account/?paid=1&plan=${encodeURIComponent(granted.plan.id)}`, 302);
+  return payHtmlPage(
+    "Payment received",
+    "Your payment was received. Sign in with Google to use Pro on this device.",
+    200,
+    `<p><a href="/api/auth/google/start?returnTo=${encodeURIComponent("/account/")}">Sign in with Google</a></p>`,
+  );
 }
 
 async function payWebhook(request, env) {
@@ -896,13 +941,18 @@ async function payWebhook(request, env) {
     if (env.DB && ref) {
       await env.DB.prepare(`UPDATE subscriptions SET status = 'canceled', updated_at = datetime('now') WHERE processor_ref = ?1`).bind(ref).run();
       if (sessionRef) await env.DB.prepare(`UPDATE subscriptions SET status = 'canceled', updated_at = datetime('now') WHERE processor_ref = ?1`).bind(sessionRef).run();
+      await env.DB.prepare(`UPDATE pending_entitlements SET status = 'canceled', updated_at = datetime('now') WHERE processor_ref = ?1 OR (?2 != '' AND processor_ref = ?2)`).bind(ref, sessionRef).run();
       const row = await env.DB.prepare(`SELECT user_id FROM subscriptions WHERE processor_ref = ?1 OR (?2 != '' AND processor_ref = ?2)`).bind(ref, sessionRef).first();
       if (row?.user_id) await env.DB.prepare(`UPDATE users SET plan = 'free' WHERE id = ?1`).bind(row.user_id).run();
     }
     if (plan || ref) await recordPayEvent(env, "plan_cancelled", { plan_id: plan ? plan.id : null, subscription_id: ref });
   } else if (type === "charge.refunded") {
     const email = obj?.customer_email ?? obj?.receipt_email;
-    if (email && env.DB) await env.DB.prepare(`UPDATE users SET plan = 'free' WHERE email = ?1`).bind(email).run();
+    if (email && env.DB) {
+      const addr = String(email).slice(0, 320).toLowerCase();
+      await env.DB.prepare(`UPDATE users SET plan = 'free' WHERE lower(email) = ?1`).bind(addr).run();
+      await env.DB.prepare(`UPDATE pending_entitlements SET status = 'refunded', updated_at = datetime('now') WHERE email = ?1`).bind(addr).run();
+    }
     const refunded = typeof obj?.amount_refunded === "number" ? obj.amount_refunded / 100 : null;
     await recordPayEvent(env, "refund", { amount_usd: refunded, plan_id: plan ? plan.id : null });
   }
