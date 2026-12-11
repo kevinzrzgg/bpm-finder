@@ -1048,11 +1048,13 @@ export function BpmAnalyzer({ strings, heading, tapStrip, resultActions }: { str
                       <>
                       <a
                         className="link-quiet"
-                        href="/pricing/"
+                        href="/api/pay/checkout?plan=pro&moment=result&offer=pro"
                         data-shipsite-paywall
                         data-shipsite-cta
+                        data-shipsite-checkout="pro"
                         data-shipsite-moment="result"
                         data-shipsite-offer="pro"
+                        onClick={(e) => e.currentTarget.setAttribute("aria-busy", "true")}
                       >
                         {strings.applyAllPro}
                       </a>

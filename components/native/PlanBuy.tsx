@@ -1,15 +1,11 @@
 "use client";
 
-// A paid plan's buy control. Two things decide whether it is shown, and the page
-// shows the plan as coming soon (no buy control, no link into /api/pay) until
-// both are true:
-//   1. publicSalesAllowed in lib/site-config.json — the site's free-first launch
-//      switch; the platform turns it on once the owner's live payment keys are
-//      saved, so a signed-out visitor never reaches a checkout that cannot charge;
-//   2. GET /api/auth/config (contract: exactly { sign_in_ready }) — checkout
-//      needs a signed-in account.
-// The checkout link is in the page's markup; both switches off means "coming
-// soon", and it turns back into the checkout button when both are on.
+// A paid plan's buy control. Coming soon (no buy control, no link into /api/pay)
+// only while publicSalesAllowed in lib/site-config.json is false — the site's
+// free-first launch switch; the platform turns it on once the owner's live
+// payment keys are saved. Google sign-in is not a wall in front of Checkout:
+// a signed-out visitor still opens Stripe, and the plan is delivered from the
+// email Stripe collects.
 import { useEffect, useState } from "react";
 
 function useSignInReady(): boolean | null {
@@ -46,7 +42,6 @@ export function PlanBuy({
   comingSoon: string;
   salesAllowed: boolean;
 }) {
-  const ready = useSignInReady();
   // Funnel: the visitor pressed buy — report the checkout step the moment it
   // happens (the payment webhook records the charge itself, not the click).
   const reportCheckout = (plan: string) => {
@@ -57,7 +52,7 @@ export function PlanBuy({
       keepalive: true,
     }).catch(() => {});
   };
-  if (!salesAllowed || ready === false) {
+  if (!salesAllowed) {
     return (
       <p className="plan-coming-soon" role="status">
         {comingSoon}
@@ -70,13 +65,16 @@ export function PlanBuy({
         <a
           key={l.plan}
           className={l.className ?? "btn btn-primary"}
-          href={`/api/pay/checkout?plan=${l.plan}`}
+          href={`/api/pay/checkout?plan=${encodeURIComponent(l.plan)}&moment=page&offer=${encodeURIComponent(l.plan)}`}
           data-shipsite-checkout
           data-shipsite-cta
           data-product={l.plan}
           data-shipsite-moment="page"
           data-shipsite-offer={l.plan}
-          onClick={() => reportCheckout(l.plan)}
+          onClick={(e) => {
+            e.currentTarget.setAttribute("aria-busy", "true");
+            reportCheckout(l.plan);
+          }}
         >
           {l.label}
         </a>

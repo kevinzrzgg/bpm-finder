@@ -129,7 +129,7 @@ function LibraryPanel({ strings, me, savedTick }: { strings: ReturnType<typeof u
   const selectDouble = () => setSel((tracks ?? []).filter((t) => t.bpm > 150).map((t) => t.id));
 
   const proCard = (
-    <a className="btn btn-secondary" href="/pricing/" data-shipsite-paywall data-shipsite-cta data-shipsite-moment="library" data-shipsite-offer="pro">
+    <a className="btn btn-secondary" href="/api/pay/checkout?plan=pro&moment=library&offer=pro" data-shipsite-paywall data-shipsite-cta data-shipsite-moment="library" data-shipsite-offer="pro" data-shipsite-checkout="pro" onClick={(e) => e.currentTarget.setAttribute("aria-busy", "true")}>
       {strings.libUpgrade}
     </a>
   );
@@ -282,7 +282,7 @@ export function AccountPage({ content, config }: { content: PageContent; config:
     if (!pro) {
       return () => (
         <span className="refund-inline">
-          <a className="btn btn-secondary" href="/pricing/" data-shipsite-paywall data-shipsite-cta data-shipsite-moment="save" data-shipsite-offer="pro">
+          <a className="btn btn-secondary" href="/api/pay/checkout?plan=pro&moment=save&offer=pro" data-shipsite-paywall data-shipsite-cta data-shipsite-moment="save" data-shipsite-offer="pro" data-shipsite-checkout="pro" onClick={(e) => e.currentTarget.setAttribute("aria-busy", "true")}>
             {strings.saveToLibrary} · Pro
           </a>
           <RefundLine />
