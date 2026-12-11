@@ -53,7 +53,7 @@ export function PlanBuy({
     void fetch("/api/_site/events", {
       method: "POST",
       headers: { "content-type": "application/json" },
-      body: JSON.stringify({ name: "checkout", props: { plan } }),
+      body: JSON.stringify({ type: "event", event: "checkout_open", props: { plan, path: window.location.pathname } }),
       keepalive: true,
     }).catch(() => {});
   };

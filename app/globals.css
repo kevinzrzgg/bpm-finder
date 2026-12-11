@@ -176,6 +176,127 @@ h3 {
   text-overflow: ellipsis;
   white-space: nowrap;
 }
+.account-menu {
+  position: relative;
+}
+.account-trigger {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  padding: 4px 8px 4px 4px;
+  background: transparent;
+  border: 1px solid transparent;
+  border-radius: 999px;
+  color: var(--text);
+  cursor: pointer;
+  font: inherit;
+}
+.account-trigger:hover,
+.account-trigger[aria-expanded="true"] {
+  border-color: var(--line);
+  background: var(--surface, transparent);
+}
+.account-avatar {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  object-fit: cover;
+  flex: 0 0 auto;
+}
+span.account-avatar {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--accent);
+  color: var(--on-accent, #111);
+  font-weight: 700;
+  font-size: 14px;
+}
+.account-id {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  min-width: 0;
+  max-width: 140px;
+}
+.account-name {
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 1.2;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  max-width: 140px;
+}
+.account-nudge {
+  font-size: 11px;
+  line-height: 1.2;
+  font-weight: 650;
+  color: var(--accent);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  max-width: 140px;
+}
+.account-chevron {
+  flex: 0 0 auto;
+  color: var(--secondary);
+}
+.account-dropdown {
+  position: absolute;
+  top: calc(100% + 6px);
+  right: 0;
+  z-index: 40;
+  min-width: 200px;
+  padding: 6px;
+  background: var(--bg, #111);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-small);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.28);
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+.account-dropdown a,
+.account-dropdown button {
+  display: block;
+  width: 100%;
+  text-align: left;
+  padding: 10px 12px;
+  border: 0;
+  border-radius: var(--radius-small);
+  background: transparent;
+  color: var(--text);
+  font: inherit;
+  font-size: 14px;
+  font-weight: 600;
+  text-decoration: none;
+  cursor: pointer;
+}
+.account-dropdown a:hover,
+.account-dropdown button:hover {
+  background: var(--surface, rgba(255, 255, 255, 0.06));
+}
+a.account-upgrade {
+  color: var(--on-accent, #111);
+  background: var(--accent);
+}
+a.account-upgrade:hover {
+  filter: brightness(1.05);
+}
+.account-dropdown form {
+  margin: 0;
+}
+.mobile-menu .account-menu {
+  width: 100%;
+}
+.mobile-menu .account-dropdown {
+  position: static;
+  width: 100%;
+  margin-top: 8px;
+  box-shadow: none;
+}
 .signin-link:hover {
   color: var(--text);
 }
@@ -199,6 +320,8 @@ h3 {
   top: 100%;
   left: 0;
   right: 0;
+  z-index: 30;
+  overflow: visible;
   background: var(--surface);
   border-bottom: 1px solid var(--line);
   padding: 12px clamp(16px, 4vw, 32px) 20px;
@@ -1106,7 +1229,7 @@ button:not(:disabled){cursor:pointer}
 :where(.section, .intro-band) :where(p, li, .lede) { max-width: var(--measure); }
 :where(.section) :where(h2) { max-width: 36ch; }
 
-@media (max-width:720px){.header-cta > a,.header-cta > .signin-link,.header-cta > .signin-state{display:none}}
+@media (max-width:720px){.header-cta > a,.header-cta > .signin-link,.header-cta > .signin-state,.header-cta > .account-menu{display:none}}
 .stage-hint{border:0;background:none;padding:0;min-height:0;font-size:13px;color:var(--text-dim);max-width:var(--measure);margin:2px 0 0}
 .diagram{margin:0;max-width:460px}
 .diagram svg{width:100%;height:auto;display:block}

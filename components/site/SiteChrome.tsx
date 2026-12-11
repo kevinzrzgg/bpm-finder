@@ -10,7 +10,7 @@
 // root and posts task_start / task_complete / task_error once per state change
 // to the site's own event route.
 
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useId, useRef, useState } from "react";
 import { usePathname } from "next/navigation";
 import { pageEntrance, track } from "../../lib/analytics";
 import type { SiteConfig } from "../../lib/site-config";
@@ -33,6 +33,96 @@ function BrandMark() {
   );
 }
 
+type Me = { signed_in: boolean; email: string | null; plan?: string; name?: string | null; picture?: string | null };
+
+function displayName(me: Me): string {
+  const name = (me.name ?? "").trim();
+  // Never the email, or a piece of it, as the visible label.
+  return name || "Account";
+}
+
+function AccountMenu({ me, strings, onNavigate }: { me: Me; strings: UiStrings; onNavigate?: () => void }) {
+  const [open, setOpen] = useState(false);
+  const root = useRef<HTMLDivElement>(null);
+  const menuId = useId();
+  const pathname = usePathname();
+  const name = displayName(me);
+  const letter = name.charAt(0).toUpperCase() || "A";
+  const showUpgrade = (me.plan ?? "free") === "free";
+
+  useEffect(() => {
+    setOpen(false);
+  }, [pathname]);
+
+  useEffect(() => {
+    if (!open) return;
+    const onDoc = (e: MouseEvent) => {
+      if (!root.current?.contains(e.target as Node)) setOpen(false);
+    };
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === "Escape") setOpen(false);
+    };
+    document.addEventListener("mousedown", onDoc);
+    document.addEventListener("keydown", onKey);
+    return () => {
+      document.removeEventListener("mousedown", onDoc);
+      document.removeEventListener("keydown", onKey);
+    };
+  }, [open]);
+
+  return (
+    <div className="account-menu" ref={root} data-shipsite-plan={me.plan ?? undefined}>
+      <button
+        type="button"
+        className="account-trigger"
+        aria-haspopup="menu"
+        aria-expanded={open}
+        aria-controls={menuId}
+        aria-label={strings.accountMenu}
+        title={me.email ?? undefined}
+        onClick={() => setOpen((v) => !v)}
+      >
+        {me.picture ? (
+          <img className="account-avatar" src={me.picture} alt="" width={32} height={32} />
+        ) : (
+          <span className="account-avatar" aria-hidden="true">
+            {letter}
+          </span>
+        )}
+        <span className="account-id">
+          <span className="account-name">{name}</span>
+          {showUpgrade ? <span className="account-nudge">{strings.upgradeToPro}</span> : null}
+        </span>
+        <svg className="account-chevron" width="12" height="12" viewBox="0 0 12 12" aria-hidden="true">
+          <path d="M2.5 4.5 L6 8 L9.5 4.5" fill="none" stroke="currentColor" strokeWidth="1.5" />
+        </svg>
+      </button>
+      {open ? (
+        <div className="account-dropdown" id={menuId} role="menu">
+          <a role="menuitem" href="/account/" onClick={() => { setOpen(false); onNavigate?.(); }}>
+            {strings.accountLink}
+          </a>
+          {showUpgrade ? (
+            <a
+              role="menuitem"
+              className="account-upgrade"
+              href="/pricing/"
+              onClick={() => { setOpen(false); onNavigate?.(); }}
+            >
+              {strings.upgradeToPro}
+            </a>
+          ) : null}
+          <form action="/api/auth/signout" method="post">
+            <button role="menuitem" type="submit">
+              {strings.signOut}
+            </button>
+          </form>
+        </div>
+      ) : null}
+    </div>
+  );
+}
+
 type HeaderProps = {
   config: SiteConfig;
   path?: string;
@@ -52,7 +142,7 @@ export function SiteHeader({ config, path, strings, currentPath }: HeaderProps) 
   // Sign-in state from the site's own Worker: /api/auth/me. Before it answers
   // (static hosting with no Worker, or a slow answer) the control is the sign-in
   // link, which never depends on the answer.
-  const [me, setMe] = useState<{ signed_in: boolean; email: string | null; plan?: string } | null>(null);
+  const [me, setMe] = useState<Me | null>(null);
   useEffect(() => {
     const ctrl = new AbortController();
     fetch("/api/auth/me", { credentials: "same-origin", signal: ctrl.signal })
@@ -66,18 +156,7 @@ export function SiteHeader({ config, path, strings, currentPath }: HeaderProps) 
       {strings.signInGoogle}
     </a>
   );
-  const account = me?.signed_in ? (
-    <span className="signin-state" data-shipsite-plan={me.plan ?? undefined}>
-      <a className="signin-email" href="/account/" title="Your account">
-        {me.email}
-      </a>
-      <form className="signin-signout" action="/api/auth/signout" method="post">
-        <button className="signin-link" type="submit">
-          {strings.signOut}
-        </button>
-      </form>
-    </span>
-  ) : signIn;
+  const signedIn = me?.signed_in ? me : null;
   const here = normalizePath(currentPath ?? pathname ?? path ?? "/");
   const ctaHref = here === "/" ? "#analyzer" : "/#analyzer";
   return (
@@ -102,7 +181,7 @@ export function SiteHeader({ config, path, strings, currentPath }: HeaderProps) 
           ))}
         </nav>
         <div className="header-cta">
-          {account}
+          {signedIn ? <AccountMenu me={signedIn} strings={strings} onNavigate={close} /> : signIn}
           <a className="btn btn-primary" href={ctaHref}>
             {strings.headerCta}
           </a>
@@ -130,7 +209,7 @@ export function SiteHeader({ config, path, strings, currentPath }: HeaderProps) 
             {item.label}
           </a>
         ))}
-        {account}
+        {signedIn ? <AccountMenu me={signedIn} strings={strings} onNavigate={close} /> : signIn}
         <a className="btn btn-primary" href={ctaHref} onClick={close}>
           {strings.headerCta}
         </a>
