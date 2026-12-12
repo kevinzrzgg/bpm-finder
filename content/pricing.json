@@ -5,17 +5,17 @@
   "heroText": "Plans are for people who prep sets every week and want their library and fixes to follow them across devices. The analyzer itself needs no plan: the tool on the homepage runs free in your browser with no account, and everything on this page is optional workflow on top of it.",
   "ctas": [
     {
-      "label": "Start Pro monthly",
+      "label": "Get Pro — $1 first month",
       "href": "/pricing/",
       "primary": true
     },
     {
-      "label": "Start Pro yearly",
+      "label": "Get Pro — $90/year",
       "href": "/pricing/",
       "primary": false
     },
     {
-      "label": "Buy Pro Lifetime",
+      "label": "Get Pro Lifetime — $99",
       "href": "/pricing/",
       "primary": false
     },

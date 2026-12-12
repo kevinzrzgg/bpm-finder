@@ -82,7 +82,7 @@ function PlansSection({ section, strings, analyzeCta, salesAllowed }: { section:
                 ))}
               </ul>
               <div className="plan-cta">
-                <PlanBuy comingSoon="Coming soon" salesAllowed={salesAllowed} links={[{ plan: "pro", label: "Start Pro monthly", className: "btn btn-primary only-monthly" }, { plan: "pro-annual", label: "Start Pro yearly", className: "btn btn-primary only-annual" }]} />
+                <PlanBuy comingSoon="Coming soon" salesAllowed={salesAllowed} links={[{ plan: "pro", label: "Get Pro — $1 first month", className: "btn btn-primary only-monthly" }, { plan: "pro-annual", label: "Get Pro — $90/year", className: "btn btn-primary only-annual" }]} />
                 <RefundLine />
               </div>
             </article>
@@ -101,7 +101,7 @@ function PlansSection({ section, strings, analyzeCta, salesAllowed }: { section:
                 ))}
               </ul>
 <div className="plan-cta">
-                <PlanBuy comingSoon="Coming soon" salesAllowed={salesAllowed} links={[{ plan: "pro-lifetime", label: "Buy Pro Lifetime" }]} />
+                <PlanBuy comingSoon="Coming soon" salesAllowed={salesAllowed} links={[{ plan: "pro-lifetime", label: "Get Pro Lifetime — $99" }]} />
                 <p className="refund-line"><RefundLineLifetime /></p>
               </div>
             </article>
