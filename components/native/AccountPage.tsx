@@ -283,7 +283,7 @@ export function AccountPage({ content, config }: { content: PageContent; config:
       return () => (
         <span className="refund-inline">
           <a className="btn btn-secondary" href="/api/pay/checkout?plan=pro&moment=save&offer=pro" data-shipsite-paywall data-shipsite-cta data-shipsite-moment="save" data-shipsite-offer="pro" data-shipsite-checkout="pro" onClick={(e) => e.currentTarget.setAttribute("aria-busy", "true")}>
-            {strings.saveToLibrary} · Pro
+            Get Pro — $1 first month
           </a>
           <RefundLine />
         </span>

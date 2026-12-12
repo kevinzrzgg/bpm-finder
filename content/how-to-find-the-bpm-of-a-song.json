@@ -1,7 +1,7 @@
 {
-  "title": "How to Find the BPM of a Song – 4 Methods Compared | BPM Finder",
-  "description": "Four ways to find a song's BPM, compared: tap tempo, automatic audio analysis, a DAW or metronome cross-check and streaming metadata. Accuracy tips and when each method works best.",
-  "dateModified": "2026-12-07",
+  "title": "How to Find a Song's BPM — BPM Finder Guide",
+  "description": "How to find a song's BPM with a BPM finder: file analysis, tap tempo, or metadata. How to find BPM of a song, and when each method is the right call.",
+  "dateModified": "2026-12-12",
   "h1": "How to find the BPM of a song: four methods, compared",
   "heroText": "There is more than one way to find a song's tempo, and the best one depends on what you have in your hand: a file, a playing track, or just a streaming app's listing. This guide compares the four practical methods — tapping the beat, uploading the audio for automatic analysis, cross-checking in a DAW or against a metronome, and reading streaming metadata — with accuracy tips and a verdict on when each works best.",
   "ctas": [
@@ -154,6 +154,49 @@
       ]
     },
     {
+      "id": "bpm-finder",
+      "title": "What a BPM finder actually does",
+      "body": "A BPM finder is the tool you open when the question is simply “what is this track’s tempo?” The name covers more than one job. A file BPM finder, like the [BPM finder on the homepage](/), measures the audio you drop in: it returns beats per minute, key and Camelot, plus a confidence score so a weak reading is obvious. A song BPM finder that only searches a database is a lookup, not a measurement — it can be faster, and it can also describe a different edit than the one you are holding. Use the file analyzer when you have the audio and the number has to match that file. Use a lookup only for a first guess, then confirm it."
+    },
+    {
+      "id": "checker-vs-detector",
+      "title": "BPM checker and BPM detector: not the same job",
+      "body": "People search “BPM checker” and “BPM detector” as if they were one product. They are two moments in the same workflow. A BPM detector estimates tempo from audio — the [on-device BPM detector](/) does that from the file itself, without an upload. A BPM checker is what you do next: you already have a number (from a detector, a tag, or a streaming listing) and you want to know whether it is the tempo you should mix against. Checking means playing a click at that BPM, or tapping along on the [BPM tapper](/tap-tempo/) and seeing whether your taps land on the same figure. Detector first when you have nothing; checker when a number is already on the screen and you do not trust it yet."
+    },
+    {
+      "id": "find-bpm-of-a-song",
+      "title": "How to find the BPM of a song, step by step",
+      "body": "To find BPM of a song, match the method to what is in front of you. A find BPM of song search is the same job: measure the recording you can play or open, and skip any method you have no source for.",
+      "items": [
+        {
+          "title": "You have the file",
+          "body": "Drop it on the [song BPM analyzer](/). Read BPM, then glance at the half-time and double-time candidates before you write the number into a crate."
+        },
+        {
+          "title": "The song is playing and you have no file",
+          "body": "Open the [tap tempo pad](/tap-tempo/) and tap the pulse for eight bars. That is a real measurement of the performance you hear, not of a listing."
+        },
+        {
+          "title": "You also need the key",
+          "body": "The same file pass is a [BPM and key finder](/bpm-key-finder/): tempo and Camelot come back together, so you do not run a second tool for harmonic mixing."
+        },
+        {
+          "title": "You only have a title",
+          "body": "A database or streaming tag can start the search. Treat it as unverified until a file analyzer or a tap pass agrees with it."
+        }
+      ]
+    },
+    {
+      "id": "half-double",
+      "title": "Half-time and double-time: why two finders disagree",
+      "body": "A find BPM search often returns 70 from one site and 140 from another for the same record. Both can be counting the same pulse. House and techno are usually written at the faster figure; half-time drum and bass and some hip-hop sit more naturally at the slower one. Neither number is “wrong” until you decide which pulse you will mix on. The [file analyzer](/) shows the main reading and the ÷2 / 2× candidates on purpose. If two sources disagree by about half or double, do not average them — pick the counting level with a metronome click, or tap the pulse you actually want on the [tap counter](/tap-tempo/)."
+    },
+    {
+      "id": "bpm-analyzer",
+      "title": "When a BPM analyzer beats tap tempo",
+      "body": "Tap tempo is the right tool with no file. A BPM analyzer is the right tool when the file is already on the laptop and the number has to be the same tomorrow. Analysis does not drift with a tired hand, it can read a whole folder into one table, and it attaches a confidence score a tap counter cannot. Reach for the [BPM analyzer](/) for crate prep, CSV export and a key in the same pass. Stay on tap when the only copy of the song is coming out of a speaker. If the analyzer’s confidence is low — a breakdown-heavy edit, or a track with no clear kick — use the tap pad as the checker, not as a replacement for the file."
+    },
+    {
       "id": "faq",
       "title": "Questions about finding BPM",
       "body": "Short answers to what people ask before choosing a method."
@@ -175,6 +218,26 @@
     {
       "question": "Is the BPM shown in Spotify or Apple Music reliable?",
       "answer": "Treat it as a hint, not a measurement. Streaming tempos come from submitted or third-party metadata with no confidence information, and they are sometimes at half or double speed or a few BPM off. Verify with analysis or a metronome before you mix against them."
+    },
+    {
+      "question": "What is a BPM finder?",
+      "answer": "A BPM finder estimates or looks up a track’s beats per minute. A file finder, such as the [homepage BPM finder](/), measures the audio you give it and can also return key. A database finder only repeats a stored number, which may be for a different edit. When the file is in your hand, measure it."
+    },
+    {
+      "question": "Is a BPM checker the same as a BPM detector?",
+      "answer": "No. A BPM detector estimates tempo from audio — that is what the [on-device analyzer](/) does. A BPM checker tests a number you already have, by clicking a metronome at that BPM or by tapping along on the [tap tempo page](/tap-tempo/). Detect when you have no figure yet; check when a tag or a website already printed one."
+    },
+    {
+      "question": "How do I find BPM of a song if I only know the title?",
+      "answer": "Look the title up in a tempo database or on the streaming app, then do not mix on that figure alone. If you can get the file, run it through the [song BPM finder](/). If you can only hear it, [tap the beat](/tap-tempo/) for a full phrase. Title search answers “what do people say this song is”; tap and file analysis answer “what is this copy doing.”"
+    },
+    {
+      "question": "Why does a BPM analyzer show half or double the BPM I expected?",
+      "answer": "Because the same rhythm can be counted on the kick or on the half-note pulse. 87 and 174 are often the same grid. The [BPM analyzer](/) keeps both candidates visible so you can choose the counting level your set uses, instead of silently picking one. Confirm by ear with a click before you lock the tag."
+    },
+    {
+      "question": "Can one tool find BPM and key together?",
+      "answer": "Yes, when it analyzes the file rather than a database row. The [BPM and key finder](/bpm-key-finder/) returns tempo, musical key and Camelot code from the same pass, which is what you want for harmonic mixing. Tap tempo finds BPM only — it never hears pitch — so key still needs the file."
     }
   ]
 }
