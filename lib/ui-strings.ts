@@ -35,7 +35,7 @@ const primaryStrings = {
   // BPM & key analyzer
   cardLabel: "BPM & key analyzer",
   dropTitle: "Drop an audio file here",
-  dropFormats: "mp3, wav, m4a, flac · up to 100 MB",
+  dropFormats: "Any audio your browser can play — mp3, wav, m4a, flac, ogg, webm and more · up to 100 MB",
   chooseFile: "Choose file",
   exampleCta: "Load the example track",
   exampleLoading: "Loading example…",
@@ -132,6 +132,15 @@ const primaryStrings = {
   managePlan: "Manage or cancel your plan",
   guestRecover: "Bought without signing in? Sign in with the same email you used at checkout and the plan moves onto that account, on this device or any other.",
   checkedPrefix: "Prices checked against the billing contract on",
+
+  // Abandoned-checkout recovery (conversion step 8): one reminder, on a
+  // deadline the Worker recorded when the checkout opened; "No thanks"
+  // ends it for good, and no wording promises anything the price does not.
+  recoveryTitle: "You left the {plan} checkout open",
+  recoveryBody: "The payment did not go through then. Same plan, same price — finish when you are ready.",
+  recoveryCtaGeneric: "Finish checkout",
+  recoveryDismiss: "No thanks",
+  recoveryExpires: "Offer ends in {time}",
 
   // Account page
   accountPanelTitle: "Your session",

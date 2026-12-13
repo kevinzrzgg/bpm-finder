@@ -5,6 +5,7 @@ import { CopyText } from "../copy/CopyText";
 import { PricingExtras } from "./PricingExtras";
 import { BillingToggle } from "./BillingToggle";
 import { PlanBuy, FreeNowNote } from "./PlanBuy";
+import { RecoveryOffer } from "./RecoveryOffer";
 import { RefundLine, RefundLineLifetime, WeeklyResults } from "./RefundNote";
 
 type Props = { content: PageContent; config: SiteConfig };
@@ -41,6 +42,7 @@ function PlansSection({ section, strings, analyzeCta, salesAllowed }: { section:
       <h2>{section.title}</h2>
       <p className="section-lede">{section.body ? <CopyText text={section.body} /> : null}</p>
       <FreeNowNote salesAllowed={salesAllowed} text="Paid plans are coming soon. Everything on the Free plan — the BPM and key analyzer, the batch table and CSV export — is free to use now, no account needed." />
+      <RecoveryOffer strings={strings} path="/pricing/" />
       <BillingToggle strings={strings}>
         <div className="plans-grid">
           {free ? (

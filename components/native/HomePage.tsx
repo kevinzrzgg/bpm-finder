@@ -4,6 +4,7 @@ import type { SiteConfig } from "../../lib/site-config";
 import { uiStringsFor, type UiStrings } from "../../lib/ui-strings";
 import { CopyText } from "../copy/CopyText";
 import { SiteFooter, SiteHeader, TaskEventObserver } from "../site/SiteChrome";
+import { RecoveryOffer } from "./RecoveryOffer";
 import { BpmAnalyzer } from "./tools/BpmAnalyzer";
 import { TapTempo } from "./tools/TapTempo";
 
@@ -328,6 +329,7 @@ export function HomePage({ content, config }: { content: PageContent; config: Si
       <SiteHeader config={config} path="/" strings={strings} />
       <TaskEventObserver />
       <main id="main" className="home-main">
+        <RecoveryOffer strings={strings} path="/" />
         <section className="container-site stage" aria-label={strings.cardLabel}>
           <div className="stage-head">
             <p className="display-line">{strings.displayLine}</p>
