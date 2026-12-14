@@ -881,7 +881,7 @@ a.account-upgrade:hover {
     white-space: normal;
   }
   .cmp-wrap .data-table td::before {
-    content: attr(data-plan);
+    content: attr(data-label);
     font-family: "Unbounded", sans-serif;
     font-size: 13px;
     font-weight: 600;
@@ -896,6 +896,43 @@ a.account-upgrade:hover {
   }
   table {
     max-width: 100%;
+  }
+}
+/* Fact tables (the guide pages' measured values) on a narrow phone: at 390px
+   the auto-layout label column was ~87px and headers like "Typical error"
+   wrapped onto two lines. Below 640px each row becomes a stacked card and
+   the header term sits above its value via the cell's data-label. */
+@media (max-width: 640px) {
+  .fact-table thead {
+    display: none;
+  }
+  .fact-table,
+  .fact-table tbody,
+  .fact-table tr,
+  .fact-table td {
+    display: block;
+    width: 100%;
+    white-space: normal;
+  }
+  .fact-table tr {
+    padding: 12px 14px;
+    border-top: 1px solid var(--line);
+  }
+  .fact-table tr:first-child {
+    border-top: 0;
+  }
+  .fact-table td {
+    padding: 4px 0;
+    border-top: 0;
+  }
+  .fact-table td::before {
+    content: attr(data-label);
+    display: block;
+    font-family: "Unbounded", sans-serif;
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--text-dim);
+    margin-bottom: 2px;
   }
 }
 .data-table tbody tr {

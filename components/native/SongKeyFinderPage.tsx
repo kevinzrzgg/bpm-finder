@@ -35,7 +35,7 @@ function CamelotSection({ section }: { section: PageSection }) {
       <h2>{section.title}</h2>
       {section.body ? <p className="section-lede"><CopyText text={section.body} /></p> : null}
       <div className="ss-scroll">
-        <table className="data-table camelot-table">
+        <table className="data-table camelot-table fact-table">
           <caption className="visually-hidden">{table.caption}</caption>
           <thead>
             <tr>
@@ -48,7 +48,7 @@ function CamelotSection({ section }: { section: PageSection }) {
             {table.rows.map((row) => (
               <tr key={row.cells[0] ?? undefined}>
                 {row.cells.map((cell, i) => (
-                  <td key={i}>{cell}</td>
+                  <td key={i} data-label={table.columns[i]}>{cell}</td>
                 ))}
               </tr>
             ))}
