@@ -20,7 +20,18 @@
     {
       "id": "read-tempo-and-key",
       "title": "How to read tempo and key together",
-      "body": "A reading is only useful when you take both numbers as one pair. Say the analyzer returns 128 BPM with the key A minor, written 8A on the Camelot wheel. The 128 decides how the next track's pulse has to line up: a 126 BPM track bends up less than 2% to meet it, and the beatmatch holds. The 8A decides what can share the frequency floor: a neighbour such as 9A or the same number's major side, 8B, blends cleanly, while a track in 3A fights the bassline no matter how tight the beatmatch is. The tempo and key finder reports both numbers from one drop, so read them as a pair before a track enters your queue.",
+      "body": "A reading is only useful when you take both numbers as one pair. Say the analyzer returns 128 BPM with the key A minor, written 8A on the Camelot wheel:",
+      "ledeParts": [
+        {
+          "label": "128 BPM — the tempo",
+          "body": "The 128 decides how the next track's pulse has to line up: a 126 BPM track bends up less than 2% to meet it, and the beatmatch holds."
+        },
+        {
+          "label": "8A — the key",
+          "body": "The 8A decides what can share the frequency floor: a neighbour such as 9A or the same number's major side, 8B, blends cleanly, while a track in 3A fights the bassline no matter how tight the beatmatch is."
+        }
+      ],
+      "ledeOutro": "The tempo and key finder reports both numbers from one drop, so read them as a pair before a track enters your queue.",
       "table": {
         "caption": "A key mixes cleanly with its neighbours on the wheel",
         "columns": [
