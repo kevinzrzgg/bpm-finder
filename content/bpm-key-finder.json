@@ -3,6 +3,7 @@
   "description": "Drop an mp3 or wav and get the BPM with tempo candidates, the musical key and its Camelot code, detected in your browser. Nothing is uploaded.",
   "h1": "BPM & Key Finder",
   "heroText": "One drop gives you both numbers a DJ mix needs: the BPM and key finder detects each track's tempo, its musical key and the Camelot code, with half-time and double-time candidates and a confidence score so you can judge the reading. The analysis runs on your device, so your audio never leaves it.",
+  "ledeAnchor": "what-you-get",
   "ctas": [
     {
       "label": "Analyze an audio file",
@@ -77,6 +78,7 @@
         },
         {
           "title": "What a code like 8A means",
+          "anchor": "camelot-wheel",
           "body": "The Camelot wheel gives every key a number from 1 to 12, minor keys on the inner row and their relative majors outside: 8A is A minor and 8B is C major, two scales that share the same notes. Compatibility becomes arithmetic — the neighbours 7A and 9A, the same number's other row 8B, and a one-step move as a planned energy shift all mix cleanly. The notation was popularised by [Mixed In Key](https://mixedinkey.com/) (read 2026-12-14), and this finder reports the same codes, so a reading here lines up with one from any other key and BPM finder."
         },
         {
@@ -86,7 +88,7 @@
       ]
     },
     {
-      "id": "dj-workflow",
+      "id": "for-dj-mixing",
       "title": "A workflow for DJs and producers, on the tool above",
       "body": "The tempo and key finder at the top of this page is the whole loop — drop, read, confirm, queue — and it runs in your browser, so a folder of unreleased files gets exactly the same treatment as a commercial one. It is the same [BPM and key finder](/) the home page runs. Run it in this order and a pre-listen stops being guesswork.",
       "steps": [
@@ -100,6 +102,7 @@
         },
         {
           "title": "Confirm the pulse by ear",
+          "anchor": "verify-by-ear",
           "body": "Switch the metronome on and play the track over the click — ten seconds settles what no number can. Away from a file, [tap tempo](/tap-tempo/) does the same job from your keyboard; run it as a quick BPM checker before you commit a set to any reading."
         },
         {
@@ -145,6 +148,7 @@
     },
     {
       "question": "Is my audio uploaded anywhere?",
+      "anchor": "how-it-compares",
       "answer": "No. The detection runs entirely in your browser, so the file stays on your machine and nothing is sent to a server."
     },
     {

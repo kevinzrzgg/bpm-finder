@@ -18,7 +18,7 @@ function SectionBlock({ section }: { section: PageSection }) {
       {section.steps?.length ? (
         <ol className="steps">
           {section.steps.map((step) => (
-            <li key={step.title}>
+            <li key={step.title} id={step.anchor}>
               <strong>{step.title}</strong>
               <p><CopyText text={step.body} /></p>
             </li>
@@ -51,7 +51,7 @@ function SectionBlock({ section }: { section: PageSection }) {
       {section.items?.length ? (
         <div className="item-grid">
           {section.items.map((item) => (
-            <div key={item.title}>
+            <div key={item.title} id={item.anchor}>
               <h3>{item.title}</h3>
               <CopyText text={item.body ?? ""} />
             </div>
@@ -110,7 +110,7 @@ export function TapTempoPage({ content, config }: Props) {
               ))}
             </div>
           ) : null}
-          {content.heroText ? <p className="lede"><CopyText text={content.heroText} /></p> : null}
+          {content.heroText ? <p className="lede" id={content.ledeAnchor}><CopyText text={content.heroText} /></p> : null}
           {content.sections.map((s) =>
             s.id === "faq" ? <FaqSection key={s.id} section={s} faq={faq} /> : <SectionBlock key={s.id} section={s} />,
           )}

@@ -61,11 +61,11 @@ export type PageSection = {
   /** Render the section's items as an aside beside the lede, so the
    *  desktop grid never leaves the right half of the container empty. */
   aside?: boolean;
-  items?: { title: string; body: string; table?: PageTable }[];
+  items?: { title: string; body: string; table?: PageTable; /** Optional visible anchor id for in-page jump links. */ anchor?: string }[];
   image?: PageImage;
   video?: PageVideo;
   table?: PageTable;
-  steps?: { title: string; body: string; image?: PageImage }[];
+  steps?: { title: string; body: string; image?: PageImage; /** Optional visible anchor id for in-page jump links. */ anchor?: string }[];
 };
 
 export type PageContent = {
@@ -74,11 +74,13 @@ export type PageContent = {
   eyebrow?: string;
   h1: string;
   heroText: string;
+  /** Optional anchor id rendered on the lede paragraph (in-page jump target). */
+  ledeAnchor?: string;
   /** ISO date the page's facts were last checked; renders as a visible time marker. */
   dateModified?: string;
   ctas: PageCta[];
   sections: PageSection[];
-  faq?: { question: string; answer: string }[];
+  faq?: { question: string; answer: string; /** Optional visible anchor id for in-page jump links. */ anchor?: string }[];
   schema?: Record<string, unknown>;
   hero?: PageImage;
   gallery?: PageImage[];
@@ -192,7 +194,7 @@ export function sanitizePageContent(page: PageContent): PageContent {
         ? { ...section.table, caption: section.table.caption ? sanitizeHeading(section.table.caption) : section.table.caption }
         : section.table,
     })),
-    faq: page.faq?.map((item) => ({ question: sanitizeHeading(item.question), answer: sanitizeProse(item.answer) })),
+    faq: page.faq?.map((item) => ({ ...item, question: sanitizeHeading(item.question), answer: sanitizeProse(item.answer) })),
   };
 }
 

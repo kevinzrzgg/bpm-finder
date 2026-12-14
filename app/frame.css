@@ -25,6 +25,15 @@
    The rules sit in the components layer: the site's own utilities and unlayered CSS win on look. */
 @layer theme, base, components, utilities;
 
+@media (max-width: 480px) {
+  table.data-table {
+    display: block;
+    min-width: 0;
+    max-width: 100%;
+    overflow-x: auto;
+  }
+}
+
 @layer components {
   :root {
     --step--1: clamp(0.8333rem, 0.8086rem + 0.1016vw, 0.9rem);
@@ -207,7 +216,9 @@
      empty space (Key Finder, 2026-12-12: a 724px frame around 282px of tool read as a page still loading). */
   .ss-hero-tool .ss-tool { display: flex; flex-direction: column; justify-content: center; }
   .ss-hero-tool .ss-tool:has(> .ss-tool-body > .ss-tool-part > .ss-drop) { min-block-size: min(42rem, 100svh - var(--ss-first-screen-top, 11rem)); }
-  .ss-hero-tool .ss-tool-body .ss-action { align-items: center; text-align: center; }
+  .ss-hero-tool .ss-tool-body .ss-action,
+  .ss-hero-tool .ss-tool-body + .ss-action { align-items: center; text-align: center; }
+  .ss-hero-tool .ss-tool-body + .ss-action { margin-block-start: var(--ss-related); }
   /* The main control is large: the tool's body takes the frame's room, an upload area grows into it (at least a third of
      a phone's screen, more on a wide tool), the parts' other content sits centred in theirs, and the one button is taller. */
   .ss-hero-tool .ss-tool > .ss-tool-body { flex-grow: 1; }
@@ -216,6 +227,18 @@
   .ss-hero-tool .ss-tool-part > .ss-drop { flex-grow: 1; }
   .ss-hero-tool .ss-drop { min-block-size: clamp(12rem, 32svh, 22rem); }
   .ss-hero-tool .ss-primary { min-block-size: 3.5rem; padding-inline: var(--space-l); font-size: var(--step-1); }
+  /* Size the entry controls themselves, even for a short label. Keep the input's other
+     buttons, the result and the folded settings at their own sizes. */
+  .ss-hero-tool .ss-tool-body > .ss-tool-part:first-child .ss-drop > .ss-file {
+    min-inline-size: min(100%, 11rem);
+    min-block-size: 3.25rem;
+    font-size: var(--step-1);
+  }
+  .ss-hero-tool .ss-tool-body + .ss-action > .ss-primary,
+  .ss-hero-tool .ss-tool-body > .ss-tool-part:first-child > .ss-action > .ss-primary {
+    min-inline-size: min(100%, 12rem);
+    overflow-wrap: anywhere;
+  }
 
   /* ── The tool: one bounded frame; input and result side by side or stacked by its own width ──────────── */
   .ss-tool { container: ss-tool ss-form / inline-size; box-sizing: border-box; padding: var(--space-s-l); border: 1px solid var(--line, color-mix(in srgb, currentColor 18%, transparent)); border-radius: var(--radius, 12px); background: var(--surface, transparent); scroll-margin-block-start: var(--space-xl); }
@@ -223,12 +246,25 @@
   .ss-tool-body:has(> .ss-tool-part:first-child > .ss-drop) { grid-template-rows: 1fr; }
   .ss-tool-body[data-split] > .ss-tool-part:last-child:empty { display: none; }
   .ss-tool-body[data-split] > .ss-tool-part:last-child:has(> :only-child:is(p, [data-state="empty"])) { text-align: center; }
+  /* Two file inputs share the space of one. Stacked, leave the main action in view.
+     Side by side, keep later controls on their own full row. */
+  @container ss-form (width < 46rem) {
+    .ss-hero-tool .ss-tool-body > .ss-tool-part:first-child :where(.ss-drop + .ss-drop, .ss-drop:has(+ .ss-drop)) {
+      min-block-size: clamp(8rem, 19svh, 14rem);
+    }
+  }
   @container ss-tool (min-width: 46rem) {
     /* Only a useful second surface earns half the desk. Leave a lone action,
        hint or empty output under the input, without hiding its status text. */
     .ss-tool-body[data-split]:not(:has(> .ss-tool-part:last-child:empty, > .ss-tool-part:last-child > :only-child:is(.ss-action, .ss-primary, p, [data-state="empty"]))) {
       grid-template-columns: repeat(2, minmax(0, 1fr));
     }
+    .ss-hero-tool .ss-tool-body:not([data-split]) > .ss-tool-part:has(> .ss-drop:first-child + .ss-drop) {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      grid-template-rows: 1fr;
+    }
+    .ss-hero-tool .ss-tool-body:not([data-split]) > .ss-tool-part > .ss-drop + .ss-drop ~ * { grid-column: 1 / -1; }
     /* A wide first-screen tool: the upload area grows with the screen. */
     .ss-hero-tool .ss-drop { min-block-size: clamp(14rem, 40svh, 26rem); }
   }

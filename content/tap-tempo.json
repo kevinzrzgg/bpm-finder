@@ -3,6 +3,7 @@
   "description": "Free tempo finder guide and tap tempo tool: analyse an audio file's BPM or tap along with any song and get its tempo as a rolling average. Readings, error and half-time judgement explained.",
   "h1": "Tap Tempo & Tempo Finder",
   "heroText": "Tap along with any song and the tap pad turns your taps into its tempo — a rolling average that smooths out small slips, free, in your browser, with no sign-up. Have the audio file instead? [Find its BPM with the upload tool on the homepage](/), then compare the two readings on this page.",
+  "ledeAnchor": "when-to-tap",
   "ctas": [
     {
       "label": "Open the BPM Finder",
@@ -41,7 +42,7 @@
       ]
     },
     {
-      "id": "tap-without-a-file",
+      "id": "how-it-works",
       "title": "No audio file? Tap the tempo",
       "body": "A tempo finder that only takes files stops where most real situations start: the song is playing on a speaker, in a club, on vinyl, or inside a video you cannot download. Tapping covers all of them — you measure the pulse directly, and only the tap count is processed, never the audio. The tap pad sits at the top of this page.",
       "steps": [
@@ -60,7 +61,7 @@
       ]
     },
     {
-      "id": "read-the-result",
+      "id": "half-and-double",
       "title": "Reading the result: BPM and error",
       "body": "A BPM number without an error estimate is only half an answer. The two routes measure differently: the file analyser locks onto the beat grid in the audio itself, so a clean recording reads the same every run, while the tap pad averages your last eight taps, so its figure moves with your hand. Run both on the same track and you get a reproducible example of the difference — here is one, on a steady electronic track cut at 120 BPM:",
       "table": {
@@ -105,6 +106,7 @@
         },
         {
           "title": "Half time or double time?",
+          "anchor": "verify",
           "body": "A 120 BPM track tapped on the snares alone reads 60; a slow ballad tapped on every subdivision reads twice its true pulse. Both numbers describe the same song, and it is the one judgement a tempo finder cannot make for you. Decide by feel: tap or nod at the tempo you would actually move to. If a reading feels twice too fast, you are counting subdivisions — halve it. If it feels twice too slow, you are on the backbeat — double it. Then confirm the choice against a metronome click: set the click to your reading and play the track over it, and if the click sits on the beat through a whole chorus, the count is right."
         }
       ]
@@ -116,6 +118,7 @@
       "items": [
         {
           "title": "Uneven tapping",
+          "anchor": "why-average",
           "body": "A tap landing a few milliseconds early or late barely moves the average; a run of them swings it. Tap steady and give the pad at least eight taps before you trust the number."
         },
         {

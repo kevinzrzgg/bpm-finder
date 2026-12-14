@@ -149,7 +149,7 @@ function CamelotSection({ section }: { section: PageSection }) {
       {section.items?.length ? (
         <div className="item-grid">
           {section.items.map((item) => (
-            <div key={item.title}>
+            <div key={item.title} id={item.anchor}>
               <h3>{item.title}</h3>
               <CopyText text={item.body ?? ""} />
               {item.table ? <ItemTable table={item.table} /> : null}
@@ -227,13 +227,13 @@ function ItemTable({ table }: { table: PageTable }) {
   );
 }
 
-function FaqSection({ faq, strings }: { faq: { question: string; answer: string }[]; strings: UiStrings }) {
+function FaqSection({ faq, strings }: { faq: { question: string; answer: string; anchor?: string }[]; strings: UiStrings }) {
   return (
     <section id="faq" className="section">
       <div className="faq-list">
         <dl className="faq-dl">
           {faq.map((entry) => (
-            <div key={entry.question} className="faq-pair">
+            <div key={entry.question} className="faq-pair" id={entry.anchor}>
               <dt>{entry.question}</dt>
               <dd><CopyText text={entry.answer} /></dd>
             </div>
@@ -257,7 +257,7 @@ function FaqSection({ faq, strings }: { faq: { question: string; answer: string 
 export function BpmKeyFinderPage({ content, config }: Props) {
   const updated = config.routes.find((r) => r.path === "/bpm-key-finder/")?.lastModified;
   const strings = uiStringsFor(config.language ?? "en");
-  const faq = (content as unknown as { faq?: { question: string; answer: string }[] }).faq ?? [];
+  const faq = (content as unknown as { faq?: { question: string; answer: string; anchor?: string }[] }).faq ?? [];
   const ctas = content.ctas ?? [];
   return (
     <>
@@ -284,7 +284,7 @@ export function BpmKeyFinderPage({ content, config }: Props) {
               tapStrip={<TapTempo strings={strings} />}
             />
           </div>
-          {content.heroText ? <p className="lede"><CopyText text={content.heroText} /></p> : null}
+          {content.heroText ? <p className="lede" id={content.ledeAnchor}><CopyText text={content.heroText} /></p> : null}
           {ctas.length > 0 ? (
             <div className="cta-row">
               {ctas.map((c: PageCta) => (
@@ -303,7 +303,7 @@ export function BpmKeyFinderPage({ content, config }: Props) {
                 {s.steps?.length ? (
                   <ol className="steps">
                     {s.steps.map((step) => (
-                      <li key={step.title}>
+                      <li key={step.title} id={step.anchor}>
                         <strong>{step.title}</strong>
                         <p><CopyText text={step.body} /></p>
                       </li>
@@ -314,7 +314,7 @@ export function BpmKeyFinderPage({ content, config }: Props) {
                 {s.items?.length ? (
                   <div className="item-grid">
                     {s.items.map((item) => (
-                      <div key={item.title}>
+                      <div key={item.title} id={item.anchor}>
                         <h3>{item.title}</h3>
                         <CopyText text={item.body ?? ""} />
                         {item.table ? <ItemTable table={item.table} /> : null}
