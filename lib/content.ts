@@ -58,6 +58,11 @@ export type PageSection = {
   id: string;
   title: string;
   body: string;
+  /** Scannable lede: the body paragraph stays short, and its facts render
+   *  as labelled columns under it (`.item-grid`), so a long explanation
+   *  never becomes one unreadable block. */
+  ledeParts?: { label: string; body: string }[];
+  ledeOutro?: string;
   /** Render the section's items as an aside beside the lede, so the
    *  desktop grid never leaves the right half of the container empty. */
   aside?: boolean;

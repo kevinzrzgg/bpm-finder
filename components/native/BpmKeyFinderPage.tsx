@@ -110,6 +110,19 @@ function CamelotSection({ section }: { section: PageSection }) {
     <section id={section.id} className="section">
       <h2>{section.title}</h2>
       {section.body ? <p className="section-lede"><CopyText text={section.body} /></p> : null}
+      {section.ledeParts?.length ? (
+        <div className="item-grid lede-parts">
+          {section.ledeParts.map((part) => (
+            <div key={part.label}>
+              <h3>{part.label}</h3>
+              <p><CopyText text={part.body} /></p>
+            </div>
+          ))}
+        </div>
+      ) : null}
+      {section.ledeOutro ? (
+        <p className="section-lede section-lede-outro"><CopyText text={section.ledeOutro} /></p>
+      ) : null}
       <figure className="diagram camelot-figure" style={{ maxWidth: 480, margin: "28px auto 12px" }}>
         <div style={{ width: "100%" }}>
           <CamelotWheel />

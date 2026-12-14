@@ -1287,6 +1287,11 @@ figcaption .credit {
 .section[id],.tool-card[id]{scroll-margin-top:24px}
 .section h2{font-family:var(--font-display);font-size:26px;font-weight:700;color:var(--text);margin-bottom:12px;letter-spacing:-0.01em}
 .section-lede{color:#b7ad9a;font-size:16px;line-height:1.6;max-width:var(--measure);margin-bottom:6px}
+/* A long lede restructured to scan: intro lede, labelled fact columns
+   (.item-grid), then the closing line. */
+.section .lede-parts{margin-top:14px}
+.section .lede-parts h3{font-size:16px}
+.section-lede-outro{margin-top:14px}
 .guide-split{display:grid;grid-template-columns:minmax(0,var(--measure)) minmax(260px,1fr);gap:40px;align-items:start}
 .guide-aside{display:grid;gap:16px;align-content:start}
 .guide-aside>div{background:var(--surface);border:1px solid var(--edge);border-radius:var(--radius);padding:18px 20px}
