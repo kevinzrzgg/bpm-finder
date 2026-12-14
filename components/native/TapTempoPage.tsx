@@ -6,11 +6,48 @@ import { TapTempo } from "./tools/TapTempo";
 
 type Props = { content: PageContent; config: SiteConfig };
 
-function TextSection({ section }: { section: PageSection }) {
+// One renderer for the guide's own section shapes: prose, scanned steps, a
+// fact table in the layout kit's scroll wrapper, and item cards — the same
+// family the other guide pages draw from.
+function SectionBlock({ section }: { section: PageSection }) {
+  const table = section.table;
   return (
     <section id={section.id} className="section">
       <h2>{section.title}</h2>
       {section.body ? <p className="section-lede"><CopyText text={section.body} /></p> : null}
+      {section.steps?.length ? (
+        <ol className="steps">
+          {section.steps.map((step) => (
+            <li key={step.title}>
+              <strong>{step.title}</strong>
+              <p><CopyText text={step.body} /></p>
+            </li>
+          ))}
+        </ol>
+      ) : null}
+      {table ? (
+        <div className="ss-scroll">
+          <table className="data-table">
+            <caption className="visually-hidden">{table.caption}</caption>
+            <thead>
+              <tr>
+                {table.columns.map((c) => (
+                  <th key={c} scope="col">{c}</th>
+                ))}
+              </tr>
+            </thead>
+            <tbody>
+              {table.rows.map((row) => (
+                <tr key={row.cells[0] ?? undefined}>
+                  {row.cells.map((cell, i) => (
+                    <td key={i}>{cell}</td>
+                  ))}
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      ) : null}
       {section.items?.length ? (
         <div className="item-grid">
           {section.items.map((item) => (
@@ -29,7 +66,6 @@ function FaqSection({ section, faq }: { section: PageSection; faq: { question: s
   return (
     <section id={section.id} className="section">
       <h2>{section.title}</h2>
-      {section.body ? <p className="section-lede"><CopyText text={section.body} /></p> : null}
       <div className="faq-list">
         {faq.map((entry) => (
           <details key={entry.question} className="faq-item">
@@ -39,18 +75,20 @@ function FaqSection({ section, faq }: { section: PageSection; faq: { question: s
         ))}
       </div>
       <p className="section-lede tap-hand-back">
-        <CopyText text={"Ready to tap? Use the [tap pad](#tap-pad) at the top of this page, or [analyze a file instead](/) with the BPM Finder."} />
+        <CopyText text={"Ready to find a tempo? [Tap it out on the pad](#tap-pad) at the top of this page, or [analyze a file instead](/) with the BPM Finder."} />
       </p>
     </section>
   );
 }
 
-// /tap-tempo/: the site's existing tap pad given its own page. The copy says
-// "the pad above", so the tool sits between the h1 and the lede.
+// /tap-tempo/: the site's existing tap pad given its own page — extended into
+// the full tempo-finder guide (upload route, readings and error, half/double
+// judgement), while the tap pad stays between the h1 and the lede.
 export function TapTempoPage({ content, config }: Props) {
   const updated = config.routes.find((r) => r.path === "/tap-tempo/")?.lastModified;
   const strings = uiStringsFor(config.language ?? "en");
   const faq = (content as unknown as { faq?: { question: string; answer: string }[] }).faq ?? [];
+  const ctas = content.ctas ?? [];
   return (
     <>
       <SiteHeader config={config} path="/tap-tempo/" strings={strings} />
@@ -63,9 +101,18 @@ export function TapTempoPage({ content, config }: Props) {
           <div className="tool-card tap-tempo-tool">
             <TapTempo strings={strings} pageKeys />
           </div>
+          {ctas.length > 0 ? (
+            <div className="cta-row">
+              {ctas.map((c) => (
+                <a key={c.href} className="link-quiet" href={c.href}>
+                  {c.label}
+                </a>
+              ))}
+            </div>
+          ) : null}
           {content.heroText ? <p className="lede"><CopyText text={content.heroText} /></p> : null}
           {content.sections.map((s) =>
-            s.id === "faq" ? <FaqSection key={s.id} section={s} faq={faq} /> : <TextSection key={s.id} section={s} />,
+            s.id === "faq" ? <FaqSection key={s.id} section={s} faq={faq} /> : <SectionBlock key={s.id} section={s} />,
           )}
         </div>
       {updated ? (
