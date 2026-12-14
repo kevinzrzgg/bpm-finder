@@ -1,4 +1,4 @@
-import { formatUpdated, type PageCta, type PageContent, type PageSection, type SiteConfig } from "../../lib/content";
+import { formatUpdated, type PageCta, type PageContent, type PageSection, type PageTable, type SiteConfig } from "../../lib/content";
 import { uiStringsFor, type UiStrings } from "../../lib/ui-strings";
 import type { ReactNode } from "react";
 import { SiteFooter, SiteHeader, TaskEventObserver } from "../site/SiteChrome";
@@ -152,6 +152,7 @@ function CamelotSection({ section }: { section: PageSection }) {
             <div key={item.title}>
               <h3>{item.title}</h3>
               <CopyText text={item.body ?? ""} />
+              {item.table ? <ItemTable table={item.table} /> : null}
             </div>
           ))}
         </div>
@@ -192,6 +193,36 @@ function CompareTable({ section }: { section: PageSection }) {
           Checked <time dateTime={table.lastCheckedAt}>{formatUpdated(table.lastCheckedAt)}</time>.
         </p>
       ) : null}
+    </div>
+  );
+}
+
+// A table that belongs to one grid item (e.g. the tempo-candidate rows under
+// the half-time/double-time note): the same data-table markup at item scale,
+// first column as row headers.
+function ItemTable({ table }: { table: PageTable }) {
+  return (
+    <div className="ss-scroll item-table">
+      <table className="data-table">
+        <caption className="visually-hidden">{table.caption}</caption>
+        <thead>
+          <tr>
+            {table.columns.map((c) => (
+              <th key={c} scope="col">{c}</th>
+            ))}
+          </tr>
+        </thead>
+        <tbody>
+          {table.rows.map((row) => (
+            <tr key={row.cells[0] ?? undefined}>
+              <th scope="row">{row.cells[0]}</th>
+              {row.cells.slice(1).map((cell, i) => (
+                <td key={i} data-label={table.columns[i + 1]}>{cell}</td>
+              ))}
+            </tr>
+          ))}
+        </tbody>
+      </table>
     </div>
   );
 }
@@ -237,6 +268,15 @@ export function BpmKeyFinderPage({ content, config }: Props) {
           <header className="page-head">
             <h1>{content.h1}</h1>
           </header>
+          <nav className="page-jump" aria-label="On this page">
+            <ol>
+              <li><a href="#bpm-key-tool">The finder</a></li>
+              {content.sections.map((s) => (
+                <li key={s.id}><a href={`#${s.id}`}>{s.title}</a></li>
+              ))}
+              <li><a href="#faq">Questions</a></li>
+            </ol>
+          </nav>
           <div id="bpm-key-tool" className="tool-card workbench-tool">
             <BpmAnalyzer
               strings={strings}
@@ -277,6 +317,7 @@ export function BpmKeyFinderPage({ content, config }: Props) {
                       <div key={item.title}>
                         <h3>{item.title}</h3>
                         <CopyText text={item.body ?? ""} />
+                        {item.table ? <ItemTable table={item.table} /> : null}
                       </div>
                     ))}
                   </div>

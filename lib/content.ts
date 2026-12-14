@@ -61,7 +61,7 @@ export type PageSection = {
   /** Render the section's items as an aside beside the lede, so the
    *  desktop grid never leaves the right half of the container empty. */
   aside?: boolean;
-  items?: { title: string; body: string }[];
+  items?: { title: string; body: string; table?: PageTable }[];
   image?: PageImage;
   video?: PageVideo;
   table?: PageTable;
@@ -186,7 +186,7 @@ export function sanitizePageContent(page: PageContent): PageContent {
       ...section,
       title: sanitizeHeading(section.title) || "Overview",
       body: sanitizeProse(section.body),
-      items: section.items?.map((item) => ({ ...item, title: sanitizeHeading(item.title), body: sanitizeProse(item.body) })),
+      items: section.items?.map((item) => ({ ...item, title: sanitizeHeading(item.title), body: sanitizeProse(item.body), table: item.table ? { ...item.table, caption: item.table.caption ? sanitizeHeading(item.table.caption) : item.table.caption } : item.table })),
       steps: section.steps?.map((step) => ({ ...step, title: sanitizeHeading(step.title), body: sanitizeProse(step.body) })),
       table: section.table
         ? { ...section.table, caption: section.table.caption ? sanitizeHeading(section.table.caption) : section.table.caption }

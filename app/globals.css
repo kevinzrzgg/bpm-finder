@@ -1277,6 +1277,14 @@ figcaption .credit {
 .head-actions .btn{white-space:nowrap}
 .head-ctas{display:flex;gap:18px;align-items:center;margin-top:20px;flex-wrap:wrap}
 .section{margin-top:64px}
+/* In-page jump list ("On this page") for native tool pages, and the scroll
+   margin every jump target needs so an anchor lands on the section, not its
+   top border. */
+.page-jump ol{list-style:none;margin:18px 0 0;padding:0;display:flex;flex-wrap:wrap;gap:8px 26px}
+.page-jump a{font-size:15px;color:var(--text-dim);text-decoration:none}
+.page-jump a:hover,.page-jump a:focus{color:var(--text);text-decoration:underline}
+.item-table{margin-top:14px}
+.section[id],.tool-card[id]{scroll-margin-top:24px}
 .section h2{font-family:var(--font-display);font-size:26px;font-weight:700;color:var(--text);margin-bottom:12px;letter-spacing:-0.01em}
 .section-lede{color:#b7ad9a;font-size:16px;line-height:1.6;max-width:var(--measure);margin-bottom:6px}
 .guide-split{display:grid;grid-template-columns:minmax(0,var(--measure)) minmax(260px,1fr);gap:40px;align-items:start}
