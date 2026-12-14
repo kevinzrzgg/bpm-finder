@@ -12,6 +12,16 @@ function ItemsSection({ section }: { section: PageSection }) {
     <section id={section.id} className="section">
       <h2>{section.title}</h2>
       {section.body ? <p className="section-lede"><CopyText text={section.body} /></p> : null}
+      {section.steps?.length ? (
+        <ol className="steps">
+          {section.steps.map((step) => (
+            <li key={step.title}>
+              <strong>{step.title}</strong>
+              <p><CopyText text={step.body} /></p>
+            </li>
+          ))}
+        </ol>
+      ) : null}
       {section.items?.length ? (
         <div className="item-grid">
           {section.items.map((item) => (
@@ -21,6 +31,17 @@ function ItemsSection({ section }: { section: PageSection }) {
             </div>
           ))}
         </div>
+      ) : null}
+      {section.image ? (
+        <figure className="section-figure">
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img src={section.image.src} alt={section.image.alt} width={1200} height={800} loading="lazy" />
+          <figcaption>
+            <a href={section.image.sourceUrl} target="_blank" rel="noopener noreferrer">
+              {section.image.credit}
+            </a>
+          </figcaption>
+        </figure>
       ) : null}
       {section.table?.rows?.length ? (
         <div className="cmp-wrap">
@@ -37,9 +58,9 @@ function ItemsSection({ section }: { section: PageSection }) {
           </table>
           {section.table.rows.some((r) => r.sourceUrl) ? (
             <p className="table-checked">
-              Tunebat figures read {section.table.rows.find((r) => r.observedAt)?.observedAt} on{" "}
+              Tunebat cells checked against{" "}
               {[...new Set(section.table.rows.map((r) => r.sourceUrl).filter(Boolean))].map((u, i) => (
-                <span key={u}>{i ? " and " : ""}<a href={String(u)} target="_blank" rel="noopener noreferrer">{new URL(String(u)).hostname + new URL(String(u)).pathname}</a></span>
+                <span key={u}>{i ? " and " : ""}<a href={String(u)} target="_blank" rel="noopener noreferrer">{new URL(String(u)).hostname}</a></span>
               ))}.
             </p>
           ) : null}
@@ -49,24 +70,25 @@ function ItemsSection({ section }: { section: PageSection }) {
   );
 }
 
-function FaqSection({ section, faq }: { section: PageSection; faq: FaqEntry[] }) {
+function FaqList({ faq }: { faq: FaqEntry[] }) {
   return (
-    <section id={section.id} className="section">
-      <h2>{section.title}</h2>
-      {section.body ? <p className="section-lede"><CopyText text={section.body} /></p> : null}
-      <div className="faq-list">
+    <section id="faq" className="section">
+      <h2>Frequently asked questions</h2>
+      <dl className="faq-dl">
         {faq.map((entry) => (
-          <details key={entry.question} className="faq-item">
-            <summary>{entry.question}</summary>
-            <div className="faq-answer"><CopyText text={entry.answer} /></div>
-          </details>
+          <div key={entry.question} className="faq-pair">
+            <dt>{entry.question}</dt>
+            <dd><CopyText text={entry.answer} /></dd>
+          </div>
         ))}
-      </div>
+      </dl>
     </section>
   );
 }
 
-// /bpm-finder-vs-tunebat/: a comparison page in the pricing page's family.
+// /bpm-finder-vs-tunebat/: a comparison page in the content family — head
+// actions first, side-by-side table, both tools' sections with their photos,
+// FAQ, and one action back to the tool.
 export function ComparePage({ content, config }: Props) {
   const strings = uiStringsFor(config.language ?? "en");
   const faq = ((content as unknown as { faq?: FaqEntry[] }).faq ?? []);
@@ -88,14 +110,17 @@ export function ComparePage({ content, config }: Props) {
               {rest.map((c) => (
                 <a key={c.href} className="link-quiet" href={c.href}>{c.label}</a>
               ))}
-              <a className="link-quiet" href="/pricing/">Pricing</a>
             </div>
           </div>
           {content.sections.map((s) => (
-            s.id === "faq"
-              ? <FaqSection key={s.id} section={s} faq={faq} />
-              : <ItemsSection key={s.id} section={s} />
+            <ItemsSection key={s.id} section={s} />
           ))}
+          <FaqList faq={faq} />
+          {primary ? (
+            <p className="hand-back">
+              <a className="link-quiet" href={primary.href}>{primary.label}</a>
+            </p>
+          ) : null}
         </div>
       </main>
       <SiteFooter config={config} strings={strings} />

@@ -21,6 +21,9 @@ binding = "CF_VERSION_METADATA"
 [vars]
 NEXT_PUBLIC_SITE_URL = "https://prj-b4cbddc3-7bb-bpm-finder.shipsite-preview.dev"
 SHIPSITE_ENVIRONMENT = "production"
+# The site's one Waffo store, the same id in all three vars tables.
+WAFFO_STORE_ID = "STO_1hZ2VXlDB7QMInvSOLAFoJ"
+PAYMENT_PROVIDER = "Waffo"
 
 [env.preview]
 name = "shipsite-site-prj-b4cbddc3-7bb-bpm-finder-preview"
@@ -43,14 +46,11 @@ SHIPSITE_PROJECT_ID = "prj_b4cbddc3-7bb"
 NEXT_PUBLIC_SITE_URL = "https://prj-b4cbddc3-7bb-bpm-finder.shipsite-preview.dev"
 SHIPSITE_ENVIRONMENT = "preview"
 CONTACT_MAIL_TO = "kevinzrzgg@gmail.com"
-# Stripe test-mode prices and portal for the three Pro tiers (products tagged
-# shipsite_project_id / shipsite_tier_id). Production sets its live ones.
-STRIPE_PRICE_PRO = "price_1UixvrRw4ltPabwsiht5k3xZ"
-STRIPE_PRICE_PRO_ANNUAL = "price_1UixvsRw4ltPabwstLz0bA5K"
-STRIPE_PRICE_PRO_LIFETIME = "price_1UixvsRw4ltPabwsQUU6JJAI"
-STRIPE_PORTAL_CONFIG_ID = "bpc_1UizApRw4ltPabwsDhgBemmR"
-# Pro monthly: first month $1 (coupon jZyfm2jk, once, first-time customers only)
-STRIPE_INTRO_PROMO = "promo_1Uj05GRw4ltPabwsRHQ08haq"
+# Waffo (the payment platform): provider + this site's one store, the same id
+# in all three vars tables. A tier sells only when the contract prices it with
+# a WAFFO_PRODUCT_* var; this version sells nothing (no paid tiers).
+PAYMENT_PROVIDER = "Waffo"
+WAFFO_STORE_ID = "STO_1hZ2VXlDB7QMInvSOLAFoJ"
 # CONTACT_MAIL_TO is forwarded to the owner (verified destination of the hello@ routing rule).
 [[env.preview.send_email]]
 name = "SEND_EMAIL"
@@ -79,14 +79,10 @@ SHIPSITE_PROJECT_ID = "prj_b4cbddc3-7bb"
 NEXT_PUBLIC_SITE_URL = "https://bpmfindertool.com"
 SHIPSITE_ENVIRONMENT = "production"
 CONTACT_MAIL_TO = "kevinzrzgg@gmail.com"
-# Stripe live-mode prices and portal for the three Pro tiers (products tagged
-# shipsite_project_id / shipsite_tier_id).
-STRIPE_PRICE_PRO = "price_1UjaWnRw4ltPabwsGKODAUeg"
-STRIPE_PRICE_PRO_ANNUAL = "price_1UjaWnRw4ltPabwsxeQtrAcL"
-STRIPE_PRICE_PRO_LIFETIME = "price_1UjaWnRw4ltPabwsBYoBYtVF"
-STRIPE_PORTAL_CONFIG_ID = "bpc_1UjaaRRw4ltPabwsUIPrbPm8"
-# Pro monthly: first month $1 (first-time customers only)
-STRIPE_INTRO_PROMO = "promo_1Ujd7iRw4ltPabwsNUDC2uKJ"
+# Waffo (the payment platform): provider + this site's one store (preview and
+# production share the store id; the merchant key decides the environment).
+PAYMENT_PROVIDER = "Waffo"
+WAFFO_STORE_ID = "STO_1hZ2VXlDB7QMInvSOLAFoJ"
 
 [[env.production.send_email]]
 name = "SEND_EMAIL"

@@ -1,51 +1,25 @@
 {
-  "title": "Cookie Preferences — BPM Finder",
-  "description": "Set your cookie choices for BPM Finder: what is essential and always on, and how to change or clear your preferences.",
-  "h1": "Cookie Preferences",
-  "heroText": "Choose how this site may use cookies. Essential cookies stay on because the site needs them; everything else is up to you.",
-  "ctas": [
-    {
-      "label": "Read the full cookie policy",
-      "href": "/cookie-policy/",
-      "primary": true
-    }
-  ],
+  "title": "Cookie Policy — BPM Finder",
+  "description": "Cookie Policy for BPM Finder: data practices, commitments, and how to reach the operator.",
+  "h1": "Cookie Policy",
+  "heroText": "This page states the cookie policy for BPM Finder. Practices change only after this page is updated.",
+  "ctas": [],
   "sections": [
     {
-      "id": "essential-always-on",
-      "title": "Essential cookies are always on",
-      "body": "These carry the site's basic function, such as remembering your choices on this page. Without them the site cannot work as intended, so they cannot be switched off here.",
-      "items": [
-        {
-          "title": "Preferences",
-          "body": "Your consent choices on this page are themselves saved as a cookie, so we do not ask every visit. Changing a choice updates it."
-        }
-      ]
+      "id": "cookies",
+      "title": "Cookies",
+      "body": "This site uses no non-essential cookies, so no consent banner is required. If analytics or advertising cookies are ever introduced, this policy will be updated first and consent collected as described. To learn which pages help visitors, the live site counts page views and clicks in aggregate. These counts use no cookies, no visitor or session identifier and no storage on your device; individual counts are not linked to each other or to you, and browsers that send Do Not Track or Global Privacy Control are not counted."
     },
     {
-      "id": "everything-else",
-      "title": "Everything else is off by default",
-      "body": "This site runs no advertising or tracking cookies. If that ever changes, this page and the cookie policy would say so first.",
-      "items": [
-        {
-          "title": "Clearing cookies",
-          "body": "You can also delete cookies through your browser's site data settings. Clearing them resets your choices here, and nothing else breaks: the tools run on your device."
-        }
-      ]
+      "id": "non-affiliation",
+      "title": "Non-Affiliation",
+      "body": "This site is an independent, unofficial reference and is not affiliated with, sponsored by, or endorsed by any product or trademark holder it describes. All trademarks belong to their respective owners."
     }
   ],
   "schema": {
     "@context": "https://schema.org",
-    "@graph": [
-      {
-        "@type": "WebPage",
-        "name": "Cookie Preferences",
-        "url": "https://bpmfindertool.com/cookies/",
-        "publisher": {
-          "@type": "Organization",
-          "name": "BPM Finder"
-        }
-      }
-    ]
+    "@type": "WebPage",
+    "name": "Cookie Policy",
+    "dateModified": "2026-12-14"
   }
 }

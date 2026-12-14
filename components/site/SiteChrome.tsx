@@ -24,102 +24,12 @@ function normalizePath(p: string | null | undefined): string {
 function BrandMark() {
   return (
     <svg width="28" height="28" viewBox="0 0 40 40" aria-hidden="true">
-      <rect x="0" y="0" width="40" height="40" rx="9" fill="#18221d" />
-      <rect x="9" y="21" width="4.5" height="10" rx="2" fill="#93c6b4" />
-      <rect x="15.5" y="16" width="4.5" height="15" rx="2" fill="#93c6b4" />
-      <rect x="22" y="9" width="4.5" height="22" rx="2" fill="#d9f24d" />
-      <rect x="28.5" y="18" width="4.5" height="13" rx="2" fill="#93c6b4" />
+      <rect x="0" y="0" width="40" height="40" rx="9" fill="#1f1a12" />
+      <rect x="9" y="21" width="4.5" height="10" rx="2" fill="#b7ad9a" />
+      <rect x="15.5" y="16" width="4.5" height="15" rx="2" fill="#b7ad9a" />
+      <rect x="22" y="9" width="4.5" height="22" rx="2" fill="#f2a71b" />
+      <rect x="28.5" y="18" width="4.5" height="13" rx="2" fill="#b7ad9a" />
     </svg>
-  );
-}
-
-type Me = { signed_in: boolean; email: string | null; plan?: string; name?: string | null; picture?: string | null };
-
-function displayName(me: Me): string {
-  const name = (me.name ?? "").trim();
-  // Never the email, or a piece of it, as the visible label.
-  return name || "Account";
-}
-
-function AccountMenu({ me, strings, onNavigate }: { me: Me; strings: UiStrings; onNavigate?: () => void }) {
-  const [open, setOpen] = useState(false);
-  const root = useRef<HTMLDivElement>(null);
-  const menuId = useId();
-  const pathname = usePathname();
-  const name = displayName(me);
-  const letter = name.charAt(0).toUpperCase() || "A";
-  const showUpgrade = (me.plan ?? "free") === "free";
-
-  useEffect(() => {
-    setOpen(false);
-  }, [pathname]);
-
-  useEffect(() => {
-    if (!open) return;
-    const onDoc = (e: MouseEvent) => {
-      if (!root.current?.contains(e.target as Node)) setOpen(false);
-    };
-    const onKey = (e: KeyboardEvent) => {
-      if (e.key === "Escape") setOpen(false);
-    };
-    document.addEventListener("mousedown", onDoc);
-    document.addEventListener("keydown", onKey);
-    return () => {
-      document.removeEventListener("mousedown", onDoc);
-      document.removeEventListener("keydown", onKey);
-    };
-  }, [open]);
-
-  return (
-    <div className="account-menu" ref={root} data-shipsite-plan={me.plan ?? undefined}>
-      <button
-        type="button"
-        className="account-trigger"
-        aria-haspopup="menu"
-        aria-expanded={open}
-        aria-controls={menuId}
-        aria-label={strings.accountMenu}
-        title={me.email ?? undefined}
-        onClick={() => setOpen((v) => !v)}
-      >
-        {me.picture ? (
-          <img className="account-avatar" src={me.picture} alt="" width={32} height={32} />
-        ) : (
-          <span className="account-avatar" aria-hidden="true">
-            {letter}
-          </span>
-        )}
-        <span className="account-id">
-          <span className="account-name">{name}</span>
-          {showUpgrade ? <span className="account-nudge">{strings.upgradeToPro}</span> : null}
-        </span>
-        <svg className="account-chevron" width="12" height="12" viewBox="0 0 12 12" aria-hidden="true">
-          <path d="M2.5 4.5 L6 8 L9.5 4.5" fill="none" stroke="currentColor" strokeWidth="1.5" />
-        </svg>
-      </button>
-      {open ? (
-        <div className="account-dropdown" id={menuId} role="menu">
-          <a role="menuitem" href="/account/" onClick={() => { setOpen(false); onNavigate?.(); }}>
-            {strings.accountLink}
-          </a>
-          {showUpgrade ? (
-            <a
-              role="menuitem"
-              className="account-upgrade"
-              href="/pricing/"
-              onClick={() => { setOpen(false); onNavigate?.(); }}
-            >
-              {strings.upgradeToPro}
-            </a>
-          ) : null}
-          <form action="/api/auth/signout" method="post">
-            <button role="menuitem" type="submit">
-              {strings.signOut}
-            </button>
-          </form>
-        </div>
-      ) : null}
-    </div>
   );
 }
 
@@ -201,24 +111,6 @@ export function SiteHeader({ config, path, strings, currentPath }: HeaderProps) 
   }, [pathname]);
   const [open, setOpen] = useState(false);
   const close = () => setOpen(false);
-  // Sign-in state from the site's own Worker: /api/auth/me. Before it answers
-  // (static hosting with no Worker, or a slow answer) the control is the sign-in
-  // link, which never depends on the answer.
-  const [me, setMe] = useState<Me | null>(null);
-  useEffect(() => {
-    const ctrl = new AbortController();
-    fetch("/api/auth/me", { credentials: "same-origin", signal: ctrl.signal })
-      .then((r) => (r.ok ? r.json() : null))
-      .then((d) => (d && typeof d.signed_in === "boolean" ? setMe(d) : null))
-      .catch(() => {});
-    return () => ctrl.abort();
-  }, [pathname]);
-  const signIn = (
-    <a className="signin-link" href="/api/auth/google/start" data-shipsite-google-login>
-      {strings.signInGoogle}
-    </a>
-  );
-  const signedIn = me?.signed_in ? me : null;
   const here = normalizePath(currentPath ?? pathname ?? path ?? "/");
   const ctaHref = here === "/" ? "#analyzer" : "/#analyzer";
   return (
@@ -246,7 +138,6 @@ export function SiteHeader({ config, path, strings, currentPath }: HeaderProps) 
           ))}
         </nav>
         <div className="header-cta">
-          {signedIn ? <AccountMenu me={signedIn} strings={strings} onNavigate={close} /> : signIn}
           <a className="btn btn-primary" href={ctaHref}>
             {strings.headerCta}
           </a>
@@ -284,7 +175,6 @@ export function SiteHeader({ config, path, strings, currentPath }: HeaderProps) 
             ))}
           </div>
         ))}
-        {signedIn ? <AccountMenu me={signedIn} strings={strings} onNavigate={close} /> : signIn}
         <a className="btn btn-primary" href={ctaHref} onClick={close}>
           {strings.headerCta}
         </a>

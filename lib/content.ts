@@ -35,7 +35,7 @@ export type PageCta = {
   primary?: boolean;
   action?: "link" | "google_login" | "checkout";
   product?: string;
-  provider?: "stripe" | "paypal" | "creem";
+  provider?: "waffo" | "paypal" | "creem";
 };
 
 // fit is binding-time semantics, not styling: reference-only material (UI

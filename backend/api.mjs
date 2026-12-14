@@ -20,10 +20,10 @@
 //   GET  /api/_site/events?metric=x  → { count }; POST bumps the counter
 //   GET  /api/pay/status             → { keysBound, mode }
 //   GET  /api/pay/plan               → caller's plan, limits, plans per tier
-//   GET  /api/pay/checkout?plan=x    → 303 to Stripe (503 until keys land)
-//   GET  /api/pay/return             → verify session, 302 to the site
-//   POST /api/pay/webhook            → Stripe signature check, plan updates
-//   GET  /api/pay/portal             → 303 to Stripe billing portal
+//   GET  /api/pay/checkout?plan=x    → 303 to the Waffo hosted page (404: nothing sold)
+//   GET  /api/pay/return             → back from checkout, 302 to /pricing/ (grants ride the webhook)
+//   POST /api/pay/webhook            → Waffo webhook (SDK signature check), plan updates
+//   GET  /api/pay/portal             → 303 to the Waffo customer portal
 
 const SESSION_COOKIE = "bpm_session";
 const OAUTH_STATE_COOKIE = "bpm_oauth_state";
@@ -65,6 +65,10 @@ function expiredStateCookie() {
   return `${OAUTH_STATE_COOKIE}=; Path=/; HttpOnly; Secure; SameSite=Lax; Max-Age=0`;
 }
 
+// Waffo (the payment platform): the SDK signs merchant requests and verifies
+// webhooks with its built-in public keys.
+import { WaffoPancake, verifyWebhook } from "@waffo/pancake-ts";
+
 // ---- plans (pricing contract; /api/pay/plan answers these per tier) ----
 
 // Tier ids are the pricing contract's. The database stores a plan under its
@@ -80,15 +84,6 @@ const PLANS = [
   { id: "free", label: "Free", storage: "free", price_usd: 0, billing: "none", price_var: "",
     limits: FREE_LIMITS,
     benefits: ["Unlimited local analysis", "Batch queue and CSV export", "Confidence and half/double-time candidates", "Tap tempo"] },
-  { id: "pro", label: "Pro", storage: "pro_monthly", price_usd: 9, billing: "monthly", price_var: "STRIPE_PRICE_PRO",
-    limits: { synced_tracks_per_library: 500, bulk_fix_tracks_per_batch: 500, saved_analysis_settings: true, priority_email_support: true },
-    benefits: ["Everything in Free", "Cross-device library sync, up to 500 tracks", "Bulk octave fix: select every double-time track and halve them all at once", "Saved analysis settings applied to every new batch", "Priority email support"] },
-  { id: "pro-annual", label: "Pro yearly", storage: "pro_annual", price_usd: 90, billing: "yearly", price_var: "STRIPE_PRICE_PRO_ANNUAL",
-    limits: { synced_tracks_per_library: 500, bulk_fix_tracks_per_batch: 500, saved_analysis_settings: true, priority_email_support: true },
-    benefits: ["Everything in Pro, billed once a year"] },
-  { id: "pro-lifetime", label: "Pro Lifetime", storage: "pro_lifetime", price_usd: 99, billing: "once", price_var: "STRIPE_PRICE_PRO_LIFETIME",
-    limits: { synced_tracks_per_library: 1000, bulk_fix_tracks_per_batch: 500, saved_analysis_settings: true, priority_email_support: true },
-    benefits: ["One payment, Pro for good — no renewal, ever", "Library sync up to 1000 tracks", "Bulk octave fix and saved settings, like Pro"] },
 ];
 
 // The checkout link's ?plan= takes a tier id; the older storage ids still work.
@@ -109,23 +104,40 @@ function googleReady(env) {
   return Boolean(env.GOOGLE_CLIENT_ID && env.GOOGLE_CLIENT_SECRET);
 }
 
-// The Worker picks its key by the environment it runs in, never by the keys it
-// finds: production charges with the live key, the preview with the test one.
-function payKey(env) {
-  const name = env.SHIPSITE_ENVIRONMENT === "production" ? "PAYMENT_SECRET_KEY" : "PAYMENT_TEST_SECRET_KEY";
-  return String(env[name] ?? "").trim();
+// The Worker picks its credentials by the environment it runs in, never by the
+// keys it finds: production charges with the live merchant key, the preview
+// with the test one. Waffo derives the environment from the key itself.
+function payMerchantId(env) {
+  const id = env.SHIPSITE_ENVIRONMENT === "production" ? env.PAYMENT_MERCHANT_ID : env.PAYMENT_TEST_MERCHANT_ID;
+  return String(id ?? "").trim();
+}
+
+function payPrivateKeyPem(env) {
+  const raw = env.SHIPSITE_ENVIRONMENT === "production" ? env.PAYMENT_PRIVATE_KEY : env.PAYMENT_TEST_PRIVATE_KEY;
+  return String(raw ?? "").replace(/\\n/g, "\n").trim();
 }
 
 function payMode(env) {
-  return /^(sk|rk)_live_/.test(payKey(env)) ? "live" : "test";
+  return env.SHIPSITE_ENVIRONMENT === "production" ? "live" : "test";
 }
 
 function payEnabled(env) {
-  return String(env.PAYMENT_PROVIDER ?? "").trim().toLowerCase() === "stripe" && payKey(env).length > 0;
+  return String(env.PAYMENT_PROVIDER ?? "").trim().toLowerCase() === "waffo" && payMerchantId(env).length > 0 && payPrivateKeyPem(env).length > 0;
 }
 
 function payPriceId(env, plan) {
   return plan.price_var ? String(env[plan.price_var] ?? "").trim() : "";
+}
+
+// A tier is sellable only when the contract prices it with a Waffo product id
+// (a WAFFO_PRODUCT_* var in wrangler.toml). This version sells nothing: the
+// pricing contract has no paid tiers, so no tier carries one.
+function hasSellablePlans(env) {
+  return PLANS.some((p) => p.id !== "free" && payPriceId(env, p));
+}
+
+function waffoClient(env) {
+  return new WaffoPancake({ merchantId: payMerchantId(env), privateKey: payPrivateKeyPem(env) });
 }
 
 // ---- sessions ----
@@ -202,19 +214,6 @@ async function recordEvent(env, metric, props, sid = null) {
   await env.DB.prepare(
     `INSERT INTO shipsite_events (id, name, path, props, occurred_at, sid) VALUES (?1, ?2, ?3, ?4, ?5, ?6)`,
   ).bind(`evt_${hexId(16)}`, clean, path, storedProps, new Date().toISOString(), sid).run();
-}
-
-async function hmacHex(secret, message) {
-  const key = await crypto.subtle.importKey("raw", new TextEncoder().encode(secret), { name: "HMAC", hash: "SHA-256" }, false, ["sign"]);
-  const sig = await crypto.subtle.sign("HMAC", key, new TextEncoder().encode(message));
-  return [...new Uint8Array(sig)].map((b) => b.toString(16).padStart(2, "0")).join("");
-}
-
-function timingSafeEqual(a, b) {
-  if (typeof a !== "string" || typeof b !== "string" || a.length !== b.length) return false;
-  let diff = 0;
-  for (let i = 0; i < a.length; i++) diff |= a.charCodeAt(i) ^ b.charCodeAt(i);
-  return diff === 0;
 }
 
 // ---- auth ----
@@ -692,7 +691,21 @@ async function events(request, env, url, method) {
 // ---- pay ----
 
 function payStatus(env) {
-  return json({ keysBound: payEnabled(env), mode: payMode(env) });
+  return json({
+    keysBound: payEnabled(env),
+    mode: payMode(env),
+    project: String(env.SHIPSITE_PROJECT_ID ?? ""),
+    products: productsAnswer(env),
+  });
+}
+
+// The product ids this environment's checkout charges with, read from the same
+// plan table the checkout reads. No tier carries one in this version, so the
+// catalog answers empty and nothing is sold.
+function productsAnswer(env) {
+  return Object.fromEntries(
+    PLANS.filter((p) => p.id !== "free" && payPriceId(env, p)).map((p) => [p.id, payPriceId(env, p)]),
+  );
 }
 
 async function libraryUsed(env, userId) {
@@ -710,20 +723,16 @@ function plansAnswer() {
 // Every caller gets the limits of their own plan, the free one included, and
 // the numbers the Worker enforces for each tier under "plans".
 async function payPlan(request, env, url) {
-  const sessionId = (url.searchParams.get("session_id") ?? "").trim();
+  // Grants never ride a redirect: only the verified webhook changes a plan,
+  // so checkout stays null here and a ?session_id link grants nothing.
   const user = await userFromRequest(env, request);
   const plan = user ? planByStorage(user.plan) : PLANS[0];
   const paid = plan.id !== "free";
   const used = { synced_tracks_per_library: await libraryUsed(env, user?.id) };
   const remaining = { synced_tracks_per_library: paid ? Math.max(0, plan.limits.synced_tracks_per_library - used.synced_tracks_per_library) : 0 };
-  let checkout = null;
-  if (sessionId && payEnabled(env)) {
-    const granted = await grantFromSession(env, sessionId);
-    checkout = granted ? { status: "paid", plan: granted.plan.id } : { status: "unknown" };
-  }
   return json({
     paid, plan: plan.id, email: user ? user.email : null, limits: plan.limits, used, remaining,
-    plans: plansAnswer(), checkout_available: payEnabled(env), checkout,
+    plans: plansAnswer(), checkout_available: payEnabled(env) && hasSellablePlans(env), checkout: null,
   });
 }
 
@@ -736,23 +745,18 @@ function safeTag(value) {
 function payHtmlPage(title, message, status, extra) {
   const esc = (x) => String(x).replace(/&/g, "&amp;").replace(/</g, "&lt;");
   return new Response(
-    `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${esc(title)} – BPM Finder</title><style>body{margin:0;min-height:100vh;display:grid;place-items:center;background:#0e1512;color:#e8f2e4;font:16px/1.55 system-ui,-apple-system,sans-serif}main{max-width:32rem;padding:2.5rem}h1{font-size:1.35rem;margin:0 0 .6rem}p{margin:.4rem 0;color:#b9c9bd}a{color:#d9f24d}</style></head><body><main><h1>${esc(title)}</h1><p>${esc(message)}</p>${extra ?? `<p><a href="/pricing/">Back to pricing</a> · <a href="/">Open the analyzer</a> · <a href="/contact/">Contact us</a></p>`}</main></body></html>`,
+    `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${esc(title)} – BPM Finder</title><style>body{margin:0;min-height:100vh;display:grid;place-items:center;background:#14110b;color:#efe9dc;font:16px/1.55 system-ui,-apple-system,sans-serif}main{max-width:32rem;padding:2.5rem}h1{font-size:1.35rem;margin:0 0 .6rem}p{margin:.4rem 0;color:#c9bfa8}a{color:#f2a71b}</style></head><body><main><h1>${esc(title)}</h1><p>${esc(message)}</p>${extra ?? `<p><a href="/pricing/">Back to pricing</a> · <a href="/">Open the analyzer</a> · <a href="/contact/">Contact us</a></p>`}</main></body></html>`,
     { status, headers: { "content-type": "text/html; charset=utf-8", "cache-control": "no-store" } },
   );
 }
 
-async function stripe(path, key, form) {
-  return fetch(`https://api.stripe.com/v1/${path}`, {
-    method: "POST",
-    headers: { authorization: `Bearer ${key}`, "content-type": "application/x-www-form-urlencoded" },
-    body: form,
-  });
-}
-
 async function payCheckout(request, env, url) {
-  if (!payEnabled(env)) {
-    await recordEvent(env, "checkout_error", { path: url.pathname, error: "payment_not_configured" });
-    return payHtmlPage("Checkout isn't connected yet", "Card payments for BPM Finder Pro are still being switched on, so this checkout isn't live yet. Nothing was charged, and the analyzer itself stays free.", 503);
+  // This version sells nothing: the pricing contract has no paid tiers, so a
+  // checkout link answers a readable 404 page instead of a payment page. The
+  // Waffo path below only runs once a tier carries a WAFFO_PRODUCT_* var.
+  if (!payEnabled(env) || !hasSellablePlans(env)) {
+    await recordEvent(env, "checkout_error", { path: url.pathname, error: "nothing_sold" });
+    return payHtmlPage("Nothing is sold here", "BPM Finder's analyzer, tap tempo, key finder and calculator all run free — there is no paid plan, so this checkout link has nothing to open. Nothing was charged.", 404);
   }
   const tier = CHECKOUT_PLAN_IDS.get((url.searchParams.get("plan") ?? "").trim());
   const plan = planByTier(tier);
@@ -760,9 +764,8 @@ async function payCheckout(request, env, url) {
   const priceId = payPriceId(env, plan);
   if (!priceId) {
     await recordEvent(env, "checkout_error", { path: url.pathname, error: "price_missing", tier: plan.id });
-    return payHtmlPage("Checkout isn't connected yet", "Card payments for BPM Finder Pro are still being switched on, so this checkout isn't live yet. Nothing was charged, and the analyzer itself stays free.", 503);
+    return payHtmlPage("Nothing is sold here", "BPM Finder's analyzer, tap tempo, key finder and calculator all run free — there is no paid plan, so this checkout link has nothing to open. Nothing was charged.", 404);
   }
-  const lifetime = plan.billing === "once";
   const ref = (url.searchParams.get("sfr") ?? "").trim();
   const tag = (name) => safeTag(url.searchParams.get(name));
   const moment = tag("moment");
@@ -782,35 +785,33 @@ async function payCheckout(request, env, url) {
   const vid = (url.searchParams.get("vid") ?? "").trim();
   if (/^[0-9a-f]{8,64}$/.test(vid)) meta.shipsite_vid = vid;
 
-  const form = new URLSearchParams();
-  form.set("mode", lifetime ? "payment" : "subscription");
-  form.set("success_url", `${url.origin}/api/pay/return?session_id={CHECKOUT_SESSION_ID}`);
-  form.set("cancel_url", `${url.origin}/pricing/?cancelled=1`);
-  form.set("line_items[0][quantity]", "1");
-  form.set("line_items[0][price]", priceId);
-  if (!lifetime) {
-    form.set("subscription_data[metadata][shipsite_tier_id]", plan.id);
-    // Lets customer.subscription.deleted find a row recorded from the checkout session.
-    form.set("subscription_data[metadata][shipsite_checkout_session]", "{CHECKOUT_SESSION_ID}");
-    if (meta.shipsite_vid) form.set("subscription_data[metadata][shipsite_vid]", meta.shipsite_vid);
-  }
-  // Pro monthly's first month for $1: a Stripe promotion code (once, $8 off,
-  // first-time customers only). STRIPE_INTRO_PROMO is set per environment.
-  if (plan.id === "pro" && env.STRIPE_INTRO_PROMO) form.set("discounts[0][promotion_code]", env.STRIPE_INTRO_PROMO);
-  for (const [k, v] of Object.entries(meta)) form.set(`metadata[${k}]`, v);
-  // Guest checkout: a signed-out visitor opens Stripe with no Google wall.
-  // customer_email and client_reference_id are set only when a session exists.
+  // Waffo creates the hosted checkout session; the shipsite_* funnel tags ride
+  // in orderMetadata, so the webhook reads them without any redirect round trip.
   const user = await userFromRequest(env, request);
-  if (user?.email) form.set("customer_email", user.email);
-  if (user?.id) form.set("client_reference_id", user.id);
-  const res = await stripe("checkout/sessions", payKey(env), form);
-  const data = await res.json().catch(() => ({}));
-  if (!res.ok || !data?.url) {
-    console.error(`checkout-failed:${data?.error?.code ?? res.status}`);
+  const successUrl = new URL(`${url.origin}/api/pay/return`);
+  if (meta.shipsite_ref) successUrl.searchParams.set("sfr", meta.shipsite_ref);
+  if (moment) successUrl.searchParams.set("moment", moment);
+  let data;
+  try {
+    data = await waffoClient(env).checkout.anonymous.create({
+      productId: priceId,
+      currency: "USD",
+      ...(user?.email ? { buyerEmail: user.email } : {}),
+      ...(meta.shipsite_ref ? { orderMerchantExternalId: meta.shipsite_ref } : {}),
+      successUrl: successUrl.toString(),
+      orderMetadata: meta,
+    });
+  } catch (err) {
+    console.error(`checkout-failed:${err?.message ?? err}`);
     await recordEvent(env, "checkout_error", { path: url.pathname, error: "checkout_failed", tier: plan.id });
-    return payHtmlPage("The checkout could not start", "Stripe did not open the payment page just now. Nothing was charged. Try the plan's button again in a moment, or write to us through the contact page.", 502);
+    return payHtmlPage("The checkout could not start", "The payment page did not open just now. Nothing was charged. Try the plan's button again in a moment, or write to us through the contact page.", 502);
   }
-  await recordPayEvent(env, "checkout_started", { plan_id: plan.id, offer_id: meta.shipsite_offer ?? null, variant: meta.shipsite_variant ?? null, moment: moment || null, ref: ref || null, session_id: data.id });
+  if (!data?.checkoutUrl) {
+    console.error("checkout-failed:no_url");
+    await recordEvent(env, "checkout_error", { path: url.pathname, error: "checkout_failed", tier: plan.id });
+    return payHtmlPage("The checkout could not start", "The payment page did not open just now. Nothing was charged. Try the plan's button again in a moment, or write to us through the contact page.", 502);
+  }
+  await recordPayEvent(env, "checkout_started", { plan_id: plan.id, offer_id: meta.shipsite_offer ?? null, variant: meta.shipsite_variant ?? null, moment: moment || null, ref: ref || null, session_id: data.sessionId ?? null });
   // Hosted page is about to open. Count every open so the gap between a buy
   // click and a payment is visible (conversion check step 7).
   await recordEvent(env, "checkout_open", {
@@ -818,84 +819,12 @@ async function payCheckout(request, env, url) {
     tier: plan.id,
     plan: plan.id,
     plan_id: plan.id,
-    session_id: data.id,
+    session_id: data.sessionId ?? null,
     ...(meta.shipsite_offer ? { offer: meta.shipsite_offer } : {}),
     ...(meta.shipsite_variant ? { variant: meta.shipsite_variant } : {}),
     ...(moment ? { moment } : {}),
   });
-  // The hosted page opened, so this checkout can now be abandoned: record it
-  // against the visitor id (recovery step 8). On conflict the original
-  // deadline_at stands — a second checkout attempt never resets the timer —
-  // and recovered/dismissed are left alone: a dismissed visitor is never
-  // reminded again.
-  if (env.DB && meta.shipsite_vid) {
-    try {
-      await env.DB.prepare(
-        `INSERT INTO abandoned_checkouts (vid, tier, price_usd, billing, created_at, deadline_at)
-         VALUES (?1, ?2, ?3, ?4, ?5, ?6)
-         ON CONFLICT(vid) DO UPDATE SET tier = excluded.tier, price_usd = excluded.price_usd,
-           billing = excluded.billing, created_at = excluded.created_at`,
-      ).bind(
-        meta.shipsite_vid,
-        plan.id,
-        plan.price_usd,
-        plan.billing,
-        new Date().toISOString(),
-        new Date(Date.now() + 72 * 60 * 60 * 1000).toISOString(),
-      ).run();
-    } catch (err) {
-      console.error(`abandonment-record:${err?.message ?? err}`);
-    }
-  }
-  return redirect(data.url, 303);
-}
-
-// ---- abandoned-checkout recovery (conversion step 8) -----------------------
-// One payment recovered, once, with the visitor's consent: the reminder
-// appears only while the offer is really live (not recovered, not dismissed,
-// deadline in the future), and "No thanks" (POST dismiss) ends it for good.
-// The price shown comes from this site's own plan table — nothing invented.
-async function markAbandonRecovered(env, vid) {
-  if (!env.DB) return;
-  const id = String(vid ?? "");
-  if (!/^[0-9a-f]{8,64}$/.test(id)) return;
-  try {
-    await env.DB.prepare(`UPDATE abandoned_checkouts SET recovered = 1 WHERE vid = ?1`).bind(id).run();
-  } catch (err) {
-    console.error(`abandonment-recovered:${err?.message ?? err}`);
-  }
-}
-
-async function payAbandonment(request, env, url) {
-  if (!env.DB) return json({ active: false });
-  if (request.method === "POST") {
-    // The page sends vid and dismiss in the JSON body; the query string is
-    // accepted too so the endpoint reads either way.
-    const body = await request.json().catch(() => ({}));
-    const vid = String(body?.vid ?? url.searchParams.get("vid") ?? "").trim();
-    if (!/^[0-9a-f]{8,64}$/.test(vid)) return json({ active: false });
-    if (body && body.dismiss === true) {
-      await env.DB.prepare(`UPDATE abandoned_checkouts SET dismissed = 1 WHERE vid = ?1`).bind(vid).run();
-      await recordEvent(env, "recovery_dismissed", { path: url.pathname, tier: body.tier ?? null });
-    }
-    return json({ ok: true });
-  }
-  const vid = (url.searchParams.get("vid") ?? "").trim();
-  if (!/^[0-9a-f]{8,64}$/.test(vid)) return json({ active: false });
-  const row = await env.DB.prepare(
-    `SELECT tier, price_usd, billing, deadline_at, recovered, dismissed FROM abandoned_checkouts WHERE vid = ?1`,
-  ).bind(vid).first();
-  const plan = CHECKOUT_PLAN_IDS.has(String(row?.tier)) ? PLANS.find((p) => p.id === row.tier) : null;
-  if (!row || !plan || row.recovered || row.dismissed) return json({ active: false });
-  if (!row.deadline_at || new Date(String(row.deadline_at)).getTime() <= Date.now()) return json({ active: false });
-  return json({
-    active: true,
-    tier: plan.id,
-    label: plan.label,
-    price_usd: row.price_usd,
-    billing: row.billing,
-    deadline_at: row.deadline_at,
-  });
+  return redirect(data.checkoutUrl, 303);
 }
 
 async function setPlan(env, email, plan, processorRef, status) {
@@ -938,147 +867,53 @@ async function claimPendingEntitlement(env, user) {
   await env.DB.prepare(`DELETE FROM pending_entitlements WHERE email = ?1`).bind(addr).run();
 }
 
-async function readSession(env, sessionId) {
-  const res = await fetch(`https://api.stripe.com/v1/checkout/sessions/${encodeURIComponent(sessionId)}`, {
-    headers: { authorization: `Bearer ${payKey(env)}` },
-  });
-  if (!res.ok) return null;
-  const session = await res.json().catch(() => null);
-  if (!session || !(session.payment_status === "paid" || session.status === "complete")) return null;
-  const plan = planByTier(session?.metadata?.shipsite_tier_id ?? session?.metadata?.shipsite_plan);
-  const email = session?.customer_details?.email ?? session?.customer_email;
-  if (!plan || plan.id === "free" || !email) return null;
-  // A subscription is referred to by its subscription id (sub_…) so the portal and the cancel webhook can find it.
-  const subId = typeof session.subscription === "string" ? session.subscription : session.subscription?.id;
-  const ref = String(session.mode === "subscription" && subId ? subId : (session.id ?? "checkout"));
-  await setPlan(env, email, plan, ref, "active");
-  // Recovery step 8: a paid session closes the abandoned-checkout record.
-  await markAbandonRecovered(env, session?.metadata?.shipsite_vid);
-  return { plan, session, email };
-}
-
-async function grantFromSession(env, sessionId) {
-  try { return await readSession(env, sessionId); } catch { return null; }
-}
-
 async function payReturn(request, env, url) {
-  if (!payEnabled(env)) return redirect(`${url.origin}/pricing/`, 302);
-  const sessionId = url.searchParams.get("session_id");
-  if (!sessionId) return redirect(`${url.origin}/pricing/?checkout=error`, 302);
-  const granted = await grantFromSession(env, sessionId);
-  if (!granted) return redirect(`${url.origin}/pricing/?cancelled=1`, 302);
-  // Payment is in. Sign-in is offered only now, never before Stripe opened.
-  const me = await userFromRequest(env, request);
-  if (me) return redirect(`${url.origin}/account/?paid=1&plan=${encodeURIComponent(granted.plan.id)}`, 302);
-  const checkoutEmail = String(granted.email ?? "").replace(/[<>"&]/g, "");
-  return payHtmlPage(
-    "Payment received",
-    checkoutEmail
-      ? `Your payment was received and held for ${checkoutEmail}. Sign in with that same email and the plan moves onto the account, on this device or any other.`
-      : "Your payment was received. Sign in with the email you used at checkout and the plan moves onto the account, on this device or any other.",
-    200,
-    `<p><a href="/api/auth/google/start?returnTo=${encodeURIComponent("/account/")}">Sign in</a></p><p>Already on another device? Open the pricing page and sign in with the checkout email to get the plan back.</p>`,
-  );
+  // Entitlements are granted only by the verified webhook (payment events, not
+  // redirects), so the return link reads the same to every visitor. Nothing is
+  // sold in this version, so in practice only a stray link lands here.
+  return redirect(`${url.origin}/pricing/?checkout=return`, 302);
 }
 
 async function payWebhook(request, env) {
-  const secret = env.PAYMENT_WEBHOOK_SECRET;
-  if (!secret) return json({ error: "webhook_not_configured" }, 400);
+  // Waffo signs its webhooks with its own key pair; the SDK verifies the
+  // signature and hands back the event. Nothing is sold in this version, so a
+  // store sends no events today — the route stays correct for the day a tier
+  // goes on sale, with no rewrite of the worker.
   const payload = await request.text();
-  const sig = Object.fromEntries(
-    (request.headers.get("stripe-signature") ?? "")
-      .split(",")
-      .map((part) => {
-        const idx = part.indexOf("=");
-        return idx > 0 ? [part.slice(0, idx).trim(), part.slice(idx + 1).trim()] : ["", ""];
-      })
-      .filter(([k]) => k),
-  );
-  const ts = sig.t;
-  const expected = sig.v1 ? await hmacHex(secret, `${ts}.${payload}`) : "";
-  if (!ts || !sig.v1 || !timingSafeEqual(expected, sig.v1)) return json({ error: "invalid_signature" }, 400);
-  if (Math.abs(Date.now() / 1000 - Number(ts)) > 300) return json({ error: "stamped_too_old" }, 400);
   let event;
-  try { event = JSON.parse(payload); } catch { return json({ error: "invalid_payload" }, 400); }
-  const type = event?.type ?? "";
-  const obj = event?.data?.object ?? {};
-  const meta = obj?.metadata ?? obj?.subscription?.metadata ?? {};
+  try {
+    event = verifyWebhook(payload, request.headers.get("x-waffo-signature") ?? "");
+  } catch (err) {
+    console.error(`webhook-signature:${err?.message ?? err}`);
+    return json({ error: "invalid_signature" }, 400);
+  }
+  const data = event?.data ?? {};
+  const meta = data.orderMetadata ?? {};
   const plan = planByTier(meta.shipsite_tier_id ?? meta.shipsite_plan);
-  const amount = typeof obj?.amount_total === "number" ? obj.amount_total / 100 : null;
-  if (type === "checkout.session.completed" || type === "checkout.session.async_payment_succeeded") {
-    const email = obj?.customer_details?.email ?? obj?.customer_email;
-    if (plan && obj?.payment_status === "paid" && email) {
-      // A subscription is managed by its subscription id (sub_…), not its checkout session (cs_…):
-      // the portal and the cancel webhook both look the plan up by it.
-      const subId = typeof obj.subscription === "string" ? obj.subscription : obj.subscription?.id;
-      const ref = String(obj.mode === "subscription" && subId ? subId : (subId || obj.id || "checkout"));
-      await setPlan(env, email, plan, ref, "active");
-      const props = { plan_id: plan.id, plan: plan.id, amount_usd: amount, offer: meta.shipsite_offer ?? undefined, moment: meta.shipsite_moment ?? undefined, ref: meta.shipsite_ref ?? undefined, session_id: obj.id ?? null };
-      await recordPayEvent(env, "checkout_completed", props);
-      await recordPayEvent(env, "purchase", props);
-      // Conversion step 8: the payment closes the abandoned-checkout record,
-      // so this visitor is never reminded about that checkout again.
-      await markAbandonRecovered(env, meta?.shipsite_vid);
-    }
-  } else if (type === "customer.subscription.deleted") {
-    const ref = String(obj?.id ?? "");
-    // Older rows may hold the checkout session id; match on either.
-    const sessionRef = typeof obj?.metadata?.shipsite_checkout_session === "string" ? obj.metadata.shipsite_checkout_session : "";
-    if (env.DB && ref) {
-      await env.DB.prepare(`UPDATE subscriptions SET status = 'canceled', updated_at = datetime('now') WHERE processor_ref = ?1`).bind(ref).run();
-      if (sessionRef) await env.DB.prepare(`UPDATE subscriptions SET status = 'canceled', updated_at = datetime('now') WHERE processor_ref = ?1`).bind(sessionRef).run();
-      await env.DB.prepare(`UPDATE pending_entitlements SET status = 'canceled', updated_at = datetime('now') WHERE processor_ref = ?1 OR (?2 != '' AND processor_ref = ?2)`).bind(ref, sessionRef).run();
-      const row = await env.DB.prepare(`SELECT user_id FROM subscriptions WHERE processor_ref = ?1 OR (?2 != '' AND processor_ref = ?2)`).bind(ref, sessionRef).first();
-      if (row?.user_id) await env.DB.prepare(`UPDATE users SET plan = 'free' WHERE id = ?1`).bind(row.user_id).run();
-    }
-    if (plan || ref) await recordPayEvent(env, "plan_cancelled", { plan_id: plan ? plan.id : null, subscription_id: ref });
-  } else if (type === "charge.refunded") {
-    const email = obj?.customer_email ?? obj?.receipt_email;
+  const email = data.buyerEmail ?? data.email ?? null;
+  const amount = Number.parseFloat(data.chargedAmount ?? data.amount ?? "");
+  if (/refund/i.test(String(event?.eventType ?? ""))) {
     if (email && env.DB) {
       const addr = String(email).slice(0, 320).toLowerCase();
       await env.DB.prepare(`UPDATE users SET plan = 'free' WHERE lower(email) = ?1`).bind(addr).run();
       await env.DB.prepare(`UPDATE pending_entitlements SET status = 'refunded', updated_at = datetime('now') WHERE email = ?1`).bind(addr).run();
     }
-    const refunded = typeof obj?.amount_refunded === "number" ? obj.amount_refunded / 100 : null;
-    await recordPayEvent(env, "refund", { amount_usd: refunded, plan_id: plan ? plan.id : null });
+    await recordPayEvent(env, "refund", { amount_usd: Number.isFinite(amount) ? amount : null, plan_id: plan ? plan.id : null });
+    return json({ received: true });
+  }
+  if (/completed|succeeded/i.test(String(event?.eventType ?? "")) && plan && email) {
+    await setPlan(env, email, plan, String(data.orderId ?? data.subscriptionId ?? event.eventId ?? "checkout"), "active");
+    const props = { plan_id: plan.id, plan: plan.id, amount_usd: Number.isFinite(amount) ? amount : null, offer: meta.shipsite_offer ?? undefined, moment: meta.shipsite_moment ?? undefined, ref: meta.shipsite_ref ?? undefined };
+    await recordPayEvent(env, "checkout_completed", props);
+    await recordPayEvent(env, "purchase", props);
   }
   return json({ received: true });
 }
 
-function isBrowser(request) {
-  return (request.headers.get("accept") ?? "").includes("text/html");
-}
-
 async function payPortal(request, env, url) {
-  const signIn = new URL("/api/auth/google/start", url.origin);
-  signIn.searchParams.set("returnTo", "/pricing/");
-  const user = await userFromRequest(env, request);
-  if (!user) {
-    await recordEvent(env, "sign_in_required", { path: url.pathname, returnTo: "/pricing/" });
-    return isBrowser(request) ? redirect(signIn.toString(), 302) : json({ error: "not_signed_in" }, 401);
-  }
-  if (!payEnabled(env)) {
-    return payHtmlPage("The account portal isn't connected yet", "Subscription management is still being switched on. Nothing was charged, and your plan is unaffected. Write to us through the contact page if you need help with a plan.", 503);
-  }
-  if (!env.DB) return json({ error: "storage_unavailable" }, 503);
-  const sub = await env.DB.prepare(`SELECT processor_ref FROM subscriptions WHERE user_id = ?1 AND processor_ref LIKE 'sub_%'`).bind(user.id).first();
-  if (!sub?.processor_ref) {
-    return isBrowser(request)
-      ? redirect(`${url.origin}/pricing/?portal=none`, 302)
-      : json({ error: "no_subscription" }, 404);
-  }
-  const subRes = await fetch(`https://api.stripe.com/v1/subscriptions/${encodeURIComponent(sub.processor_ref)}`, {
-    headers: { authorization: `Bearer ${payKey(env)}` },
-  });
-  const subData = await subRes.json().catch(() => ({}));
-  const customer = typeof subData?.customer === "string" ? subData.customer : subData?.customer?.id;
-  if (!customer) return json({ error: "no_subscription" }, 404);
-  const form = new URLSearchParams({ customer, return_url: `${url.origin}/pricing/` });
-  if (env.STRIPE_PORTAL_CONFIG_ID) form.set("configuration", String(env.STRIPE_PORTAL_CONFIG_ID));
-  const res = await stripe("billing_portal/sessions", payKey(env), form);
-  const data = await res.json().catch(() => ({}));
-  if (!res.ok || !data?.url) return json({ error: "portal_failed" }, 502);
-  return redirect(data.url, 303);
+  // The billing portal manages a paid subscription; this version sells none,
+  // so a visitor who opens the link gets a readable page, not a raw error.
+  return payHtmlPage("Nothing to manage here", "BPM Finder is free — there is no subscription to manage. Write to us through the contact page if you have a billing question.", 404);
 }
 
 // ---- router ----
@@ -1109,7 +944,6 @@ async function route(request, env, url) {
   if (path === "/api/pay/return" && method === "GET") return payReturn(request, env, url);
   if (path === "/api/pay/webhook" && method === "POST") return payWebhook(request, env);
   if (path === "/api/pay/portal" && (method === "GET" || method === "POST")) return payPortal(request, env, url);
-  if (path === "/api/pay/abandonment" && (method === "GET" || method === "POST")) return payAbandonment(request, env, url);
 
   return json({ error: "not_found" }, 404);
 }

@@ -34,6 +34,7 @@ const primaryStrings = {
 
   // BPM & key analyzer
   cardLabel: "BPM & key analyzer",
+  cardLabelKey: "Key & Camelot analyzer",
   dropTitle: "Drop an audio file here",
   dropFormats: "Any audio your browser can play — mp3, wav, m4a, flac, ogg, webm and more · up to 100 MB",
   chooseFile: "Choose file",
@@ -104,6 +105,31 @@ const primaryStrings = {
   tapOnce: "1 tap — tap again for the BPM",
   tapSlowWarn: " — slower than any playable tempo; keep tapping on the beat and the average settles.",
   tapFastWarn: " — faster than any playable tempo; check that each tap is a new beat.",
+
+  // BPM calculator
+  calcCardLabel: "BPM calculator",
+  calcBeats: "Number of beats",
+  calcBeatsPh: "e.g. 16",
+  calcBeatsHint: "Count the beats you hear — sixteen or more gives a steady reading.",
+  calcSeconds: "Time in seconds",
+  calcSecondsPh: "e.g. 8",
+  calcSecondsHint: "Time the same stretch with a stopwatch, to the second.",
+  calcNotReady: "Enter beats and seconds",
+  calcCalculate: "Calculate BPM",
+  calcResultHint: "{beats} beats in {seconds} seconds",
+  calcErrZero: "The time must be greater than 0 seconds — time a stretch of the song with a stopwatch, even a short one.",
+  calcErrBeats: "Enter the beats you counted — at least a few beats, for a steady reading.",
+  calcTapPad: "Tap the beat instead",
+  calcTapCount: "{n} taps · {s} s",
+  calcTapStart: "Tap on each beat — the count starts with your first tap.",
+  calcCopy: "Copy result",
+  calcCopied: "Copied",
+  calcHandBack: "Ready to convert a tempo yourself? Enter your beats and seconds in the [calculator](#calculator) at the top of this page.",
+  // FAQ heading for pages whose approved copy carries a faq list but no
+  // section title of its own
+  faqHeading: "Questions",
+  pricingFaqTitle: "Pricing questions",
+  pricingHandBack: "Every tool works right now — [open BPM Finder](/) and drop a file in.",
 
   // Contact form
   contactName: "Your name",

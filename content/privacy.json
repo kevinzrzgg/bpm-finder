@@ -19,6 +19,11 @@
       "id": "requests",
       "title": "Questions or deletion requests",
       "body": "If you want something removed or have a question about this policy, write through the [contact form](/contact/). The [terms of use](/terms/) govern use of the site."
+    },
+    {
+      "id": "your-files",
+      "title": "Your Files",
+      "body": "Processing that runs on your device uploads no file. The site records only an anonymous summary of each job (such as its length, format and whether it succeeded), never a file's content or name."
     }
   ],
   "schema": {

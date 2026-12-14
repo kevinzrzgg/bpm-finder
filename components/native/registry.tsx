@@ -5,15 +5,19 @@ import type { Route, SiteConfig } from "../../lib/site-config";
 import type { PageContent } from "../../lib/content";
 
 import { HomePage } from "./HomePage";
-import { ComparePage } from "./ComparePage";
-import { GuidePage } from "./GuidePage";
-import { ContactPage } from "./ContactPage";
 import { AccountPage } from "./AccountPage";
+import { BpmCalculatorPage } from "./BpmCalculatorPage";
+import { ComparePage } from "./ComparePage";
+import { BpmKeyFinderPage } from "./BpmKeyFinderPage";
+import { ContactPage } from "./ContactPage";
 import { CookiePolicyPage } from "./CookiePolicyPage";
+import { CookiesPage } from "./CookiesPage";
+import { GuidePage } from "./GuidePage";
 import { PricingPage } from "./PricingPage";
-import { TapTempoPage } from "./TapTempoPage";
 import { PrivacyPage } from "./PrivacyPage";
 import { RefundPolicyPage } from "./RefundPolicyPage";
+import { SongKeyFinderPage } from "./SongKeyFinderPage";
+import { TapTempoPage } from "./TapTempoPage";
 import { TermsPage } from "./TermsPage";
 
 // AUTO-COMPOSED by the per-route native authoring pass — entries are
@@ -28,16 +32,19 @@ export type NativeRouteProps = {
 
 export const nativeRoutes: Record<string, ComponentType<NativeRouteProps>> = {
   "/": HomePage,
-  "/bpm-finder-vs-tunebat/": ComparePage,
-  "/bpm-key-finder/": GuidePage,
-  "/how-to-find-the-bpm-of-a-song/": GuidePage,
-  "/contact/": ContactPage,
   "/account/": AccountPage,
+  "/bpm-calculator/": BpmCalculatorPage,
+  "/bpm-finder-vs-tunebat/": ComparePage,
+  "/bpm-key-finder/": BpmKeyFinderPage,
+  "/contact/": ContactPage,
   "/cookie-policy/": CookiePolicyPage,
+  "/cookies/": CookiesPage,
+  "/how-to-find-the-bpm-of-a-song/": GuidePage,
   "/pricing/": PricingPage,
-  "/tap-tempo/": TapTempoPage,
   "/privacy/": PrivacyPage,
   "/refund-policy/": RefundPolicyPage,
+  "/song-key-finder/": SongKeyFinderPage,
+  "/tap-tempo/": TapTempoPage,
   "/terms/": TermsPage,
 };
 

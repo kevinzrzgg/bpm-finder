@@ -15,59 +15,56 @@
   --color-accent: var(--accent);
   --color-secondary: var(--secondary);
   --radius-default: var(--radius);
-  --font-sans: "Instrument Sans", system-ui, sans-serif;
+  --font-sans: "Familjen Grotesk", system-ui, sans-serif;
 }
 
-/* Tokens the theme maps but the recipe does not define. */
+/* Tokens the theme maps but the recipe does not define — the Amber Booth
+ * palette's own derived steps (warm black ground, amber accent, sage second). */
 :root {
-  --surface-alt: #14201a;
-  --text-muted: #b9c8c0;
-  --line: #2c3a33;
+  --surface-alt: #262117;
+  --text-muted: #b7ad9a;
+  --text-dim: #b7ad9a;
+  --line: #3a3426;
   /* Field edges (inputs, selects, the drop pad) sit at >=3:1 against every
    * surface they appear on; --line stays the quiet line for buttons and
    * chrome where contrast is not measured. */
-  --edge-strong: #6d837c;
-  --on-accent: #131a04;
-  --accent-soft: #2b3617;
-  --accent-line: #57662c;
+  --edge-strong: #8a7c5e;
+  --on-accent: #221401;
+  --accent-soft: #33250f;
+  --accent-line: #7a5a1d;
   --secondary-ink: var(--secondary);
   --accent-ink: var(--on-accent);
-  --secondary-soft: #1b2a24;
-  --secondary-line: #40584d;
-  --ok: #8fd6a2;
-  --ok-ink: #0e1512;
-  --ok-soft: #1b2f24;
-  --ok-line: #3c5c48;
-  --warn: #e3c878;
+  --secondary-soft: #22302a;
+  --secondary-line: #42544c;
+  --ok: #9dc7b2;
+  --ok-ink: #0f1713;
+  --ok-soft: #1d2a24;
+  --ok-line: #3c544a;
+  --warn: #d9a13b;
   --warn-ink: #1d1608;
-  --warn-soft: #332b18;
-  --warn-line: #6b5c33;
-  --bad: #e58a7a;
+  --warn-soft: #332713;
+  --warn-line: #6b5327;
+  --bad: #e08d7a;
   --bad-ink: #230f0a;
   --bad-soft: #38211c;
   --bad-line: #6e4038;
-  --type-display: clamp(34px, 4.2vw, 56px);
-  --type-title: clamp(24px, 2.6vw, 34px);
-  --type-heading: clamp(19px, 1.7vw, 23px);
-  --type-lead: 19px;
-  --radius-control: 8px;
+  /* The site's fixed five-step type ladder (13/17/24/32/64; 64 is the amber
+   * BPM readout's size only). No other size is allowed. */
+  --type-display: var(--fs-h2);
+  --type-title: var(--fs-h2);
+  --type-heading: var(--fs-h3);
+  --type-lead: var(--fs-body);
+  --radius-control: 10px;
+  /* Shared content edge and reading measure. --container caps every page's
+   * .container-site (owner: wide-screen layout, one content edge everywhere);
+   * --measure caps prose lines. */
+  --container: 1400px;
+  --measure: 66ch;
 }
 
-/* Self-hosted faces keep the recipe's family names; no third-party font host. */
-@font-face {
-  font-family: "Instrument Sans";
-  font-style: normal;
-  font-weight: 400 700;
-  font-display: swap;
-  src: url("/fonts/instrument-sans.woff2") format("woff2");
-}
-@font-face {
-  font-family: "Schibsted Grotesk";
-  font-style: normal;
-  font-weight: 400 900;
-  font-display: swap;
-  src: url("/fonts/schibsted-grotesk.woff2") format("woff2");
-}
+/* Familjen Grotesk and Unbounded come from the site's own fontLinks in the
+ * document head (Google-hosted, font-display: swap), so the recipe's family
+ * names resolve without a third request. No self-hosted face is declared. */
 
 /* ---- base ---- */
 html {
@@ -121,7 +118,7 @@ h3 {
   display: flex;
   align-items: center;
   gap: 10px;
-  font-family: "Schibsted Grotesk", sans-serif;
+  font-family: "Unbounded", sans-serif;
   font-weight: 700;
   font-size: 19px;
   color: var(--text);
@@ -448,7 +445,7 @@ a.account-upgrade:hover {
   font-size: 15px;
   font-weight: 600;
   color: var(--text-dim);
-  font-family: "Instrument Sans", sans-serif;
+  font-family: "Familjen Grotesk", sans-serif;
   margin: 0 0 8px;
 }
 .drop-pad {
@@ -485,14 +482,14 @@ a.account-upgrade:hover {
   display: none;
 }
 .drop-pad strong {
-  font-family: "Schibsted Grotesk", sans-serif;
+  font-family: "Unbounded", sans-serif;
   font-size: 20px;
 }
 .drop-pad small {
   color: var(--text-dim);
 }
 .drop-hint {
-  color: #8fa39a;
+  color: #a19a89;
   font-size: 14px;
   max-width: 52ch;
   margin: 2px auto 0;
@@ -576,7 +573,7 @@ a.account-upgrade:hover {
   display: none;
 }
 .readout .big {
-  font-family: "Schibsted Grotesk", sans-serif;
+  font-family: "Unbounded", sans-serif;
   font-weight: 600;
   font-size: 64px;
   line-height: 1;
@@ -616,7 +613,7 @@ a.account-upgrade:hover {
   display: none;
   position: absolute;
   inset: auto 26px 16px 26px;
-  color: #8fa39a;
+  color: #a19a89;
   font-size: 14px;
   text-align: center;
 }
@@ -626,6 +623,9 @@ a.account-upgrade:hover {
   gap: 6px 22px;
   align-items: start;
 }
+/* Key page (/song-key-finder/): the key box leads, the BPM box follows. */
+.key-variant .result-grid > div:nth-child(1){order:2}
+.key-value{font-family:"Unbounded",sans-serif;font-weight:600;font-size:32px;line-height:1.05;letter-spacing:-0.01em;color:var(--accent);margin:4px 0 2px}
 .lbl {
   font-size: 13px;
   color: var(--text-dim);
@@ -760,7 +760,7 @@ a.account-upgrade:hover {
   flex: 1;
 }
 .tap-out {
-  font-family: "Schibsted Grotesk", sans-serif;
+  font-family: "Unbounded", sans-serif;
   font-weight: 600;
   font-size: 22px;
   color: var(--accent);
@@ -774,7 +774,7 @@ a.account-upgrade:hover {
 .tap-side{display:flex;flex-direction:column;gap:4px;flex:2;min-width:200px}
 .tap-actions{display:flex;gap:18px;align-items:center;flex-wrap:wrap;flex-basis:100%}
 .engine-line {
-  color: #8fa39a;
+  color: #a19a89;
   font-size: 13px;
   margin-top: 6px;
   text-align: right;
@@ -799,7 +799,7 @@ a.account-upgrade:hover {
   font-size: 15px;
 }
 .data-table th {
-  font-family: "Schibsted Grotesk", sans-serif;
+  font-family: "Unbounded", sans-serif;
   font-size: 13px;
   font-weight: 600;
   color: var(--text-dim);
@@ -864,7 +864,7 @@ a.account-upgrade:hover {
   }
   .cmp-wrap .data-table td::before {
     content: attr(data-plan);
-    font-family: "Schibsted Grotesk", sans-serif;
+    font-family: "Unbounded", sans-serif;
     font-size: 13px;
     font-weight: 600;
     color: var(--text-dim);
@@ -957,7 +957,7 @@ a.account-upgrade:hover {
 }
 .steps li::before {
   content: counter(s);
-  font-family: "Schibsted Grotesk", sans-serif;
+  font-family: "Unbounded", sans-serif;
   font-weight: 600;
   color: var(--accent);
   min-width: 1.4em;
@@ -985,7 +985,7 @@ figcaption {
 }
 figcaption .credit {
   display: block;
-  color: #8fa39a;
+  color: #a19a89;
   font-size: 12px;
   margin-top: 2px;
 }
@@ -1018,6 +1018,25 @@ figcaption .credit {
   gap: 2px;
   margin-top: 8px;
 }
+/* faq as a definition list (/bpm-key-finder/): the question as dt in the same
+   face and weight the faq-list summaries use, the answer as a measure-limited dd. */
+.faq-dl {
+  margin: 0;
+  display: grid;
+  gap: 20px;
+}
+.faq-dl .faq-pair dt {
+  font-weight: 600;
+  font-family: "Unbounded", sans-serif;
+}
+.faq-dl .faq-pair dd {
+  margin: 6px 0 0;
+  color: var(--text-muted);
+}
+.faq-dl .faq-pair dd p {
+  margin: 0;
+  max-width: var(--measure);
+}
 .faq-item summary {
   cursor: pointer;
   list-style: none;
@@ -1027,14 +1046,14 @@ figcaption .credit {
   gap: 16px;
   min-height: 48px;
   font-weight: 600;
-  font-family: "Schibsted Grotesk", sans-serif;
+  font-family: "Unbounded", sans-serif;
 }
 .faq-item summary::-webkit-details-marker {
   display: none;
 }
 .faq-item summary::after {
   content: "+";
-  font-family: "Schibsted Grotesk", sans-serif;
+  font-family: "Unbounded", sans-serif;
   font-size: 22px;
   color: var(--accent);
   line-height: 1;
@@ -1151,7 +1170,7 @@ figcaption .credit {
 
 .steps strong {
   display: block;
-  font-family: "Schibsted Grotesk", sans-serif;
+  font-family: "Unbounded", sans-serif;
   font-weight: 600;
   font-size: 18px;
   margin-bottom: 4px;
@@ -1201,7 +1220,7 @@ figcaption .credit {
 .head-ctas{display:flex;gap:18px;align-items:center;margin-top:20px;flex-wrap:wrap}
 .section{margin-top:64px}
 .section h2{font-family:var(--font-display);font-size:26px;font-weight:700;color:var(--text);margin-bottom:12px;letter-spacing:-0.01em}
-.section-lede{color:#b9c8c0;font-size:16px;line-height:1.6;max-width:var(--measure);margin-bottom:6px}
+.section-lede{color:#b7ad9a;font-size:16px;line-height:1.6;max-width:var(--measure);margin-bottom:6px}
 .guide-split{display:grid;grid-template-columns:minmax(0,var(--measure)) minmax(260px,1fr);gap:40px;align-items:start}
 .guide-aside{display:grid;gap:16px;align-content:start}
 .guide-aside>div{background:var(--surface);border:1px solid var(--edge);border-radius:var(--radius);padding:18px 20px}
@@ -1212,83 +1231,42 @@ figcaption .credit {
 @media (max-width:960px){.page-head-row{grid-template-columns:1fr}.head-actions{justify-content:flex-start}}
 
 /* ————— Pricing ————— */
-.billing-toggle{display:inline-flex;background:var(--surface);border:1px solid var(--edge-strong);border-radius:999px;padding:4px;gap:4px}
-.billing-toggle button{appearance:none;border:0;background:transparent;color:#aebfb6;font:inherit;font-size:14px;font-weight:600;padding:8px 18px;min-height:36px;border-radius:999px;cursor:pointer}
-.billing-toggle button:hover{color:var(--text)}
-.billing-toggle button[aria-pressed="true"]{background:var(--accent);color:#141a10}
-.billing-toggle button:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
-.billing[data-billing="annual"] .only-monthly{display:none}
-.billing[data-billing="month"] .only-annual{display:none}
 .pricing-page{max-width:1400px}
-.plans-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;align-items:stretch;margin-top:24px}
-.plan-card{background:var(--surface);border:1px solid var(--edge);border-radius:var(--radius);padding:26px 26px 24px;display:flex;flex-direction:column;gap:12px}
-.plan-card.plan-featured{border:2px solid var(--accent)}
-.plan-card h3{font-family:var(--font-display);font-size:19px;font-weight:700;color:var(--text)}
-.plan-body{color:#b9c8c0;font-size:15px;line-height:1.55;margin:0}
-.plan-cta{margin-top:auto;padding-top:10px}
 .refund-line{margin:0;font-size:13px;line-height:1.55;color:var(--ink-soft,inherit)}
 .refund-line a{color:inherit}
 .refund-inline{display:inline-flex;flex-direction:column;gap:4px;align-items:flex-start}
 .weekly-results{margin:0;font-size:13px;line-height:1.55;color:var(--ink-soft,inherit)}
-.price{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap}
-.price .amount{font-family:var(--font-display);font-size:42px;font-weight:700;color:var(--text);letter-spacing:-0.02em;line-height:1.05}
-.price .per{color:#aebfb6;font-size:15px}
-.price-note{font-size:13.5px;color:#9fb2a8;margin:0}
-.save-badge{display:inline-block;background:rgba(217,242,77,.13);color:var(--accent);font-size:12.5px;font-weight:700;padding:3px 10px;border-radius:999px}
 .cmp-wrap{overflow-x:auto;border:1px solid var(--edge);border-radius:var(--radius);background:var(--surface)}
-.table-checked{font-size:13px;color:#9fb2a8;margin-top:10px}
-.photo-band{margin-top:30px;border-radius:var(--radius);overflow:hidden;border:1px solid var(--edge);background:var(--surface)}
-.photo-band img{width:100%;height:auto;display:block;aspect-ratio:21/9;object-fit:cover}
-.photo-band figcaption{font-size:13px;color:#9fb2a8;padding:10px 14px 12px}
-@media (max-width:960px){.plans-grid{grid-template-columns:1fr}}
+.table-checked{font-size:13px;color:var(--text-dim);margin-top:10px}
+.visually-hidden{position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
+
 
 /* ————— Contact ————— */
 .contact-grid{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:44px;align-items:start;margin-top:36px}
 .contact-form{display:flex;flex-direction:column;gap:16px;background:var(--surface);border:1px solid var(--edge);border-radius:var(--radius);padding:28px}
 .contact-form .field{display:flex;flex-direction:column;gap:6px}
 .contact-form label{font-size:14px;font-weight:600;color:var(--text)}
-.contact-form .hint{font-size:13px;color:#9fb2a8;margin:0}
+.contact-form .hint{font-size:13px;color:var(--text-muted);margin:0}
 .contact-form input,.contact-form textarea{width:100%}
 .contact-form input:focus-visible,.contact-form textarea:focus-visible{outline:2px solid var(--accent);outline-offset:1px}
-.status-line{min-height:1.5em;font-size:14px;color:#9fb2a8;margin:0}
-.status-line[data-state="ok"]{color:#8fd49a}
-.status-line[data-state="error"]{color:#f0b268}
+.status-line{min-height:1.5em;font-size:14px;color:var(--text-muted);margin:0}
+.status-line[data-state="ok"]{color:var(--ok)}
+.status-line[data-state="error"]{color:var(--bad)}
 .contact-aside section+section{margin-top:36px}
 .contact-aside h2{font-family:var(--font-display);font-size:20px;color:var(--text);margin-bottom:10px}
 .contact-aside h3{font-size:15px;font-weight:700;color:var(--text);margin-bottom:4px}
-.contact-aside p{color:#b9c8c0;font-size:15px;line-height:1.55;margin:0 0 10px}
+.contact-aside p{color:#b7ad9a;font-size:15px;line-height:1.55;margin:0 0 10px}
 @media (max-width:960px){.contact-grid{grid-template-columns:1fr}}
 
-/* /account/: the analyzer deck and the synced-library panel */
-.account-page .account-deck { margin-block: 24px 40px; }
-.account-page .account-deck .tool-analyzer { padding-inline: 0; border: 0; background: none; }
-.account-page .account-deck [data-capability] { max-width: none; }
-.account-section .account-panel, .account-grid { max-width: 1100px; }
-.account-page .account-card { max-width: none; }
-.account-page .account-card .btn, .account-actions .btn { min-height: 44px; margin-top: 8px; margin-right: 8px; }
-.account-page .account-card > p { margin-block: 0 8px; }
-.lib-table.data-table-wrap { overflow-x: auto; }
-.lib-table table { width: 100%; min-width: 720px; }
-.lib-table th:first-child, .lib-table td:first-child { width: 44px; }
-.lib-table td input[type=checkbox] { width: 20px; height: 20px; accent-color: var(--accent, #e8c547); }
-.lib-table .name-cell { max-width: 320px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-.lib-actions { display: flex; flex-wrap: wrap; gap: 8px 0; margin-top: 20px; }
-.lib-actions .btn, .lib-actions .btn-export { min-height: 44px; }
-.lib-confirm { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; margin-top: 16px; min-height: 48px; }
-.lib-confirm .btn { margin: 0; }
+/* /account/ pay-era deck and synced-library styles removed with the free-first plan. */
 
-.account-hero-row{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:40px;align-items:start;padding-top:44px}
-.account-hero .head-actions{justify-content:flex-start;margin-top:22px}
-.account-hero .lede{max-width:44ch}
-.tool-h2{font-family:var(--font-display);font-size:20px;font-weight:700;color:var(--text);margin:0 0 12px}
-.acct-section-grid{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:40px;align-items:start}
-.acct-panel{background:var(--surface);border:1px solid var(--edge);border-radius:var(--radius);padding:24px;display:flex;flex-direction:column;gap:14px}
+.tool-h2{font-family:var(--font-display);font-size:24px;font-weight:700;color:var(--text);margin:0 0 12px}
 .acct-panel h3{font-family:var(--font-display);font-size:16px;color:var(--text);margin:0}
 .acct-head{display:flex;gap:14px;align-items:center;flex-wrap:wrap}
 .plan-badge{display:inline-flex;align-items:center;gap:8px;align-self:flex-start;background:rgba(217,242,77,.12);color:var(--accent);border:1px solid rgba(217,242,77,.4);font-size:13px;font-weight:700;padding:6px 12px;border-radius:999px}
 .acct-email{color:#9fb2a8;font-size:13.5px}
 .acct-signedout{display:flex;flex-direction:column;gap:12px;align-items:flex-start}
-.acct-signedout p{color:#b9c8c0;font-size:15px;line-height:1.55;margin:0}
+.acct-signedout p{color:#b7ad9a;font-size:15px;line-height:1.55;margin:0}
 .acct-table-wrap{overflow-x:auto;border:1px solid var(--edge);border-radius:10px}
 .acct-actions{display:flex;gap:16px;align-items:center;flex-wrap:wrap}
 .acct-note{color:#9fb2a8;font-size:14px;margin:0}
@@ -1298,7 +1276,7 @@ figcaption .credit {
 .photo-panel{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:30px;align-items:center;margin-top:14px}
 .photo-panel img{width:100%;height:auto;display:block;border-radius:var(--radius);border:1px solid var(--edge)}
 .photo-panel figcaption{font-size:13px;color:#9fb2a8;margin-top:10px}
-.acct-prose p{color:#b9c8c0;font-size:15px;line-height:1.55;margin:0 0 10px}
+.acct-prose p{color:#b7ad9a;font-size:15px;line-height:1.55;margin:0 0 10px}
 .acct-prose h3{font-size:15px;font-weight:700;color:var(--text);margin-bottom:4px}
 @media (max-width:960px){.account-hero-row,.acct-section-grid,.photo-panel{grid-template-columns:1fr}}
 
@@ -1333,7 +1311,7 @@ button:not(:disabled){cursor:pointer}
 /* Turn 7 fixes: one spacing token for sections, one text measure, display h1 */
 .section { margin-top: 0; padding-block: var(--space-section); }
 .intro-band .cta-row { justify-content: flex-start; margin-top: 0; }
-.display-h1 { font-family: "Schibsted Grotesk", "Instrument Sans", sans-serif; font-size: var(--type-display); line-height: 1.1; letter-spacing: -0.01em; margin: 0 0 14px; }
+.display-h1 { font-family: "Unbounded", "Familjen Grotesk", sans-serif; font-size: var(--type-display); line-height: 1.1; letter-spacing: -0.01em; margin: 0 0 14px; }
 .privacy-line { color: var(--text-dim); font-size: 14px; margin: 0; }
 :where(.section, .intro-band) :where(p, li, .lede) { max-width: var(--measure); }
 :where(.section) :where(h2) { max-width: 36ch; }
@@ -1365,7 +1343,7 @@ button:not(:disabled){cursor:pointer}
 
 /* Stage head: the comp's display tagline above the frozen h1; the stage's
    cueing figure at the comp's measured size (a 325x54 strip) with a caption. */
-.display-line{font-family:"Schibsted Grotesk","Instrument Sans",sans-serif;font-weight:600;font-size:clamp(30px,3.1vw,44px);line-height:1.08;letter-spacing:-0.01em;text-wrap:balance;color:var(--text);margin:0 0 10px}
+.display-line{font-family:"Unbounded","Familjen Grotesk",sans-serif;font-weight:600;font-size:clamp(30px,3.1vw,44px);line-height:1.08;letter-spacing:-0.01em;text-wrap:balance;color:var(--text);margin:0 0 10px}
 .stage-head .display-h1{font-size:28px;line-height:1.28;font-weight:600;color:var(--text);margin:0}
 .stage-figure{margin:18px 0 0;max-width:325px}
 .stage-figure img{width:100%;height:54px;object-fit:cover;object-position:center 38%;border-radius:8px;display:block}

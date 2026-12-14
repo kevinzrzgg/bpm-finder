@@ -1,7 +1,5 @@
 "use client";
 import { track } from "../../../lib/analytics";
-import { RefundLine } from "../RefundNote";
-
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import type { ReactNode } from "react";
 import type { UiStrings } from "../../../lib/ui-strings";
@@ -131,7 +129,7 @@ export type AnalyzerResult = AnalysisResult;
 // library"); the home page passes none.
 export type AnalyzerResultActions = (a: { track: Track; result: AnalysisResult; bpm: number }) => ReactNode;
 
-export function BpmAnalyzer({ strings, heading, tapStrip, resultActions }: { strings: UiStrings; heading?: ReactNode; tapStrip?: ReactNode; resultActions?: AnalyzerResultActions }) {
+export function BpmAnalyzer({ strings, heading, tapStrip, resultActions, variant }: { strings: UiStrings; heading?: ReactNode; tapStrip?: ReactNode; resultActions?: AnalyzerResultActions; variant?: "key" }) {
   const [tracks, setTracksState] = useState<Track[]>([]);
   const tracksRef = useRef<Track[]>([]);
   const [selectedId, setSelectedId] = useState<string | null>(null);
@@ -468,7 +466,7 @@ export function BpmAnalyzer({ strings, heading, tapStrip, resultActions }: { str
       const x = (i / buckets) * w;
       const amp = Math.min(1, peaks[i]);
       const bh = Math.max(2, amp * (h - 10));
-      g.fillStyle = x <= headX ? "#d9f24d" : "rgba(147,198,180,0.5)";
+      g.fillStyle = x <= headX ? "#f2a71b" : "rgba(147,198,180,0.5)";
       g.fillRect(x, (h - bh) / 2, bw, bh);
     }
     const bpm = displayBpm(track);
@@ -484,7 +482,7 @@ export function BpmAnalyzer({ strings, heading, tapStrip, resultActions }: { str
         g.fillRect(bar ? x - 0.75 : x - 0.5, 0, bar ? 1.5 : 1, h);
       }
     }
-    g.fillStyle = "#f1f4ee";
+    g.fillStyle = "#efe9dc";
     g.fillRect(headX - 0.75, 0, 1.5, h);
   }, [current, playhead, displayBpm]);
 
@@ -832,7 +830,7 @@ export function BpmAnalyzer({ strings, heading, tapStrip, resultActions }: { str
   return (
     <div className="tool-card">
       <div
-        className="tool-analyzer"
+        className={variant === "key" ? "tool-analyzer key-variant" : "tool-analyzer"}
         data-capability="bpm-analyzer"
         data-operation="tool-spec"
         data-state={state}
@@ -1063,40 +1061,13 @@ export function BpmAnalyzer({ strings, heading, tapStrip, resultActions }: { str
                     <button type="button" className="link-quiet" onClick={exportBeatGrid}>
                       {strings.exportBeatGrid}
                     </button>
-                    {doneTracks.length > 1 ? (
-                      // The one upgrade prompt, shown with the result when a batch is too
-                      // big for the free lane. lib/shipsite-funnel.ts reads the marks and
-                      // reports paywall_shown here and cta_click when it is pressed.
-                      <>
-                      <a
-                        className="link-quiet"
-                        href="/api/pay/checkout?plan=pro&moment=result&offer=pro"
-                        data-shipsite-paywall
-                        data-shipsite-cta
-                        data-shipsite-checkout="pro"
-                        data-shipsite-moment="result"
-                        data-shipsite-offer="pro"
-                        onClick={(e) => e.currentTarget.setAttribute("aria-busy", "true")}
-                      >
-                        {strings.applyAllPro}
-                      </a>
-                      <RefundLine />
-                      </>
-                    ) : null}
                   </div>
                 </details>
               </div>
               </div>
                 <div>
                   <span className="lbl">{strings.lblKeyCamelot}</span>
-                  <div
-                    style={{
-                      fontFamily: '"Schibsted Grotesk",sans-serif',
-                      fontWeight: 600,
-                      fontSize: "30px",
-                      marginTop: 2,
-                    }}
-                  >
+                  <div className="key-value">
                     {r.key} · {r.camelot}
                   </div>
                   <div className="scores">

@@ -4,7 +4,6 @@ import type { SiteConfig } from "../../lib/site-config";
 import { uiStringsFor, type UiStrings } from "../../lib/ui-strings";
 import { CopyText } from "../copy/CopyText";
 import { SiteFooter, SiteHeader, TaskEventObserver } from "../site/SiteChrome";
-import { RecoveryOffer } from "./RecoveryOffer";
 import { BpmAnalyzer } from "./tools/BpmAnalyzer";
 import { TapTempo } from "./tools/TapTempo";
 
@@ -63,20 +62,20 @@ function BeatGridDiagram() {
       >
         {beats.map((b, i) =>
           b.k === 0 ? (
-            <rect key={i} x={b.x - 4} y={midY - 14} width={8} height={28} rx={3} fill="#d9f24d" />
+            <rect key={i} x={b.x - 4} y={midY - 14} width={8} height={28} rx={3} fill="#f2a71b" />
           ) : (
-            <rect key={i} x={b.x - 2.5} y={midY - 8} width={5} height={16} rx={2} fill="#93c6b4" />
+            <rect key={i} x={b.x - 2.5} y={midY - 8} width={5} height={16} rx={2} fill="#b7ad9a" />
           ),
         )}
         {downbeats.map((b, i) => (
-          <text key={i} x={b.x} y={midY + 40} textAnchor="middle" fill="#b9c8c0" fontSize="13" fontFamily="Instrument Sans, sans-serif">
+          <text key={i} x={b.x} y={midY + 40} textAnchor="middle" fill="#b7ad9a" fontSize="13" fontFamily="Familjen Grotesk, sans-serif">
             {`Bar ${i + 1}`}
           </text>
         ))}
-        <text x={x0} y={20} fill="#8fa39a" fontSize="13" fontFamily="Instrument Sans, sans-serif">
+        <text x={x0} y={20} fill="#b7ad9a" fontSize="13" fontFamily="Familjen Grotesk, sans-serif">
           0:00
         </text>
-        <text x={x1} y={20} textAnchor="end" fill="#8fa39a" fontSize="13" fontFamily="Instrument Sans, sans-serif">
+        <text x={x1} y={20} textAnchor="end" fill="#b7ad9a" fontSize="13" fontFamily="Familjen Grotesk, sans-serif">
           {`0:08 · 120 BPM · four beats per bar`}
         </text>
       </svg>
@@ -93,28 +92,28 @@ function ConfidenceMeter({ strings }: { strings: UiStrings }) {
   const clar = 94;
   const conf = Math.round(100 * (0.55 * Math.pow(dom / 100, 0.6) + 0.45 * (clar / 100)));
   const rows = [
-    { label: strings.meterDominance, weight: "55%", value: dom, fill: "#d9f24d", y: 46 },
-    { label: strings.meterClarity, weight: "45%", value: clar, fill: "#93c6b4", y: 108 },
+    { label: strings.meterDominance, weight: "55%", value: dom, fill: "#f2a71b", y: 46 },
+    { label: strings.meterClarity, weight: "45%", value: clar, fill: "#b7ad9a", y: 108 },
   ];
   return (
     <figure className="diagram">
       <svg viewBox="0 0 420 240" role="img" aria-label={strings.meterAria}>
         {rows.map((r) => (
           <g key={r.label}>
-            <text x={0} y={r.y - 8} fill="#f1f4ee" fontSize="17" fontFamily="Instrument Sans,sans-serif">
+            <text x={0} y={r.y - 8} fill="#efe9dc" fontSize="17" fontFamily="Familjen Grotesk,sans-serif">
               {r.label}
             </text>
-            <text x={420} y={r.y - 8} textAnchor="end" fill="#b9c8c0" fontSize="16" fontFamily="Instrument Sans,sans-serif">
+            <text x={420} y={r.y - 8} textAnchor="end" fill="#b7ad9a" fontSize="17" fontFamily="Familjen Grotesk,sans-serif">
               {`${r.value} · ${r.weight}`}
             </text>
-            <rect x={0} y={r.y} width={420} height={14} rx={7} fill="#1c2a24" />
+            <rect x={0} y={r.y} width={420} height={14} rx={7} fill="#1e1a12" />
             <rect x={0} y={r.y} width={(420 * r.value) / 100} height={14} rx={7} fill={r.fill} />
           </g>
         ))}
-        <text x={0} y={178} fill="#8fa39a" fontSize="16" fontFamily="Instrument Sans,sans-serif">
+        <text x={0} y={178} fill="#b7ad9a" fontSize="17" fontFamily="Familjen Grotesk,sans-serif">
           {strings.meterFormula}
         </text>
-        <text x={0} y={222} fill="#f1f4ee" fontSize="30" fontWeight="600" fontFamily="Schibsted Grotesk,sans-serif">
+        <text x={0} y={222} fill="#efe9dc" fontSize="32" fontWeight="600" fontFamily="Unbounded,sans-serif">
           {`${conf} / 100`}
         </text>
       </svg>
@@ -329,7 +328,6 @@ export function HomePage({ content, config }: { content: PageContent; config: Si
       <SiteHeader config={config} path="/" strings={strings} />
       <TaskEventObserver />
       <main id="main" className="home-main">
-        <RecoveryOffer strings={strings} path="/" />
         <section className="container-site stage" aria-label={strings.cardLabel}>
           <div className="stage-head">
             <p className="display-line">{strings.displayLine}</p>
