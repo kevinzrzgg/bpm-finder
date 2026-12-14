@@ -1,57 +1,51 @@
 {
   "title": "Contact BPM Finder",
-  "description": "Reach the BPM Finder team through the message form: report a wrong result, ask about Pro billing, or request deletion of your account data.",
+  "description": "Reach the owner of BPM Finder through the message form: a result that looks wrong, a feature idea, or a privacy request. Say what you put in and what you expected.",
   "h1": "Contact BPM Finder",
-  "heroText": "Write to us through the form below. It goes straight to the person who runs the site.",
-  "ctas": [
-    {
-      "label": "See Pro plans",
-      "href": "/pricing/",
-      "primary": false
-    }
-  ],
+  "heroText": "Use the message form below. Every message goes straight to the owner of the site, and most get an answer within a few days.",
+  "ctas": [],
   "sections": [
     {
       "id": "what-to-write",
       "title": "What to write about",
-      "body": "Anything about the site or your plan is welcome. The common reasons people write:",
+      "body": "Three kinds of message are useful here.",
       "items": [
         {
           "title": "A result that looks wrong",
-          "body": "Tell us the track, the BPM or key the tool gave you, and the value you expected. If you can, name the source you compared against."
+          "body": "Tell us the track, the BPM or key the tool reported, and what you expected it to be. That input-and-expected pair is what makes the report fixable."
         },
         {
-          "title": "Pro billing and refunds",
-          "body": "Include the email on your account and what you were charged. Refund terms are on our refund policy page."
+          "title": "A missing feature or an idea",
+          "body": "Say what you were trying to do and where you got stuck. Requests that name the job get taken seriously."
         },
         {
-          "title": "A missing feature",
-          "body": "Say what you tried to do and where you got stuck. The clearest requests shape what gets built next."
-        },
-        {
-          "title": "Privacy or deletion",
-          "body": "Ask us to delete your account and synced library. Include the account email so we act on the right record."
+          "title": "A privacy or deletion request",
+          "body": "Describe what you want removed or clarified. Because audio analysis runs on your device, there is normally no file of yours to delete."
         }
       ]
     },
     {
-      "id": "what-we-cannot-help",
-      "title": "What we cannot help with",
-      "body": "We cannot identify songs from a recording, settle copyright disputes, or provide licensed copies of music. We also cannot debug third-party DJ software; for its own tempo or key reading, its maker's support is the right place."
-    },
-    {
-      "id": "response-time",
-      "title": "When to expect an answer",
-      "body": "The form is read by the site's owner, usually within a couple of business days. One message per topic keeps answers fast."
+      "id": "limits",
+      "title": "What this site cannot help with",
+      "body": "We cannot help recover audio you lost, identify songs from a melody, or give DJ software support beyond the tools on this site. Privacy details live on the [privacy page](/privacy/), and the rules of using the site on the [terms page](/terms/)."
     }
   ],
   "schema": {
     "@context": "https://schema.org",
-    "@type": "WebPage",
-    "name": "Contact BPM Finder",
-    "publisher": {
-      "@type": "Organization",
-      "name": "BPM Finder"
-    }
+    "@graph": [
+      {
+        "@type": "Article",
+        "headline": "Contact BPM Finder",
+        "author": {
+          "@type": "Organization",
+          "name": "BPM Finder"
+        },
+        "publisher": {
+          "@type": "Organization",
+          "name": "BPM Finder"
+        },
+        "url": "https://bpmfindertool.com/contact/"
+      }
+    ]
   }
 }

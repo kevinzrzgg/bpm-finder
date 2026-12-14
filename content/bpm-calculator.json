@@ -1,0 +1,85 @@
+{
+  "title": "BPM Calculator — Turn Beats and Time into BPM",
+  "description": "A free BPM calculator that turns a beat count and the time it takes into a tempo in BPM. Tap the beat instead of counting. Runs in your browser.",
+  "h1": "BPM Calculator",
+  "heroText": "This bpm calculator turns two numbers into a tempo: count the beats in a part of a song, time how long that part runs, and get the beats per minute right away. No audio file needed, nothing to install, and the whole calculation runs in your browser.",
+  "ctas": [
+    {
+      "label": "Calculate a tempo now",
+      "href": "/bpm-calculator/",
+      "primary": true
+    },
+    {
+      "label": "Tap the tempo instead",
+      "href": "/tap-tempo/",
+      "primary": false
+    }
+  ],
+  "sections": [
+    {
+      "id": "how-it-works",
+      "title": "How the conversion works",
+      "body": "The formula is simple: divide the beats by the seconds, then multiply by 60.",
+      "steps": [
+        {
+          "title": "Count the beats",
+          "body": "Pick a clear, steady part of the song and count each beat you hear. Sixteen or thirty-two beats is enough for a reliable answer; the longer the count, the steadier the result."
+        },
+        {
+          "title": "Time that stretch",
+          "body": "Start a stopwatch on the first beat and stop it exactly on the last one. Round to the nearest second or half second — small timing errors move the final number by only a beat or two per minute."
+        },
+        {
+          "title": "Read your BPM",
+          "body": "Enter the beats and the time, and the page shows the tempo in BPM. If the number looks odd, double the count or halve it: counting every second beat instead of every one gives the same tempo at a different scale."
+        }
+      ]
+    },
+    {
+      "id": "worked-example",
+      "title": "A worked example",
+      "body": "Say you count 32 beats and the stopwatch reads 16 seconds. That is 2 beats per second, so 120 BPM. Count 30 beats in 45 seconds instead and you get 40 BPM — the same song at half the pulse, because you counted every other beat. The page shows the number you measured; doubling or halving is your judgment call, guided by which value fits the groove."
+    },
+    {
+      "id": "when-to-use",
+      "title": "When this beats an automatic finder",
+      "body": "An automatic tool like the [BPM and key finder](/bpm-key-finder/) on this site analyzes a whole audio file and works fast. Counting by hand wins in three cases: the song is very slow or rubato, the file is a live recording where the machine hesitates, or you already know the section you care about. If you would rather tap than count, the [tap tempo page](/tap-tempo/) does the timing for you."
+    },
+    {
+      "id": "next-steps",
+      "title": "From tempo to the rest of the track",
+      "body": "Tempo is one of the two numbers DJs and producers match first. For the other one, the [guide to finding a song's BPM](/how-to-find-the-bpm-of-a-song/) walks through five ways to measure a tempo, including this one."
+    }
+  ],
+  "faq": [
+    {
+      "question": "Do I need to upload an audio file?",
+      "answer": "No. The calculator works from two numbers you type in, so there is no file to upload and no processing to wait for. It runs entirely on the page."
+    },
+    {
+      "question": "Can I tap the beat instead of counting?",
+      "answer": "Yes. If counting feels awkward, open the tap tempo tool and press a key in time with the music; it averages your taps into a tempo in BPM for you."
+    },
+    {
+      "question": "What if my result is exactly half or double the number I expected?",
+      "answer": "You probably counted every second beat, or every subdivision. The true tempo is the one that matches how you would nod your head to the track; double or halve your measured number accordingly."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "SoftwareApplication",
+        "name": "BPM Calculator",
+        "applicationCategory": "MusicApplication",
+        "operatingSystem": "Web",
+        "url": "https://bpmfindertool.com/bpm-calculator/",
+        "offers": {
+          "@type": "Offer",
+          "price": "0",
+          "priceCurrency": "USD"
+        }
+      }
+    ]
+  }
+}

@@ -1,49 +1,51 @@
 {
-  "title": "Refund & Cancellation Policy – BPM Finder",
-  "description": "How to cancel BPM Finder Pro and when a refund is granted: cancel anytime to stop the next charge, and request a refund within 14 days.",
-  "h1": "Refund & Cancellation Policy",
-  "heroText": "This is how cancelling works, and what to do if Pro is not right for you.",
+  "title": "Refund Policy — BPM Finder",
+  "description": "BPM Finder has no paid plans and takes no payments, so there is nothing to refund. What to do if you were charged by a third party in error.",
+  "h1": "Refund Policy",
+  "heroText": "BPM Finder is free and takes no payments. There is no subscription, no one-off purchase and no checkout on this site, so there is nothing we can charge you for or refund.",
   "ctas": [
     {
-      "label": "See Pro pricing",
-      "href": "/pricing/",
-      "primary": true
-    },
-    {
-      "label": "Request a refund",
+      "label": "Message us through the contact page",
       "href": "/contact/",
-      "primary": false
+      "primary": true
     }
   ],
   "sections": [
     {
-      "id": "cancelling",
-      "title": "Cancelling a subscription",
-      "body": "You can cancel Pro at any time from your account page. Cancelling stops the next charge immediately; the plan stays active until the period you already paid for ends. No phone call or email is needed."
+      "id": "no-charges",
+      "title": "No charges, no refunds",
+      "body": "You cannot pay for anything here, so no refund process applies to this site. The tools are free and always will be shown that way.",
+      "items": [
+        {
+          "title": "If you see a charge you did not expect",
+          "body": "Check your statement for the merchant's name. It is likely another service with a similar name. If you still believe a charge relates to bpmfindertool.com, write to us through the contact form with the amount, date and merchant name, and we will help you identify it."
+        }
+      ]
     },
     {
-      "id": "refunds",
-      "title": "When we refund",
-      "body": "If you are charged and Pro does not work for you, write to us through the contact form within 14 days of the charge and we will refund it. Tell us the email on the account and what went wrong, so we can fix the cause as well."
-    },
-    {
-      "id": "lifetime",
-      "title": "The lifetime license",
-      "body": "Pro Lifetime is a one-time payment of $99 with no renewals to cancel. If it does not work for you within 14 days of purchase, the same refund request through the contact form applies."
-    },
-    {
-      "id": "chargebacks",
-      "title": "Before a chargeback",
-      "body": "A card chargeback on a refundable purchase costs both of us time. Write to us first: refund requests through the form are usually settled within a few business days."
+      "id": "if-paid-features-launch",
+      "title": "If paid features ever launch",
+      "body": "This page would be rewritten before any payment is taken, and its refund terms would be stated here, clearly and in advance. Until then, treat this page as the current answer: nothing here costs money.",
+      "items": [
+        {
+          "title": "Third-party purchases",
+          "body": "Purchases you make on other sites or app stores are governed by their own refund policies, not ours."
+        }
+      ]
     }
   ],
   "schema": {
     "@context": "https://schema.org",
-    "@type": "WebPage",
-    "name": "Refund & Cancellation Policy",
-    "publisher": {
-      "@type": "Organization",
-      "name": "BPM Finder"
-    }
+    "@graph": [
+      {
+        "@type": "WebPage",
+        "name": "Refund Policy",
+        "url": "https://bpmfindertool.com/refund-policy/",
+        "publisher": {
+          "@type": "Organization",
+          "name": "BPM Finder"
+        }
+      }
+    ]
   }
 }

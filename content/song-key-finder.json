@@ -1,0 +1,464 @@
+{
+  "title": "Song Key Finder — Free Key & Camelot Detector | BPM Finder",
+  "description": "Find the song key and Camelot code of any audio file, free and offline in your browser. Harmonic mixing made simple: no upload, no sign-up, a reading in seconds.",
+  "h1": "Song Key Finder",
+  "heroText": "Drop an audio file on this page and you get its song key — the musical key it centres on — as a note name plus its Camelot code, the two-letter shorthand DJs use to pick compatible tracks. The analysis runs on your device, so the file is never uploaded. For tempo too, use the [full BPM & Key Finder](/bpm-key-finder/).",
+  "ctas": [
+    {
+      "label": "Analyse a file's key and tempo",
+      "href": "/bpm-key-finder/",
+      "primary": true
+    },
+    {
+      "label": "See how it compares with Tunebat",
+      "href": "/bpm-finder-vs-tunebat/",
+      "primary": false
+    }
+  ],
+  "sections": [
+    {
+      "id": "how-it-works",
+      "title": "How the key reading works",
+      "body": "The tool listens to the pitches in your file and works out which note the music resolves to — that note, major or minor, is the song key. It reports the key in two forms at once: the note name musicians read and the Camelot code DJ software sorts by.",
+      "steps": [
+        {
+          "title": "Drop your file",
+          "body": "Drag an audio file onto the page, or pick one from your folder. The analysis starts immediately and stays on your device."
+        },
+        {
+          "title": "Read the key",
+          "body": "You get a note name such as C minor and its Camelot code, 5A, side by side — no music theory needed to use either one."
+        },
+        {
+          "title": "Pick the next track",
+          "body": "Look up the code in the chart below and you know at a glance which tracks in your library will sit well against it."
+        }
+      ]
+    },
+    {
+      "id": "camelot-chart",
+      "title": "Camelot chart: every code and what mixes with it",
+      "body": "The Camelot wheel gives each musical key a number from 1 to 12 and a letter — A for minor, B for major. Read your code in the table, then follow the adjacent codes to the tracks that will sound settled against it.",
+      "table": {
+        "caption": "Camelot codes for all 24 major and minor keys, with the codes that mix harmonically",
+        "columns": [
+          "Camelot code",
+          "Musical key",
+          "Mixes with"
+        ],
+        "rows": [
+          {
+            "cells": [
+              "1A",
+              "A-flat minor",
+              "12A, 1A, 2A, 1B"
+            ],
+            "status": "working",
+            "recordKey": "camelot-1a",
+            "evidenceRefs": [
+              "ev_051"
+            ],
+            "observedAt": "2026-12-14"
+          },
+          {
+            "cells": [
+              "1B",
+              "A-flat major",
+              "12B, 1B, 2B, 1A"
+            ],
+            "status": "working",
+            "recordKey": "camelot-1b",
+            "evidenceRefs": [
+              "ev_051"
+            ],
+            "observedAt": "2026-12-14"
+          },
+          {
+            "cells": [
+              "2A",
+              "E-flat minor",
+              "1A, 2A, 3A, 2B"
+            ],
+            "status": "working",
+            "recordKey": "camelot-2a",
+            "evidenceRefs": [
+              "ev_051"
+            ],
+            "observedAt": "2026-12-14"
+          },
+          {
+            "cells": [
+              "2B",
+              "E-flat major",
+              "1B, 2B, 3B, 2A"
+            ],
+            "status": "working",
+            "recordKey": "camelot-2b",
+            "evidenceRefs": [
+              "ev_051"
+            ],
+            "observedAt": "2026-12-14"
+          },
+          {
+            "cells": [
+              "3A",
+              "B-flat minor",
+              "2A, 3A, 4A, 3B"
+            ],
+            "status": "working",
+            "recordKey": "camelot-3a",
+            "evidenceRefs": [
+              "ev_051"
+            ],
+            "observedAt": "2026-12-14"
+          },
+          {
+            "cells": [
+              "3B",
+              "B-flat major",
+              "2B, 3B, 4B, 3A"
+            ],
+            "status": "working",
+            "recordKey": "camelot-3b",
+            "evidenceRefs": [
+              "ev_051"
+            ],
+            "observedAt": "2026-12-14"
+          },
+          {
+            "cells": [
+              "4A",
+              "F minor",
+              "3A, 4A, 5A, 4B"
+            ],
+            "status": "working",
+            "recordKey": "camelot-4a",
+            "evidenceRefs": [
+              "ev_051"
+            ],
+            "observedAt": "2026-12-14"
+          },
+          {
+            "cells": [
+              "4B",
+              "F major",
+              "3B, 4B, 5B, 4A"
+            ],
+            "status": "working",
+            "recordKey": "camelot-4b",
+            "evidenceRefs": [
+              "ev_051"
+            ],
+            "observedAt": "2026-12-14"
+          },
+          {
+            "cells": [
+              "5A",
+              "C minor",
+              "4A, 5A, 6A, 5B"
+            ],
+            "status": "working",
+            "recordKey": "camelot-5a",
+            "evidenceRefs": [
+              "ev_051"
+            ],
+            "observedAt": "2026-12-14"
+          },
+          {
+            "cells": [
+              "5B",
+              "C major",
+              "4B, 5B, 6B, 5A"
+            ],
+            "status": "working",
+            "recordKey": "camelot-5b",
+            "evidenceRefs": [
+              "ev_051"
+            ],
+            "observedAt": "2026-12-14"
+          },
+          {
+            "cells": [
+              "6A",
+              "G minor",
+              "5A, 6A, 7A, 6B"
+            ],
+            "status": "working",
+            "recordKey": "camelot-6a",
+            "evidenceRefs": [
+              "ev_051"
+            ],
+            "observedAt": "2026-12-14"
+          },
+          {
+            "cells": [
+              "6B",
+              "G major",
+              "5B, 6B, 7B, 6A"
+            ],
+            "status": "working",
+            "recordKey": "camelot-6b",
+            "evidenceRefs": [
+              "ev_051"
+            ],
+            "observedAt": "2026-12-14"
+          },
+          {
+            "cells": [
+              "7A",
+              "D minor",
+              "6A, 7A, 8A, 7B"
+            ],
+            "status": "working",
+            "recordKey": "camelot-7a",
+            "evidenceRefs": [
+              "ev_051"
+            ],
+            "observedAt": "2026-12-14"
+          },
+          {
+            "cells": [
+              "7B",
+              "D major",
+              "6B, 7B, 8B, 7A"
+            ],
+            "status": "working",
+            "recordKey": "camelot-7b",
+            "evidenceRefs": [
+              "ev_051"
+            ],
+            "observedAt": "2026-12-14"
+          },
+          {
+            "cells": [
+              "8A",
+              "A minor",
+              "7A, 8A, 9A, 8B"
+            ],
+            "status": "working",
+            "recordKey": "camelot-8a",
+            "evidenceRefs": [
+              "ev_051"
+            ],
+            "observedAt": "2026-12-14"
+          },
+          {
+            "cells": [
+              "8B",
+              "A major",
+              "7B, 8B, 9B, 8A"
+            ],
+            "status": "working",
+            "recordKey": "camelot-8b",
+            "evidenceRefs": [
+              "ev_051"
+            ],
+            "observedAt": "2026-12-14"
+          },
+          {
+            "cells": [
+              "9A",
+              "E minor",
+              "8A, 9A, 10A, 9B"
+            ],
+            "status": "working",
+            "recordKey": "camelot-9a",
+            "evidenceRefs": [
+              "ev_051"
+            ],
+            "observedAt": "2026-12-14"
+          },
+          {
+            "cells": [
+              "9B",
+              "E major",
+              "8B, 9B, 10B, 9A"
+            ],
+            "status": "working",
+            "recordKey": "camelot-9b",
+            "evidenceRefs": [
+              "ev_051"
+            ],
+            "observedAt": "2026-12-14"
+          },
+          {
+            "cells": [
+              "10A",
+              "B minor",
+              "9A, 10A, 11A, 10B"
+            ],
+            "status": "working",
+            "recordKey": "camelot-10a",
+            "evidenceRefs": [
+              "ev_051"
+            ],
+            "observedAt": "2026-12-14"
+          },
+          {
+            "cells": [
+              "10B",
+              "B major",
+              "9B, 10B, 11B, 10A"
+            ],
+            "status": "working",
+            "recordKey": "camelot-10b",
+            "evidenceRefs": [
+              "ev_051"
+            ],
+            "observedAt": "2026-12-14"
+          },
+          {
+            "cells": [
+              "11A",
+              "F-sharp minor",
+              "10A, 11A, 12A, 11B"
+            ],
+            "status": "working",
+            "recordKey": "camelot-11a",
+            "evidenceRefs": [
+              "ev_051"
+            ],
+            "observedAt": "2026-12-14"
+          },
+          {
+            "cells": [
+              "11B",
+              "F-sharp major",
+              "10B, 11B, 12B, 11A"
+            ],
+            "status": "working",
+            "recordKey": "camelot-11b",
+            "evidenceRefs": [
+              "ev_051"
+            ],
+            "observedAt": "2026-12-14"
+          },
+          {
+            "cells": [
+              "12A",
+              "D-flat minor",
+              "11A, 12A, 1A, 12B"
+            ],
+            "status": "working",
+            "recordKey": "camelot-12a",
+            "evidenceRefs": [
+              "ev_051"
+            ],
+            "observedAt": "2026-12-14"
+          },
+          {
+            "cells": [
+              "12B",
+              "D-flat major",
+              "11B, 12B, 1B, 12A"
+            ],
+            "status": "working",
+            "recordKey": "camelot-12b",
+            "evidenceRefs": [
+              "ev_051"
+            ],
+            "observedAt": "2026-12-14"
+          }
+        ],
+        "lastCheckedAt": "2026-12-14"
+      }
+    },
+    {
+      "id": "harmonic-mixing",
+      "title": "Harmonic mixing without the theory",
+      "body": "Harmonic mixing means choosing the next track whose key will not clash with the one playing. The Camelot system turns that into counting: as [Mixed In Key](https://mixedinkey.com/harmonic-mixing-guide/), the publisher of the system, explains in its guide, a track at 5A mixes smoothly into 4A or 6A, into 5B (the same number, the major key), and back into 5A itself.",
+      "items": [
+        {
+          "title": "Same letter, one number apart",
+          "body": "5A into 6A raises the key one step up the wheel and stays settled. This is the safest move in a long set."
+        },
+        {
+          "title": "Same number, letter swapped",
+          "body": "5A into 5B keeps the same root note and switches minor to major — a lift in mood without a clash."
+        },
+        {
+          "title": "Watch the tempo too",
+          "body": "Keys that match still clash if the beats drift. Check each track's BPM with the [tap tempo](/tap-tempo/) page and beatmatch before you drop the second track in."
+        }
+      ]
+    },
+    {
+      "id": "privacy-note",
+      "title": "Your library stays on your machine",
+      "body": "The key detection runs entirely in the browser on your device. No copy of the file reaches a server, so analysing unreleased music or licensed stems leaks nothing. If a reading looks off, tell us what you got on the [contact page](/contact/) and include the file's name and the key you expected."
+    },
+    {
+      "id": "faq",
+      "title": "Song key questions",
+      "body": "The questions this page's readers ask most, answered plainly."
+    }
+  ],
+  "faq": [
+    {
+      "question": "Is the Camelot code the same as the musical key?",
+      "answer": "They are two ways of naming the same reading. The musical key says the note and mode, such as C minor; the Camelot code says the same thing as 5A, a number and letter designed so adjacent codes are compatible keys. Every code in the chart above maps to exactly one key, so a DJ who reads only codes and a pianist who reads only note names get the same answer from one analysis."
+    },
+    {
+      "question": "Does my audio file leave my computer?",
+      "answer": "No. The key and Camelot detection runs on your device inside the browser, and nothing is uploaded to a server. That means you can analyse unreleased tracks, client stems or purchased sample packs without sending a byte anywhere, and it works without an account."
+    },
+    {
+      "question": "What does the tool give me besides the key?",
+      "answer": "This page reports the song key and its Camelot code. The same engine on the BPM & Key Finder page also returns each file's tempo, including half-time and double-time candidates with a confidence score, and a metronome click you can play the file over to check the tempo by ear."
+    },
+    {
+      "question": "Do I need to know music theory to use this?",
+      "answer": "No. You only need the code or note name the tool shows. The chart above lists what each code mixes with, so you can build a harmonically compatible set without knowing what a scale is; if you want to learn, the how-to guide on finding a song's BPM covers the tempo side step by step."
+    },
+    {
+      "question": "Why does my track show a key I did not expect?",
+      "answer": "Key detection infers the centre the music resolves to, and some songs borrow chords, modulate or avoid a clear resolution, so two tools can disagree on them. Read the note name against how the track ends; if it still looks wrong, send the file name and the key you expected through the contact form and we will look at it."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "SoftwareApplication",
+        "name": "Song Key Finder — BPM Finder",
+        "applicationCategory": "MultimediaApplication",
+        "operatingSystem": "Web browser",
+        "offers": {
+          "@type": "Offer",
+          "price": "0",
+          "priceCurrency": "USD"
+        },
+        "url": "https://bpmfindertool.com/song-key-finder/",
+        "publisher": {
+          "@type": "Organization",
+          "name": "BPM Finder"
+        }
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "Is the Camelot code the same as the musical key?"
+          },
+          {
+            "@type": "Question",
+            "name": "Does my audio file leave my computer?"
+          },
+          {
+            "@type": "Question",
+            "name": "What does the tool give me besides the key?"
+          },
+          {
+            "@type": "Question",
+            "name": "Do I need to know music theory to use this?"
+          },
+          {
+            "@type": "Question",
+            "name": "Why does my track show a key I did not expect?"
+          }
+        ]
+      }
+    ]
+  }
+}

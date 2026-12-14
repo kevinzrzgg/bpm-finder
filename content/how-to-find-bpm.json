@@ -1,0 +1,92 @@
+{
+  "title": "How to Find the BPM of a Song (5 Ways) — BPM Finder",
+  "description": "Five ways to find a song's BPM: an automatic finder, tap tempo, a beat counter, the beats-and-time formula and a metronome check — with when each one wins.",
+  "h1": "How to Find the BPM of a Song",
+  "heroText": "There are five reliable ways to find the BPM of a song, and each one wins in a different situation. This guide walks through all five with worked examples, so you can pick the fastest one for your track and check the answer before you trust it.",
+  "ctas": [
+    {
+      "label": "Find a song's BPM now",
+      "href": "/",
+      "primary": true
+    }
+  ],
+  "sections": [
+    {
+      "id": "way-automatic",
+      "title": "1. Let a tool detect it",
+      "body": "Fastest for ordinary studio tracks. Drop the file into the [BPM and key finder](/bpm-key-finder/) and it returns the tempo in a few seconds, with candidates for half and double speed and a confidence score. This is the way to start when you have the audio file at hand and the track has a steady beat."
+    },
+    {
+      "id": "way-tap-tempo",
+      "title": "2. Tap the tempo",
+      "body": "Open the [tap tempo tool](/tap-tempo/) and press a key in time with the beat. A dozen steady taps average out into a tempo. This wins when you are listening on speakers or through a system you cannot upload from, and when the song is a live recording where automatic detection wavers.",
+      "steps": [
+        {
+          "title": "Feel the pulse first",
+          "body": "Hum or nod to the beat before you tap. Tapping the wrong subdivision gives a clean-looking but doubled or halved number."
+        },
+        {
+          "title": "Tap at least ten beats",
+          "body": "The average settles as you go; two or three taps mean nothing, ten to twenty give a stable reading."
+        },
+        {
+          "title": "Reset and repeat",
+          "body": "If the number looks doubtful, reset and tap the same passage again. Two runs that agree are a solid answer."
+        }
+      ]
+    },
+    {
+      "id": "way-counter",
+      "title": "3. Count beats against a stopwatch",
+      "body": "The classic bpm counter method needs nothing but a clock. Count the beats you hear for exactly 30 seconds, then double the count. A song where you count 60 beats in half a minute is 120 BPM. For a quicker rough check, count 15 seconds and multiply by four; for slow songs, count the full minute and read the number directly."
+    },
+    {
+      "id": "way-formula",
+      "title": "4. Convert beats and time into BPM",
+      "body": "When you already know how many beats passed and how long they took, the conversion is one division: beats ÷ seconds × 60. The [BPM calculator](/bpm-calculator/) does that arithmetic for you — 32 beats in 16 seconds comes out at 120 BPM. This is the way to use when you have timing data already, for example from editing software or a transcription."
+    },
+    {
+      "id": "way-metronome",
+      "title": "5. Check against a metronome",
+      "body": "The way to verify every other method. Set a metronome near your guess and adjust until the clicks land exactly on the beats. If they keep sliding apart, your guess is off; if the song fits at 80 and 160, you have found the half/double pair and you choose by feel. The finder on this site has a click-along metronome built in, so checking costs nothing extra."
+    },
+    {
+      "id": "choosing",
+      "title": "Which way should you use?",
+      "body": "Steady studio track with a file on disk: the automatic finder, done in seconds. No file, or a wobbly live recording: tap tempo. Practising your ear or away from your keyboard: count against a stopwatch. Timing data in hand: the beats-and-time conversion. And whatever the first method said, a ten-second metronome check settles it before you build a mix on the number."
+    }
+  ],
+  "faq": [
+    {
+      "question": "What does BPM actually measure?",
+      "answer": "Beats per minute: how many steady pulses the music carries in one minute. Dance music sits roughly between 120 and 130, hip-hop between 70 and 100, drum and bass around 170–180."
+    },
+    {
+      "question": "Why do two tools give different BPMs for the same song?",
+      "answer": "Usually they picked different sides of the half/double pair: 128 and 64 describe the same pulse at different scales. Compare against the beat you would nod to and keep that one."
+    },
+    {
+      "question": "Which method is most accurate?",
+      "answer": "For a steady studio recording, automatic detection verified by a metronome click. For live or rubato music, human tapping over a longer passage, because the tempo genuinely moves."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Article",
+        "headline": "How to Find the BPM of a Song (5 Ways)",
+        "author": {
+          "@type": "Organization",
+          "name": "BPM Finder"
+        },
+        "publisher": {
+          "@type": "Organization",
+          "name": "BPM Finder"
+        },
+        "url": "https://bpmfindertool.com/how-to-find-the-bpm-of-a-song/",
+        "mainEntityOfPage": "https://bpmfindertool.com/how-to-find-the-bpm-of-a-song/"
+      }
+    ]
+  }
+}

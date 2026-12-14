@@ -1,54 +1,42 @@
 {
-  "title": "Privacy Policy – BPM Finder",
-  "description": "How BPM Finder handles your audio and data: analysis runs in your browser, files are never uploaded, and the free tools need no account.",
+  "title": "Privacy Policy — BPM Finder",
+  "description": "How BPM Finder handles your data: audio analysis runs on your device, nothing is uploaded, no accounts are kept, and requests go through the contact form.",
   "h1": "Privacy Policy",
-  "heroText": "This page explains what BPM Finder collects, what it stores, and what it never touches.",
-  "ctas": [
-    {
-      "label": "Back to the tool",
-      "href": "/",
-      "primary": true
-    }
-  ],
+  "heroText": "BPM Finder works without taking anything from you. The audio tools analyze files on your device, so nothing is uploaded, no account is required, and the site does not sell data.",
+  "ctas": [],
   "sections": [
     {
-      "id": "how-analysis-works",
-      "title": "Your audio stays with you",
-      "body": "When you drop a track into BPM Finder, the analysis runs entirely in your browser. Your mp3 and wav files are never uploaded to us or to anyone else, so we never receive a copy of your music."
+      "id": "what-stays-local",
+      "title": "What stays on your device",
+      "body": "When you drop an audio file into a tool, the analysis runs in your browser. Your file is not transmitted to this site or to anyone else, and no copy is kept. The tap tempo and calculator work on numbers you enter, so there is nothing to transmit at all."
     },
     {
-      "id": "your-files",
-      "title": "Your Files",
-      "body": "Processing that runs on your device uploads no file. The site counts page visits only, as most websites do; nothing about your file, its name, its length or its readings is ever sent."
+      "id": "what-is-collected",
+      "title": "What the site collects",
+      "body": "Standard, anonymous technical records a website needs to serve pages — such as the browser type and the pages requested — may be logged. The site uses no advertising trackers and does not build profiles. The cookie policy page describes any cookies in use."
     },
     {
-      "id": "what-we-store",
-      "title": "What we store",
-      "body": "The free tools keep your settings in your browser's local storage, on your device. We keep no library of your tracks, no listening history and no analysis results on our servers."
-    },
-    {
-      "id": "pro-accounts",
-      "title": "Pro accounts",
-      "body": "A Pro account stores your email address, your plan and the synced library you choose to save, so your BPM and song key results follow you between devices. You can delete the library and the account from your account page at any time."
-    },
-    {
-      "id": "payments",
-      "title": "Payments",
-      "body": "Payments are handled by Stripe. We never see or store your card details; Stripe shares with us only your subscription status so we know which plan you are on."
-    },
-    {
-      "id": "contact-logs",
-      "title": "Questions about this policy",
-      "body": "If anything here is unclear, or you want the data connected to your account deleted, write through the form on our contact page and we will respond."
+      "id": "requests",
+      "title": "Questions or deletion requests",
+      "body": "If you want something removed or have a question about this policy, write through the [contact form](/contact/). The [terms of use](/terms/) govern use of the site."
     }
   ],
   "schema": {
     "@context": "https://schema.org",
-    "@type": "WebPage",
-    "name": "Privacy Policy",
-    "publisher": {
-      "@type": "Organization",
-      "name": "BPM Finder"
-    }
+    "@graph": [
+      {
+        "@type": "Article",
+        "headline": "Privacy Policy",
+        "author": {
+          "@type": "Organization",
+          "name": "BPM Finder"
+        },
+        "publisher": {
+          "@type": "Organization",
+          "name": "BPM Finder"
+        },
+        "url": "https://bpmfindertool.com/privacy/"
+      }
+    ]
   }
 }

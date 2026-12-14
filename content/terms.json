@@ -1,54 +1,77 @@
 {
-  "title": "Terms of Service – BPM Finder",
-  "description": "The terms for using BPM Finder: fair use of the tools, your rights to the tracks you analyze, and the rules for Pro subscriptions.",
-  "h1": "Terms of Service",
-  "heroText": "Plain terms for using BPM Finder and its Pro plan. By using the site you accept them.",
+  "title": "Terms of Use — BPM Finder",
+  "description": "The terms that govern your use of BPM Finder: a free, as-is set of browser tools, your content, and the limits of our responsibility.",
+  "h1": "Terms of Use",
+  "heroText": "By using bpmfindertool.com you agree to these terms. They are short because the service is simple: free tools that run in your browser.",
   "ctas": [
     {
-      "label": "Back to the tool",
-      "href": "/",
+      "label": "Contact us about these terms",
+      "href": "/contact/",
       "primary": true
-    },
-    {
-      "label": "See Pro plans",
-      "href": "/pricing/",
-      "primary": false
     }
   ],
   "sections": [
     {
-      "id": "who-we-are",
-      "title": "Who runs this site",
-      "body": "BPM Finder is an independent site run by its owner. It is not affiliated with, endorsed by, or connected to any DJ software maker, streaming service, or the brands named on these pages."
+      "id": "the-service",
+      "title": "What the service is",
+      "body": "BPM Finder provides free web tools that estimate the tempo, musical key and related properties of audio files, count tapped tempo, and convert beats and time into BPM. All analysis runs on your device; we do not receive your files.",
+      "items": [
+        {
+          "title": "Results are estimates",
+          "body": "Tempo and key detection is automated audio analysis. It can be wrong, including by half or double speed. Verify results before relying on them, for example with the click-along metronome."
+        },
+        {
+          "title": "No professional guarantee",
+          "body": "The tools are for personal and production use. They are not a certified measurement service and come with no accuracy warranty."
+        }
+      ]
     },
     {
-      "id": "your-tracks",
-      "title": "Your tracks and your rights",
-      "body": "You may only analyze music you have the right to use. The tools read the audio to report tempo and key; they do not copy, distribute or alter your files. All rights in the music stay with its owners."
+      "id": "your-content",
+      "title": "Your content",
+      "body": "Audio files you analyze never leave your device, and we do not store, copy or claim rights in them. You keep all rights in your music and in anything you make with these tools.",
+      "items": [
+        {
+          "title": "Acceptable use",
+          "body": "Use the site lawfully. Do not attempt to disrupt it, scrape it at scale, or present it as your own product."
+        }
+      ]
     },
     {
-      "id": "fair-use",
-      "title": "Fair use",
-      "body": "Use the site for its intended purpose. Do not attempt to break its limits, resell its output as a service, or interfere with how it works. We may suspend accounts that do."
+      "id": "ownership",
+      "title": "Our content and independence",
+      "body": "The site, its design and its text belong to its owner. BPM Finder is an independent site and is not affiliated with, endorsed by or sponsored by Tunebat or any other tool named in our comparisons; those names are used to describe and compare tools factually.",
+      "items": [
+        {
+          "title": "Other sites' names",
+          "body": "Product names used in comparisons belong to their owners and are used nominatively to identify them."
+        }
+      ]
     },
     {
-      "id": "subscriptions",
-      "title": "Subscriptions",
-      "body": "Pro is a subscription or a one-time lifetime license, billed as shown on the pricing page. Subscriptions renew until cancelled, and cancelling stops the next charge. The refund terms are on our refund policy page."
-    },
-    {
-      "id": "no-warranty",
-      "title": "No warranty",
-      "body": "The service is provided as is. Detected BPM values, keys and Camelot codes are estimates, and we cannot guarantee they match every mastering. We are not liable for decisions made on the basis of a result."
+      "id": "liability",
+      "title": "Limitation of liability",
+      "body": "The site is provided as is, without warranties of any kind. To the fullest extent the law allows, the owner is not liable for losses arising from use of the site or reliance on its results.",
+      "items": [
+        {
+          "title": "Changes",
+          "body": "These terms may be updated. Continued use after a change means acceptance of it. The date of the current version is shown on this page."
+        }
+      ]
     }
   ],
   "schema": {
     "@context": "https://schema.org",
-    "@type": "WebPage",
-    "name": "Terms of Service",
-    "publisher": {
-      "@type": "Organization",
-      "name": "BPM Finder"
-    }
+    "@graph": [
+      {
+        "@type": "WebPage",
+        "name": "Terms of Use",
+        "url": "https://bpmfindertool.com/terms/",
+        "publisher": {
+          "@type": "Organization",
+          "name": "BPM Finder"
+        }
+      }
+    ]
   }
 }

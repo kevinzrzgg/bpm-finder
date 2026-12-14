@@ -1,102 +1,135 @@
 {
-  "title": "BPM & Key Finder – Find a Song's Tempo and Key Free | BPM Finder",
-  "description": "Find the BPM and key of any song file in your browser. On-device analysis with confidence scores, no upload, no account. Free BPM and key finder.",
+  "title": "BPM & Key Finder — Tempo and Key of Any Audio File",
+  "description": "Drop an mp3 or wav and get the BPM with tempo candidates, the musical key and its Camelot code, detected in your browser. Nothing is uploaded.",
   "h1": "BPM & Key Finder",
-  "heroText": "A BPM and key finder reads an audio file and returns two things: its tempo in beats per minute and its song key. The free analyzer on this site does exactly that, entirely in your browser — it returns the BPM, the key and the Camelot code locally, with no upload and no account. Drop a file and read both values in seconds.",
+  "heroText": "One drop gives you both numbers a DJ mix needs: the BPM and key finder detects each track's tempo, its musical key and the Camelot code, with half-time and double-time candidates and a confidence score so you can judge the reading. The analysis runs on your device, so your audio never leaves it.",
   "ctas": [
     {
-      "label": "Analyze a file free",
-      "href": "/",
+      "label": "Analyze an audio file",
+      "href": "/bpm-key-finder/",
       "primary": true
     },
     {
-      "label": "No file yet? Tap the tempo",
-      "href": "/tap-tempo/"
+      "label": "Check the key by itself",
+      "href": "/song-key-finder/",
+      "primary": false
     }
   ],
   "sections": [
     {
-      "id": "how-to-get-bpm-and-key",
-      "title": "How to get both values in three steps",
-      "body": "The whole job happens on one screen, on your device.",
+      "id": "what-you-get",
+      "title": "What the analysis returns",
+      "body": "Every dropped file comes back with a small set of readings you can act on directly.",
       "items": [
         {
-          "title": "1. Drop the file",
-          "body": "Drag an audio file into the analyzer on the homepage. It is read locally in your browser; nothing is sent anywhere."
+          "title": "Tempo with candidates",
+          "body": "The detected BPM plus half-time and double-time candidates, because machines sometimes read a slow song at double speed or the reverse. The candidates are the same numbers at half and twice the rate."
         },
         {
-          "title": "2. Read the result",
-          "body": "You get the beats per minute with a confidence score, plus the song key and its Camelot code on the same card."
+          "title": "Confidence score",
+          "body": "A percentage that says how sure the detection is. A low score usually means an unusual groove — jazz, live drums, rubato passages — and it is your cue to verify by ear."
         },
         {
-          "title": "3. Check the candidates by ear",
-          "body": "When confidence is low, the card lists half-tempo and double-time candidates. Tap along once with each before you trust a reading and build around it."
+          "title": "Key and Camelot code",
+          "body": "The musical key with its notation from the Camelot wheel, for example 8A for A minor, so you can line up compatible keys without translating them."
         }
       ]
     },
     {
-      "id": "reading-the-key",
-      "title": "What the key result means and how to use it",
-      "body": "The key result is a musical key paired with its Camelot wheel code, and together they do one job: harmonic mixing.",
-      "items": [
-        {
-          "title": "Key plus Camelot code",
-          "body": "Each result shows the song key — A minor, C major and so on — alongside its Camelot code, which maps keys onto a wheel so compatibility is a matter of position rather than theory."
-        },
-        {
-          "title": "Sequencing compatible tracks",
-          "body": "Tracks in the same Camelot position, or one step away on the wheel, blend cleanly; a jump across the wheel changes the mood. When you sequence a set, order the tracks so each move is a step you intended."
-        }
-      ]
+      "id": "verify-by-ear",
+      "title": "Verify the tempo by ear",
+      "body": "The tool includes a click-along metronome set to the detected BPM. Play your track over the click: if the beats sit on the click, the reading is right. If they drift, try a tempo candidate instead. This takes ten seconds and settles the half-or-double question faster than any number on screen."
     },
     {
-      "id": "reading-the-tempo",
-      "title": "Reading the tempo result honestly",
-      "body": "Tempo estimation is a measurement, not a promise. The engine detects periodic energy in the signal and reports the dominant tempo, then checks the half and double of it for competing evidence.",
-      "items": [
-        {
-          "title": "Trust the confidence score",
-          "body": "A high-confidence reading is one the engine saw clear evidence for. A medium or low score means the track is ambiguous — usually something with a strong subdivision, like half-time hip-hop."
-        },
-        {
-          "title": "Listen to the alternatives",
-          "body": "When the engine offers half-time or double-time candidates, the reading is genuinely two ways. Use the half button on the player and pick the tempo that matches the beat you actually hear."
-        }
-      ]
+      "id": "camelot-wheel",
+      "title": "Reading the Camelot wheel",
+      "body": "Camelot notation puts every key on a numbered wheel so two tracks' compatibility is visible at a glance.",
+      "table": {
+        "caption": "A key mixes cleanly with its neighbours on the wheel",
+        "columns": [
+          "Camelot code",
+          "Key",
+          "Mixes cleanly with"
+        ],
+        "rows": [
+          {
+            "cells": [
+              "8A",
+              "A minor",
+              "7A, 9A, 8B"
+            ],
+            "status": "working",
+            "recordKey": "camelot-8a",
+            "observedAt": "2026-12-14"
+          },
+          {
+            "cells": [
+              "8B",
+              "C major",
+              "7B, 9B, 8A"
+            ],
+            "status": "working",
+            "recordKey": "camelot-8b",
+            "observedAt": "2026-12-14"
+          },
+          {
+            "cells": [
+              "9A",
+              "E minor",
+              "8A, 10A, 9B"
+            ],
+            "status": "working",
+            "recordKey": "camelot-9a",
+            "observedAt": "2026-12-14"
+          }
+        ],
+        "lastCheckedAt": "2026-12-14"
+      }
     },
     {
-      "id": "no-file",
-      "title": "No file? Tap the tempo",
-      "body": "If the song only exists in your head or your ears, the [tap tempo page](/tap-tempo/) finds a BPM by tapping along to the beat. Tapping can tell you the tempo, but it cannot tell you the key — for that you need the audio itself. If you are choosing between analyzers, our [BPM Finder vs Tunebat comparison](/bpm-finder-vs-tunebat/) lays out the differences with dated observations."
+      "id": "for-dj-mixing",
+      "title": "Built for DJ mixing",
+      "body": "In a DJ set, tempo and key decide whether two tracks blend. Match the BPM (or use the half/double relationship — 128 against 64 works with beat-synced software), then reach for a neighbouring Camelot code from the table above and the transition stays musical. For key-only work, the [song key finder](/song-key-finder/) goes deeper on harmonic mixing."
     },
     {
-      "id": "batch-and-export",
-      "title": "Batch analysis and CSV export for set prep",
-      "body": "Prepping a whole set does not mean analyzing one file at a time. Drop a whole folder into the analyzer and it fills a batch table with the tempo and key of every track. From that table you can export the results as CSV, so your set list, your tags and your notes all start from the same reading."
-    },
-    {
-      "id": "privacy",
-      "title": "Your file stays on your device",
-      "body": "The free analysis runs entirely on your device — in your browser, with the file never leaving it. Nothing is uploaded, and no account is needed. That matters most for unreleased music: a demo, a bootleg or an unreleased remix can be analyzed without a copy ever reaching someone else's server."
-    },
-    {
-      "id": "faq",
-      "title": "Common questions",
-      "body": "What visitors ask before trying it."
+      "id": "how-it-compares",
+      "title": "How it compares",
+      "body": "Most finders in this space upload your file to a server, like [bpmfinder.net](https://bpmfinder.net/) (read 2026-12-02) or [vocalremover.org's key-BPM tool](https://vocalremover.org/key-bpm-finder), which states its app is serverless. This one always runs on your device, so a slow connection never slows the analysis. If you want a head-to-head, the [BPM Finder vs Tunebat](/bpm-finder-vs-tunebat/) comparison lays out the differences."
     }
   ],
   "faq": [
     {
-      "question": "Is there a free BPM and key finder online?",
-      "answer": "Yes — the analyzer on this site is free, runs in your browser, and returns BPM, key and Camelot code with no upload and no account. There is no limit on how many files you can analyze."
+      "question": "Which audio formats does it read?",
+      "answer": "Common formats such as mp3 and wav, among others your browser can decode. Because the analysis runs on your device, whatever your browser plays, the finder can read."
     },
     {
-      "question": "Does it work on a phone?",
-      "answer": "Yes. The analysis runs in the browser, so it works on a phone or tablet the same way as on a desktop — open the homepage analyzer and drop or pick an audio file."
+      "question": "Is my audio uploaded anywhere?",
+      "answer": "No. The detection runs entirely in your browser, so the file stays on your machine and nothing is sent to a server."
     },
     {
-      "question": "Can I find the key without a file?",
-      "answer": "No. A song name alone gives a file analyzer nothing to read. Catalogue-style services list a key from their own database, and that entry may not match your exact version or edit of a track, so check it against the file you plan to play."
+      "question": "Why did it report 160 BPM when the song feels like 80?",
+      "answer": "It read every second beat — the double-time candidate. Check the candidates next to the main reading and pick the one that matches the pulse you hear, then confirm with the metronome."
+    },
+    {
+      "question": "Is there a limit on file size or number of files?",
+      "answer": "The site's home page states how the free tool works and any limits; the detection itself takes a few seconds per file and runs locally."
     }
-  ]
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "SoftwareApplication",
+        "name": "BPM & Key Finder",
+        "applicationCategory": "MultimediaApplication",
+        "operatingSystem": "Web",
+        "url": "https://bpmfindertool.com/bpm-key-finder/",
+        "offers": {
+          "@type": "Offer",
+          "price": "0",
+          "priceCurrency": "USD"
+        }
+      }
+    ]
+  }
 }

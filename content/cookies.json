@@ -1,0 +1,51 @@
+{
+  "title": "Cookie Preferences — BPM Finder",
+  "description": "Set your cookie choices for BPM Finder: what is essential and always on, and how to change or clear your preferences.",
+  "h1": "Cookie Preferences",
+  "heroText": "Choose how this site may use cookies. Essential cookies stay on because the site needs them; everything else is up to you.",
+  "ctas": [
+    {
+      "label": "Read the full cookie policy",
+      "href": "/cookie-policy/",
+      "primary": true
+    }
+  ],
+  "sections": [
+    {
+      "id": "essential-always-on",
+      "title": "Essential cookies are always on",
+      "body": "These carry the site's basic function, such as remembering your choices on this page. Without them the site cannot work as intended, so they cannot be switched off here.",
+      "items": [
+        {
+          "title": "Preferences",
+          "body": "Your consent choices on this page are themselves saved as a cookie, so we do not ask every visit. Changing a choice updates it."
+        }
+      ]
+    },
+    {
+      "id": "everything-else",
+      "title": "Everything else is off by default",
+      "body": "This site runs no advertising or tracking cookies. If that ever changes, this page and the cookie policy would say so first.",
+      "items": [
+        {
+          "title": "Clearing cookies",
+          "body": "You can also delete cookies through your browser's site data settings. Clearing them resets your choices here, and nothing else breaks: the tools run on your device."
+        }
+      ]
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebPage",
+        "name": "Cookie Preferences",
+        "url": "https://bpmfindertool.com/cookies/",
+        "publisher": {
+          "@type": "Organization",
+          "name": "BPM Finder"
+        }
+      }
+    ]
+  }
+}

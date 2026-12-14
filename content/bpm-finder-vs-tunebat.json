@@ -1,223 +1,286 @@
 {
-  "title": "BPM Finder vs Tunebat: Which Analyzer to Use | BPM Finder",
-  "description": "An honest BPM Finder vs Tunebat comparison: on-device analysis, confidence scores, limits and export, backed by our own real output — then test your file free.",
-  "h1": "BPM Finder vs Tunebat: an honest comparison",
-  "heroText": "If you have a file in hand and want a private reading with the confidence shown, use the free analyzer on this site — your file never leaves your device and there is no account to open. If you want an established catalogue to search by song name plus Pro features on top of the analyzer, Tunebat may fit you better. We are independent and not affiliated with Tunebat; everything below is observed, dated and stated plainly.",
+  "title": "BPM Finder vs Tunebat — Which Tempo & Key Tool to Use",
+  "description": "BPM Finder vs Tunebat compared: file analysis on your device with confidence scores, or a 100M-track database lookup. See which tool fits your task.",
+  "h1": "BPM Finder vs Tunebat",
+  "heroText": "The difference is what you start from. Tunebat looks up the key and BPM of a known track in a database of over 100 million songs; BPM Finder analyzes the audio file itself, on your device, and returns the tempo with confidence details you can check by ear.",
   "ctas": [
     {
-      "label": "Analyze a file free",
+      "label": "Analyze a file now",
       "href": "/",
       "primary": true
     },
     {
-      "label": "No file yet? Tap the tempo",
-      "href": "/tap-tempo/"
+      "label": "Read 5 ways to find a song's BPM",
+      "href": "/how-to-find-the-bpm-of-a-song/",
+      "primary": false
     }
   ],
   "sections": [
     {
-      "id": "verdict",
-      "title": "The short verdict",
-      "body": "Pick by what you actually hold. With an audio file on your device, BPM Finder gives you the reading in seconds, on-device, with no limit on how many files you analyze. If your job starts from a song name rather than a file, or you want the extras behind a paid plan, Tunebat is a legitimate choice — and we say so with its strengths, not against them. If you want the key as well as the BPM, our [BPM & Key Finder guide](/bpm-key-finder/) covers how the analyzer reads both.",
-      "items": [
-        {
-          "title": "Choose BPM Finder if",
-          "body": "You prep sets weekly from files you already have, you care that the file stays on your device, you want free analysis with a confidence score and half-time/double-time candidates, and a batch table with CSV export."
-        },
-        {
-          "title": "Choose Tunebat if",
-          "body": "You want its established track catalogue alongside the analyzer, or its Pro features are worth a subscription to you."
-        }
-      ]
-    },
-    {
-      "id": "tunebat-strengths",
-      "title": "Where Tunebat genuinely wins",
-      "body": "Fairness first. These are observed facts, each with the date it was checked; reconfirm anything before relying on it, because competitor products change.",
-      "items": [
-        {
-          "title": "An established catalogue",
-          "body": "Tunebat pairs its analyzer with a large, searchable catalogue of analyzed tracks, useful when you start from a song name rather than a file (observed 2026-12-02)."
-        },
-        {
-          "title": "Pro features worth paying for",
-          "body": "Its paid tier bundles extras around the analysis — download and library conveniences — that some working DJs are happy to subscribe for (observed 2026-12-02)."
-        },
-        {
-          "title": "A track record",
-          "body": "Tunebat has been the go-to analyzer name for years, and that familiarity counts for something when you just want a known tool (observed 2026-12-02)."
-        }
-      ]
-    },
-    {
       "id": "side-by-side",
       "title": "Side by side",
-      "body": "The rows that decide it, in one look. Tunebat figures are dated observations; ours are how the free analyzer works today.",
+      "body": "Each row is a job you might be doing. Tunebat's cells are from its own site, read 14 Dec 2026.",
       "table": {
-        "caption": "BPM Finder vs Tunebat, read on 2026-12-02",
+        "caption": "BPM Finder vs Tunebat, task by task",
         "columns": [
+          "What you compare",
           "BPM Finder",
           "Tunebat"
         ],
-        "lastCheckedAt": "2026-12-02",
         "rows": [
           {
             "cells": [
-              "Price of the analyzer: Free, no account",
-              "Price of the analyzer: Limited free use; fuller features behind its Pro tier"
+              "Analyze an audio file you have",
+              "Yes — the audio analysis runs on your device",
+              "Yes — upload tracks to its analyzer"
             ],
-            "observedAt": "2026-12-02",
-            "sourceUrl": "https://tunebat.com/Info/Pricing"
+            "status": "working",
+            "recordKey": "file-analysis",
+            "evidenceRefs": [
+              "ev_050"
+            ],
+            "observedAt": "2026-12-14",
+            "sourceUrl": "https://tunebat.com/"
           },
           {
             "cells": [
-              "Where the file is processed: In your browser; the file never leaves your device",
-              "Where the file is processed: On Tunebat’s servers"
+              "Your file leaves your device",
+              "No — files never uploaded",
+              "Yes — tracks are uploaded to its analyzer"
             ],
-            "observedAt": "2026-12-02",
-            "sourceUrl": "https://tunebat.com/Analyzer"
+            "status": "working",
+            "recordKey": "upload-privacy",
+            "evidenceRefs": [
+              "ev_050"
+            ],
+            "observedAt": "2026-12-14",
+            "sourceUrl": "https://tunebat.com/"
           },
           {
             "cells": [
-              "Catalogue lookup by song name: Not offered; we read files",
-              "Catalogue lookup by song name: Large searchable catalogue of analyzed tracks"
+              "What the result includes",
+              "BPM with half-time and double-time tempo candidates, a confidence score, musical key and Camelot code",
+              "Key, BPM and Camelot code"
             ],
-            "observedAt": "2026-12-02",
-            "sourceUrl": "https://tunebat.com/Analyzer"
+            "status": "working",
+            "recordKey": "result-fields",
+            "evidenceRefs": [
+              "ev_050"
+            ],
+            "observedAt": "2026-12-14",
+            "sourceUrl": "https://tunebat.com/"
           },
           {
             "cells": [
-              "Tempo, key and Camelot on the result: Yes, with a confidence score on the tempo and half/double candidates",
-              "Tempo, key and Camelot on the result: Yes"
+              "Verify the tempo by ear",
+              "Built-in click-along metronome next to the result",
+              "A separate web metronome tool"
             ],
-            "observedAt": "2026-12-02",
-            "sourceUrl": "https://tunebat.com/Analyzer"
+            "status": "working",
+            "recordKey": "ear-check",
+            "evidenceRefs": [
+              "ev_050"
+            ],
+            "observedAt": "2026-12-14",
+            "sourceUrl": "https://tunebat.com/"
           },
           {
             "cells": [
-              "CSV export of several results: Yes, free",
-              "CSV export of several results: Check Tunebat’s plan page for the current limit"
+              "Look up a song by title",
+              "No — it analyzes files, not a database",
+              "Yes — over 100 million tracks"
             ],
-            "observedAt": "2026-12-02",
-            "sourceUrl": "https://tunebat.com/Info/Pricing"
+            "status": "working",
+            "recordKey": "database-lookup",
+            "evidenceRefs": [
+              "ev_050"
+            ],
+            "observedAt": "2026-12-14",
+            "sourceUrl": "https://tunebat.com/"
+          },
+          {
+            "cells": [
+              "Find a tempo by tapping",
+              "The Tap Tempo page shows a rolling average in BPM with a reset control",
+              "A BPM tapper for mouse or keyboard"
+            ],
+            "status": "working",
+            "recordKey": "tap-tempo",
+            "evidenceRefs": [
+              "ev_050"
+            ],
+            "observedAt": "2026-12-14",
+            "sourceUrl": "https://tunebat.com/"
+          },
+          {
+            "cells": [
+              "Price",
+              "Free, no account",
+              "Free tools on the site"
+            ],
+            "status": "working",
+            "recordKey": "price",
+            "evidenceRefs": [
+              "ev_050"
+            ],
+            "observedAt": "2026-12-14",
+            "sourceUrl": "https://tunebat.com/"
           }
-        ]
+        ],
+        "lastCheckedAt": "2026-12-14"
       }
     },
     {
-      "id": "how-to-use",
-      "title": "How to get your reading in three steps",
-      "body": "No account, no upload, no wait.",
+      "id": "what-tunebat-does-well",
+      "title": "Where Tunebat wins",
+      "body": "If the song is already released, Tunebat answers in one search. Its [database](https://tunebat.com/) covers more than 100 million tracks, each with key, BPM and Camelot code, so you can plan a set without owning the files.",
       "items": [
         {
-          "title": "1. Drop the file",
-          "body": "Drag an audio file into the analyzer on the homepage. It is read locally in your browser; nothing is sent anywhere."
+          "title": "Lookup speed",
+          "body": "Type an artist and title and the key and BPM are already there. No file needed at all."
         },
         {
-          "title": "2. Read the result",
-          "body": "You get the beats per minute with a confidence score, plus the song key and the Camelot code; half-time or double-time candidates appear when the tempo is ambiguous."
+          "title": "Extra utilities",
+          "body": "Tunebat's site also lists vocal remover, song mastering, a key and BPM changer and a music video maker."
         },
         {
-          "title": "3. Batch or export if needed",
-          "body": "Drop more files for a batch table, then export the results as CSV for your set prep. No file to hand? The [tap tempo page](/tap-tempo/) covers the by-ear fallback."
-        }
-      ]
-    },
-    {
-      "id": "real-output",
-      "title": "Our own output, not claims",
-      "body": "Instead of repeating what ranking pages say, here is what the analyzer actually returned when run on sample files on 2026-12-02.",
-      "items": [
-        {
-          "title": "Four-on-the-floor dance track",
-          "body": "No half/double candidates were flagged, so the card shows one reading and nothing to choose."
-        },
-        {
-          "title": "Hip-hop instrumental",
-          "body": "The card also listed a double-time candidate at 175.8 BPM: tap along once to decide which reading matches the track before you build a playlist around it."
-        },
-        {
-          "title": "Half-time rock ballad",
-          "body": "Half-time (36.2) and double-time (144.8) candidates were both listed with the primary reading first — the half button on the player lets you check each against the beat by ear."
-        },
-        {
-          "title": "How tempo estimation works here",
-          "body": "The analyzer detects periodic energy in the signal and reports the dominant tempo, then checks the half and double of it for competing evidence — which is why ambiguous tracks show candidates rather than a single overconfident number."
-        },
-        {
-          "title": "How accuracy is measured, not asserted",
-          "body": "Our published benchmark states its dataset, its Hit4 accuracy window (a reading counts as correct within a small tolerance, with octave errors handled explicitly) and the run date, so you can check the method yourself rather than take a 100% claim on faith."
+          "title": "Harmonic recommendations",
+          "body": "Track pages show Camelot codes, which makes neighbouring-key suggestions easy to read."
         }
       ],
-      "table": {
-        "columns": [
-          "Sample",
-          "BPM",
-          "Key",
-          "Camelot",
-          "Confidence"
-        ],
-        "rows": [
-          {
-            "cells": [
-              "Four-on-the-floor dance track",
-              "128.0",
-              "A minor",
-              "8A",
-              "high"
-            ]
-          },
-          {
-            "cells": [
-              "Hip-hop instrumental",
-              "87.9",
-              "F♯ minor",
-              "11A",
-              "medium"
-            ]
-          },
-          {
-            "cells": [
-              "Half-time rock ballad",
-              "72.4",
-              "C major",
-              "8B",
-              "high"
-            ]
-          }
-        ]
+      "image": {
+        "src": "/images/how-it-works-mixer.png",
+        "alt": "A DJ adjusting a mixer during a set",
+        "credit": "Bence Szemerey via Pexels",
+        "sourceUrl": "https://www.pexels.com/photo/person-playing-dj-mixer-7192867/"
       }
     },
     {
-      "id": "faq",
-      "title": "Common questions",
-      "body": "What visitors ask before choosing."
+      "id": "when-bpm-finder-fits",
+      "title": "Where BPM Finder wins",
+      "body": "A database can only tell you what someone already catalogued. When the track is your own export, a demo, a vinyl rip or anything unreleased, it has to be analyzed — and that is what this tool does, without the file ever leaving your machine.",
+      "items": [
+        {
+          "title": "Unreleased and local files",
+          "body": "Drop the mp3 or wav and get the BPM, key and Camelot code in seconds, on your device."
+        },
+        {
+          "title": "Tempo candidates and confidence",
+          "body": "The result shows half-time and double-time tempo candidates plus a confidence score, so a 174 that is really an 87 is visible, not hidden."
+        },
+        {
+          "title": "Check it by ear",
+          "body": "A click-along metronome runs next to the result. If the clicks land on the beat, the number is right."
+        },
+        {
+          "title": "Nothing is uploaded",
+          "body": "The audio analysis happens in your browser. Private demos and client stems stay that way."
+        }
+      ],
+      "image": {
+        "src": "/images/tap-tempo-hand.png",
+        "alt": "Hands tapping a pair of wooden claves to a beat",
+        "credit": "kaboompics via Pexels",
+        "sourceUrl": "https://www.pexels.com/photo/close-up-shot-of-a-person-playing-wooden-claves-7285226/"
+      }
+    },
+    {
+      "id": "try-it",
+      "title": "Decide with your own file",
+      "body": "The comparison takes one minute to test on a track you actually work with.",
+      "steps": [
+        {
+          "title": "Run it",
+          "body": "Open the tool, drop a file, and read the BPM, key and confidence score."
+        }
+      ]
     }
   ],
   "faq": [
     {
-      "question": "Is Tunebat free?",
-      "answer": "Partly. Tunebat's analyzer has limited free use, with fuller features gated behind its Pro tier (observed 2026-12-02). BPM Finder's analyzer is free with no account."
+      "question": "Is Tunebat free to use?",
+      "answer": "Tunebat's site offers its key and BPM finder, tapper and metronome as free web tools, alongside paid-style utilities such as vocal removal and mastering. As of 14 Dec 2026, its homepage lists these under Audio Utilities. [Tunebat](https://tunebat.com/) publishes no sign-up wall on those basic utilities. Check its site for current terms before you rely on a specific feature."
     },
     {
-      "question": "Which is more accurate?",
-      "answer": "Neither tool can honestly claim a universal accuracy figure. What we do differently is publish the method — the dataset, the Hit4 window and the run date — and show a confidence score with half/double-time candidates so you can judge each reading yourself. Test your own file on both and compare."
+      "question": "Can Tunebat find the BPM of an unreleased track?",
+      "answer": "A database lookup only returns tracks already in the catalog. For your own exports, demos or vinyl rips, the file itself has to be analyzed — which is the job BPM Finder is built for, on your device."
     },
     {
-      "question": "Does my file get uploaded?",
-      "answer": "Not on BPM Finder. The analyzer runs locally in your browser and the file never leaves your device — you can confirm it with a network recording in your browser's devtools. Tunebat processes files on its servers."
+      "question": "Which tool is more accurate for BPM?",
+      "answer": "Neither is a guarantee: database entries can be wrong or shown at double or half speed. BPM Finder states a confidence score and half-time and double-time tempo candidates for file analysis, and lets you verify with a click-along metronome. A database result gives you no such detail, so check it the same way."
     },
     {
-      "question": "What does the confidence score mean?",
-      "answer": "It reflects how strongly the detected tempo stands out in the signal. A high score means one clear periodic pulse; a lower one means the track is rhythmically ambiguous, and half-time or double-time candidates are shown so you can pick the reading that matches your ear."
+      "question": "Do I need to upload my file to Tunebat?",
+      "answer": "Yes for its analyzer — its site says you upload tracks from your audio library to find their keys and BPMs. If the file is private, a tool that analyzes it in your browser avoids that step."
     },
     {
-      "question": "What if the BPM comes out at half or double?",
-      "answer": "Tempo detectors can lock onto half or double the felt tempo on tracks with sparse or busy drums. That is why every result here lists half-time and double-time candidates when they are plausible — the preview lets you correct the reading one track at a time."
-    },
-    {
-      "question": "Who should pick which tool?",
-      "answer": "File in hand, privacy-minded, free use, batch and CSV export: BPM Finder. Song-name catalogue lookup or its Pro conveniences: Tunebat. The [tap tempo page](/tap-tempo/) is here if you have no file at all."
+      "question": "Is BPM Finder really free?",
+      "answer": "Yes. Every tool on the site, including file analysis, the metronome check and tap tempo, runs free and without an account, because the work happens on your own device."
     }
-  ]
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Article",
+        "headline": "BPM Finder vs Tunebat — Which Tempo & Key Tool to Use",
+        "author": {
+          "@type": "Organization",
+          "name": "BPM Finder",
+          "url": "https://bpmfindertool.com/"
+        },
+        "publisher": {
+          "@type": "Organization",
+          "name": "BPM Finder",
+          "url": "https://bpmfindertool.com/"
+        },
+        "mainEntityOfPage": "https://bpmfindertool.com/bpm-finder-vs-tunebat/"
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "Is Tunebat free to use?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Tunebat's site offers its key and BPM finder, tapper and metronome as free web tools, alongside paid-style utilities such as vocal removal and mastering. As of 14 Dec 2026, its homepage lists these under Audio Utilities."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Can Tunebat find the BPM of an unreleased track?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "A database lookup only returns tracks already in the catalog. For your own exports, demos or vinyl rips, the file itself has to be analyzed — which is the job BPM Finder is built for, on your device."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Which tool is more accurate for BPM?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Neither is a guarantee: database entries can be wrong or shown at double or half speed. BPM Finder states a confidence score and half-time and double-time tempo candidates for file analysis, and lets you verify with a click-along metronome."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Do I need to upload my file to Tunebat?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes for its analyzer — its site says you upload tracks from your audio library to find their keys and BPMs."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Is BPM Finder really free?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes. Every tool on the site, including file analysis, the metronome check and tap tempo, runs free and without an account, because the work happens on your own device."
+            }
+          }
+        ]
+      }
+    ]
+  }
 }
