@@ -297,6 +297,20 @@ export function HomePage({ content, config }: { content: PageContent; config: Si
         </section>
       );
     }
+    if (section.id === "get-started") {
+      return (
+        <section key={section.id} id={section.id} className="section">
+          <div className="container-site">
+            <SectionBody section={section} />
+            <p className="section-cta">
+              <a className="btn btn-secondary" href="#analyzer">
+                {strings.chooseFile}
+              </a>
+            </p>
+          </div>
+        </section>
+      );
+    }
     const p = photo(section.id);
     if (p) {
       return (

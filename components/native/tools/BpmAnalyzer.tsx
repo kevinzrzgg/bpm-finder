@@ -905,16 +905,19 @@ export function BpmAnalyzer({ strings, heading, tapStrip, resultActions, variant
         >
           {exampleLoading ? strings.exampleLoading : strings.exampleCta}
         </button>
-        <a
-          id="bpm-example-credit"
-          className="example-credit"
-          data-shipsite-example-credit={strings.exampleCredit}
-          href="https://incompetech.com/music/royalty-free/index.html?keywords=Electrodoodle"
-          target="_blank"
-          rel="noreferrer noopener"
-        >
-          {strings.exampleCredit}
-        </a>
+        <details className="licence-fold">
+          <summary>{strings.licenceLabel}</summary>
+          <a
+            id="bpm-example-credit"
+            className="example-credit"
+            data-shipsite-example-credit={strings.exampleCredit}
+            href="https://incompetech.com/music/royalty-free/index.html?keywords=Electrodoodle"
+            target="_blank"
+            rel="noreferrer noopener"
+          >
+            {strings.exampleCredit}
+          </a>
+        </details>
         {exampleError ? (
           <span className="example-error" role="status">
             {strings.exampleError}

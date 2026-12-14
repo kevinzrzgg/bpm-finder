@@ -42,6 +42,7 @@ const primaryStrings = {
   exampleLoading: "Loading example…",
   exampleError: "The example could not load — check your connection and try again.",
   exampleCredit: "\"Electrodoodle\" by Kevin MacLeod (incompetech.com), licensed under Creative Commons: By Attribution 4.0 (CC BY 4.0)",
+  licenceLabel: "Licence",
   readoutHint: "Your result lights up here — BPM, key, Camelot and confidence.",
   tapHint: "No file handy? The tap pad below counts your taps — Tap to start.",
   stageDecode: "Decoding audio",

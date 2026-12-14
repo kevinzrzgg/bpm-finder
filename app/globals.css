@@ -513,6 +513,18 @@ a.account-upgrade:hover {
   color: var(--text-dim);
   font-size: 12px;
 }
+.licence-fold {
+  width: 100%;
+  font-size: 12px;
+  color: var(--text-dim);
+}
+.licence-fold summary {
+  width: max-content;
+  cursor: pointer;
+}
+.licence-fold[open] summary {
+  margin-bottom: 4px;
+}
 .example-error {
   color: var(--text-dim);
   font-size: 13px;
@@ -1005,6 +1017,9 @@ figcaption .credit {
   display: block;
   width: 100%;
   height: auto;
+}
+.section-cta {
+  margin-top: 20px;
 }
 .hand-back {
   background: var(--surface);
