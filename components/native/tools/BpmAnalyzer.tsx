@@ -882,7 +882,7 @@ export function BpmAnalyzer({ strings, heading, tapStrip, resultActions, variant
         <small>{strings.dropFormats}</small>
         <button
           type="button"
-          className="btn btn-primary choose-file"
+          className="btn btn-secondary choose-file"
           data-jtbd-action=""
           onClick={(e) => {
             e.preventDefault();
