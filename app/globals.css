@@ -134,18 +134,68 @@ h3 {
   display: flex;
   gap: 24px;
 }
-.nav-links a {
+.nav-links > a {
   color: var(--text-dim);
   text-decoration: none;
   font-weight: 500;
   padding: 8px 2px;
 }
-.nav-links a:hover {
+.nav-links > a:hover {
   color: var(--text);
 }
-.nav-links a[aria-current="page"] {
+.nav-links > a[aria-current="page"] {
   color: var(--text);
   box-shadow: inset 0 -2px 0 var(--accent);
+}
+.nav-group {
+  position: relative;
+}
+.nav-group-trigger {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: transparent;
+  border: 0;
+  color: var(--text-dim);
+  font: inherit;
+  font-weight: 500;
+  padding: 8px 2px;
+  cursor: pointer;
+}
+.nav-group-trigger:hover,
+.nav-group-trigger[aria-expanded="true"] {
+  color: var(--text);
+}
+.nav-group-chevron {
+  color: var(--secondary);
+  flex: 0 0 auto;
+}
+.nav-dropdown {
+  position: absolute;
+  top: calc(100% + 6px);
+  left: 0;
+  z-index: 40;
+  min-width: 220px;
+  padding: 6px;
+  background: var(--bg, #111);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-small);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.28);
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+.nav-dropdown a {
+  display: block;
+  padding: 10px 12px;
+  border-radius: var(--radius-small);
+  color: var(--text);
+  font-size: 14px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+.nav-dropdown a:hover {
+  background: var(--surface, rgba(255, 255, 255, 0.06));
 }
 .header-cta {
   margin-left: auto;
@@ -296,6 +346,18 @@ a.account-upgrade:hover {
   width: 100%;
   margin-top: 8px;
   box-shadow: none;
+}
+.mobile-nav-group {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+.mobile-nav-group-label {
+  font-size: 12px;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--secondary);
+  padding: 10px 2px 2px;
 }
 .signin-link:hover {
   color: var(--text);

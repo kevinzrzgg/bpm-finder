@@ -123,6 +123,68 @@ function AccountMenu({ me, strings, onNavigate }: { me: Me; strings: UiStrings; 
   );
 }
 
+function NavDropdown({
+  label,
+  items,
+  here,
+}: {
+  label: string;
+  items: { label: string; href: string }[];
+  here: string;
+}) {
+  const [open, setOpen] = useState(false);
+  const root = useRef<HTMLDivElement>(null);
+  const menuId = useId();
+  const pathname = usePathname();
+
+  useEffect(() => {
+    setOpen(false);
+  }, [pathname]);
+
+  useEffect(() => {
+    if (!open) return;
+    const onDoc = (e: MouseEvent) => {
+      if (!root.current?.contains(e.target as Node)) setOpen(false);
+    };
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === "Escape") setOpen(false);
+    };
+    document.addEventListener("mousedown", onDoc);
+    document.addEventListener("keydown", onKey);
+    return () => {
+      document.removeEventListener("mousedown", onDoc);
+      document.removeEventListener("keydown", onKey);
+    };
+  }, [open]);
+
+  return (
+    <div className="nav-group" ref={root}>
+      <button
+        type="button"
+        className="nav-group-trigger"
+        aria-haspopup="true"
+        aria-expanded={open}
+        aria-controls={menuId}
+        onClick={() => setOpen((v) => !v)}
+      >
+        {label}
+        <svg className="nav-group-chevron" width="12" height="12" viewBox="0 0 12 12" aria-hidden="true">
+          <path d="M2.5 4.5 L6 8 L9.5 4.5" fill="none" stroke="currentColor" strokeWidth="1.5" />
+        </svg>
+      </button>
+      {open ? (
+        <div className="nav-dropdown" id={menuId}>
+          {items.map((item) => (
+            <a key={item.href} href={item.href} aria-current={normalizePath(item.href) === here ? "page" : undefined}>
+              {item.label}
+            </a>
+          ))}
+        </div>
+      ) : null}
+    </div>
+  );
+}
+
 type HeaderProps = {
   config: SiteConfig;
   path?: string;
@@ -179,6 +241,9 @@ export function SiteHeader({ config, path, strings, currentPath }: HeaderProps) 
               {item.label}
             </a>
           ))}
+          {(config.navGroups ?? []).map((group) => (
+            <NavDropdown key={group.label} label={group.label} items={group.items} here={here} />
+          ))}
         </nav>
         <div className="header-cta">
           {signedIn ? <AccountMenu me={signedIn} strings={strings} onNavigate={close} /> : signIn}
@@ -208,6 +273,16 @@ export function SiteHeader({ config, path, strings, currentPath }: HeaderProps) 
           <a key={item.href} href={item.href} aria-current={normalizePath(item.href) === here ? "page" : undefined} onClick={close}>
             {item.label}
           </a>
+        ))}
+        {(config.navGroups ?? []).map((group) => (
+          <div key={group.label} className="mobile-nav-group">
+            <span className="mobile-nav-group-label">{group.label}</span>
+            {group.items.map((item) => (
+              <a key={item.href} href={item.href} onClick={close}>
+                {item.label}
+              </a>
+            ))}
+          </div>
         ))}
         {signedIn ? <AccountMenu me={signedIn} strings={strings} onNavigate={close} /> : signIn}
         <a className="btn btn-primary" href={ctaHref} onClick={close}>
