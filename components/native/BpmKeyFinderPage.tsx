@@ -146,13 +146,22 @@ function CamelotSection({ section }: { section: PageSection }) {
           Chart checked <time dateTime={table.lastCheckedAt}>{formatUpdated(table.lastCheckedAt)}</time>.
         </p>
       ) : null}
+      {section.items?.length ? (
+        <div className="item-grid">
+          {section.items.map((item) => (
+            <div key={item.title}>
+              <h3>{item.title}</h3>
+              <CopyText text={item.body ?? ""} />
+            </div>
+          ))}
+        </div>
+      ) : null}
     </section>
   );
 }
 
-// The comparison, drawn as a table from the section's own table object (the
-// composition intent's source: how-it-compares). The draft body carries the
-// claims with their links until the long copy adds the rows.
+// A data table drawn from the section's own table object, with the first
+// column as row headers so each row names itself.
 function CompareTable({ section }: { section: PageSection }) {
   const table = section.table;
   if (!table) return null;
@@ -246,20 +255,22 @@ export function BpmKeyFinderPage({ content, config }: Props) {
             </div>
           ) : null}
           {content.sections.map((s) => {
-            if (s.id === "camelot-wheel") return <CamelotSection key={s.id} section={s} />;
-            if (s.id === "how-it-compares") {
-              return (
-                <section key={s.id} id={s.id} className="section">
-                  <h2>{s.title}</h2>
-                  {s.body ? <p className="section-lede"><CopyText text={s.body} /></p> : null}
-                  <CompareTable section={s} />
-                </section>
-              );
-            }
+            if (s.id === "read-tempo-and-key") return <CamelotSection key={s.id} section={s} />;
             return (
               <section key={s.id} id={s.id} className="section">
                 <h2>{s.title}</h2>
                 {s.body ? <p className="section-lede"><CopyText text={s.body} /></p> : null}
+                {s.steps?.length ? (
+                  <ol className="steps">
+                    {s.steps.map((step) => (
+                      <li key={step.title}>
+                        <strong>{step.title}</strong>
+                        <p><CopyText text={step.body} /></p>
+                      </li>
+                    ))}
+                  </ol>
+                ) : null}
+                {s.table ? <CompareTable section={s} /> : null}
                 {s.items?.length ? (
                   <div className="item-grid">
                     {s.items.map((item) => (
