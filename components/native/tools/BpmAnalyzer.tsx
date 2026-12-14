@@ -48,6 +48,26 @@ function getSharedContext(): AudioContext {
 function fmtBpm(v: number): string {
   return v.toFixed(1);
 }
+// decodeAudioData detaches its ArrayBuffer, so every attempt gets its own
+// copy. A shared AudioContext can also refuse a file a fresh one decodes
+// (some browsers fail Ogg/Opus or 24-bit WAV there), so a decode failure is
+// retried once on a clean context before the file is called unreadable.
+async function decodeResilient(ctx: AudioContext, bytes: ArrayBuffer): Promise<AudioBuffer> {
+  try {
+    return await ctx.decodeAudioData(bytes.slice(0));
+  } catch (err) {
+    const Ctor =
+      window.AudioContext ??
+      (window as unknown as { webkitAudioContext?: typeof AudioContext }).webkitAudioContext;
+    if (!Ctor) throw err;
+    const fresh = new Ctor();
+    try {
+      return await fresh.decodeAudioData(bytes.slice(0));
+    } finally {
+      void fresh.close().catch(() => {});
+    }
+  }
+}
 function fmtTime(s: number): string {
   const t = Math.max(0, Math.round(s));
   return `${Math.floor(t / 60)}:${String(t % 60).padStart(2, "0")}`;
@@ -56,6 +76,7 @@ function isAudioName(name: string): boolean {
   const ext = (name.split(".").pop() ?? "").toLowerCase();
   return AUDIO_EXTS.includes(ext);
 }
+void isAudioName;
 
 type TrackStatus = "waiting" | "working" | "done" | "error";
 type Track = {
@@ -383,7 +404,7 @@ export function BpmAnalyzer({ strings, heading, tapStrip, resultActions }: { str
         try {
           const bytes = await track.file.arrayBuffer();
           const ctx = getSharedContext();
-          const buf = await ctx.decodeAudioData(bytes);
+          const buf = await decodeResilient(ctx, bytes);
           cacheDecode(track.id, buf);
           await startPlayback(track, buf, 0, bpm);
         } catch {
@@ -498,7 +519,7 @@ export function BpmAnalyzer({ strings, heading, tapStrip, resultActions }: { str
           // A WAV whose data chunk holds no bytes (an empty export) is refused
           // by the browser's decoder; name the real cause instead.
           if (bytes.byteLength >= 44 && isHeaderOnlyWav(bytes)) throw new EmptyAudioError();
-          const buf = await ctx.decodeAudioData(bytes);
+          const buf = await decodeResilient(ctx, bytes);
           cacheDecode(next.id, buf);
           if (cancelRef.current) throw new CancelledError();
           if (buf.duration < 0.25) throw new EmptyAudioError();
@@ -578,20 +599,23 @@ export function BpmAnalyzer({ strings, heading, tapStrip, resultActions }: { str
         capped = true;
         break;
       }
-      const audio = isAudioName(file.name);
       const tooLarge = file.size > MAX_BYTES;
+      // Any file the browser's decoder can read is accepted: the extension
+      // no longer gates the queue (visitors dropping .mov or wrongly-named
+      // files got a false "not audio"). A file the decoder truly cannot read
+      // fails with the honest decode error that names the formats.
       built.push({
         id: `${Date.now().toString(36)}-${Math.random().toString(36).slice(2, 8)}`,
         file,
         name: file.name,
         size: file.size,
-        isAudio: audio && !tooLarge,
-        status: audio && !tooLarge ? "waiting" : "error",
+        isAudio: !tooLarge,
+        status: !tooLarge ? "waiting" : "error",
         stage: "decode",
-        progress: tooLarge || !audio ? 1 : 0,
+        progress: tooLarge ? 1 : 0,
         provisional: null,
-        reason: tooLarge ? "too_large" : !audio ? "unsupported_format" : null,
-        error: tooLarge ? "__tooLarge" : !audio ? "placeholder" : null,
+        reason: tooLarge ? "too_large" : null,
+        error: tooLarge ? "__tooLarge" : null,
         result: null,
         peaks: null,
         octave: 1,
@@ -600,11 +624,9 @@ export function BpmAnalyzer({ strings, heading, tapStrip, resultActions }: { str
       });
     }
     const withErrors = built.map((t) =>
-      t.error === "placeholder"
-        ? { ...t, error: strings.errNotAudio.replace("{name}", t.name) }
-        : t.error === "__tooLarge"
-          ? { ...t, error: strings.errTooLarge.replace("{name}", t.name) }
-          : t,
+      t.error === "__tooLarge"
+        ? { ...t, error: strings.errTooLarge.replace("{name}", t.name) }
+        : t,
     );
     const next = [...prev, ...withErrors];
     setCapNote((note) => note || capped);

@@ -7,6 +7,7 @@
 // a signed-out visitor still opens Stripe, and the plan is delivered from the
 // email Stripe collects.
 import { useEffect, useState } from "react";
+import { getVisitorId } from "../../lib/visitor-id";
 
 function useSignInReady(): boolean | null {
   const [ready, setReady] = useState<boolean | null>(null);
@@ -74,6 +75,12 @@ export function PlanBuy({
           onClick={(e) => {
             e.currentTarget.setAttribute("aria-busy", "true");
             reportCheckout(l.plan);
+            // Recovery step 8: attach the visitor id as the checkout opens so
+            // an abandoned checkout can be recovered once, with consent.
+            const vid = getVisitorId();
+            if (vid && !e.currentTarget.href.includes("vid=")) {
+              e.currentTarget.href = `${e.currentTarget.href}&vid=${vid}`;
+            }
           }}
         >
           {l.label}

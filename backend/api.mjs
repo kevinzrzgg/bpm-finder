@@ -776,6 +776,11 @@ async function payCheckout(request, env, url) {
   if (tag("offer")) meta.shipsite_offer = tag("offer");
   if (tag("variant")) meta.shipsite_variant = tag("variant");
   if (moment) meta.shipsite_moment = moment;
+  // Recovery (conversion step 8): the visitor's own id rides on the checkout
+  // link. One abandonment row per visitor; the deadline is set once and a
+  // repeat checkout never resets it, so the countdown really expires.
+  const vid = (url.searchParams.get("vid") ?? "").trim();
+  if (/^[0-9a-f]{8,64}$/.test(vid)) meta.shipsite_vid = vid;
 
   const form = new URLSearchParams();
   form.set("mode", lifetime ? "payment" : "subscription");
@@ -787,6 +792,7 @@ async function payCheckout(request, env, url) {
     form.set("subscription_data[metadata][shipsite_tier_id]", plan.id);
     // Lets customer.subscription.deleted find a row recorded from the checkout session.
     form.set("subscription_data[metadata][shipsite_checkout_session]", "{CHECKOUT_SESSION_ID}");
+    if (meta.shipsite_vid) form.set("subscription_data[metadata][shipsite_vid]", meta.shipsite_vid);
   }
   // Pro monthly's first month for $1: a Stripe promotion code (once, $8 off,
   // first-time customers only). STRIPE_INTRO_PROMO is set per environment.
@@ -817,7 +823,79 @@ async function payCheckout(request, env, url) {
     ...(meta.shipsite_variant ? { variant: meta.shipsite_variant } : {}),
     ...(moment ? { moment } : {}),
   });
+  // The hosted page opened, so this checkout can now be abandoned: record it
+  // against the visitor id (recovery step 8). On conflict the original
+  // deadline_at stands — a second checkout attempt never resets the timer —
+  // and recovered/dismissed are left alone: a dismissed visitor is never
+  // reminded again.
+  if (env.DB && meta.shipsite_vid) {
+    try {
+      await env.DB.prepare(
+        `INSERT INTO abandoned_checkouts (vid, tier, price_usd, billing, created_at, deadline_at)
+         VALUES (?1, ?2, ?3, ?4, ?5, ?6)
+         ON CONFLICT(vid) DO UPDATE SET tier = excluded.tier, price_usd = excluded.price_usd,
+           billing = excluded.billing, created_at = excluded.created_at`,
+      ).bind(
+        meta.shipsite_vid,
+        plan.id,
+        plan.price_usd,
+        plan.billing,
+        new Date().toISOString(),
+        new Date(Date.now() + 72 * 60 * 60 * 1000).toISOString(),
+      ).run();
+    } catch (err) {
+      console.error(`abandonment-record:${err?.message ?? err}`);
+    }
+  }
   return redirect(data.url, 303);
+}
+
+// ---- abandoned-checkout recovery (conversion step 8) -----------------------
+// One payment recovered, once, with the visitor's consent: the reminder
+// appears only while the offer is really live (not recovered, not dismissed,
+// deadline in the future), and "No thanks" (POST dismiss) ends it for good.
+// The price shown comes from this site's own plan table — nothing invented.
+async function markAbandonRecovered(env, vid) {
+  if (!env.DB) return;
+  const id = String(vid ?? "");
+  if (!/^[0-9a-f]{8,64}$/.test(id)) return;
+  try {
+    await env.DB.prepare(`UPDATE abandoned_checkouts SET recovered = 1 WHERE vid = ?1`).bind(id).run();
+  } catch (err) {
+    console.error(`abandonment-recovered:${err?.message ?? err}`);
+  }
+}
+
+async function payAbandonment(request, env, url) {
+  if (!env.DB) return json({ active: false });
+  if (request.method === "POST") {
+    // The page sends vid and dismiss in the JSON body; the query string is
+    // accepted too so the endpoint reads either way.
+    const body = await request.json().catch(() => ({}));
+    const vid = String(body?.vid ?? url.searchParams.get("vid") ?? "").trim();
+    if (!/^[0-9a-f]{8,64}$/.test(vid)) return json({ active: false });
+    if (body && body.dismiss === true) {
+      await env.DB.prepare(`UPDATE abandoned_checkouts SET dismissed = 1 WHERE vid = ?1`).bind(vid).run();
+      await recordEvent(env, "recovery_dismissed", { path: url.pathname, tier: body.tier ?? null });
+    }
+    return json({ ok: true });
+  }
+  const vid = (url.searchParams.get("vid") ?? "").trim();
+  if (!/^[0-9a-f]{8,64}$/.test(vid)) return json({ active: false });
+  const row = await env.DB.prepare(
+    `SELECT tier, price_usd, billing, deadline_at, recovered, dismissed FROM abandoned_checkouts WHERE vid = ?1`,
+  ).bind(vid).first();
+  const plan = CHECKOUT_PLAN_IDS.has(String(row?.tier)) ? PLANS.find((p) => p.id === row.tier) : null;
+  if (!row || !plan || row.recovered || row.dismissed) return json({ active: false });
+  if (!row.deadline_at || new Date(String(row.deadline_at)).getTime() <= Date.now()) return json({ active: false });
+  return json({
+    active: true,
+    tier: plan.id,
+    label: plan.label,
+    price_usd: row.price_usd,
+    billing: row.billing,
+    deadline_at: row.deadline_at,
+  });
 }
 
 async function setPlan(env, email, plan, processorRef, status) {
@@ -874,6 +952,8 @@ async function readSession(env, sessionId) {
   const subId = typeof session.subscription === "string" ? session.subscription : session.subscription?.id;
   const ref = String(session.mode === "subscription" && subId ? subId : (session.id ?? "checkout"));
   await setPlan(env, email, plan, ref, "active");
+  // Recovery step 8: a paid session closes the abandoned-checkout record.
+  await markAbandonRecovered(env, session?.metadata?.shipsite_vid);
   return { plan, session, email };
 }
 
@@ -936,6 +1016,9 @@ async function payWebhook(request, env) {
       const props = { plan_id: plan.id, plan: plan.id, amount_usd: amount, offer: meta.shipsite_offer ?? undefined, moment: meta.shipsite_moment ?? undefined, ref: meta.shipsite_ref ?? undefined, session_id: obj.id ?? null };
       await recordPayEvent(env, "checkout_completed", props);
       await recordPayEvent(env, "purchase", props);
+      // Conversion step 8: the payment closes the abandoned-checkout record,
+      // so this visitor is never reminded about that checkout again.
+      await markAbandonRecovered(env, meta?.shipsite_vid);
     }
   } else if (type === "customer.subscription.deleted") {
     const ref = String(obj?.id ?? "");
@@ -1026,6 +1109,7 @@ async function route(request, env, url) {
   if (path === "/api/pay/return" && method === "GET") return payReturn(request, env, url);
   if (path === "/api/pay/webhook" && method === "POST") return payWebhook(request, env);
   if (path === "/api/pay/portal" && (method === "GET" || method === "POST")) return payPortal(request, env, url);
+  if (path === "/api/pay/abandonment" && (method === "GET" || method === "POST")) return payAbandonment(request, env, url);
 
   return json({ error: "not_found" }, 404);
 }
