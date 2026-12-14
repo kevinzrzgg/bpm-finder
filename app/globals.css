@@ -832,6 +832,18 @@ a.account-upgrade:hover {
   white-space: nowrap;
   vertical-align: middle;
 }
+/* The layout kit's scroll wrapper class: app/frame.css defines it, but that
+   sheet is only preloaded on real pages, never applied as a stylesheet, so
+   .ss-scroll must carry its own scrolling here or a table wider than the
+   viewport pushes the whole document sideways. */
+.ss-scroll {
+  max-inline-size: 100%;
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+}
+.ss-scroll > table {
+  min-inline-size: 100%;
+}
 /* Tables fit a phone: cells wrap instead of pushing the table past the
    viewport, and the library table drops its desktop min-width. */
 @media (max-width: 900px) {
@@ -840,6 +852,13 @@ a.account-upgrade:hover {
   .batch-table th,
   .batch-table td {
     white-space: normal;
+  }
+  /* A two-word header ("Typical error") squeezed into an ~87px column breaks
+     onto two lines. Keeping header words on one line widens the column to the
+     header's own width; the table then scrolls inside its wrapper
+     (.ss-scroll / .data-table-wrap) when the columns no longer fit the phone. */
+  .data-table th {
+    white-space: nowrap;
   }
   /* Plan names stay on one line. At 390px the last column was ~90px and
      "Pro Lifetime" wrapped onto two lines and was cut off. On a phone the
