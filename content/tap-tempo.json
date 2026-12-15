@@ -228,7 +228,7 @@
     },
     {
       "question": "Can I find the BPM without uploading anything?",
-      "answer": "Yes. Tap along on the pad at the top of this page — only your tap times are processed, and they never leave the browser. For a file analysis that also stays on your device, the [BPM Finder](/) runs the whole detection locally."
+      "answer": "Yes. Tap along on the pad at the top of this page — only your tap times are processed, and they never leave the browser. For a file analysis that also stays on your device, the [BPM Finder](/) runs the whole detection locally. And once you have a BPM, the [tempo calculator](/tempo-calculator/) turns it into beat, bar and delay times."
     }
   ],
   "schema": {

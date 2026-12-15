@@ -15,6 +15,7 @@ import { usePathname } from "next/navigation";
 import { pageEntrance, track } from "../../lib/analytics";
 import type { SiteConfig } from "../../lib/site-config";
 import type { UiStrings } from "../../lib/ui-strings";
+import { AccountArea } from "../AccountArea";
 
 function normalizePath(p: string | null | undefined): string {
   if (!p || p === "/") return "/";
@@ -138,6 +139,7 @@ export function SiteHeader({ config, path, strings, currentPath }: HeaderProps) 
           ))}
         </nav>
         <div className="header-cta">
+          <AccountArea labels={{ signIn: strings.signInGoogle, signOut: strings.signOut, upgrade: strings.upgradeToPro, account: strings.accountLink, manage: strings.manageBilling }} />
           <a className="btn btn-primary" href={ctaHref}>
             {strings.headerCta}
           </a>
@@ -175,6 +177,7 @@ export function SiteHeader({ config, path, strings, currentPath }: HeaderProps) 
             ))}
           </div>
         ))}
+        <AccountArea layout="list" labels={{ signIn: strings.signInGoogle, signOut: strings.signOut, upgrade: strings.upgradeToPro, account: strings.accountLink, manage: strings.manageBilling }} />
         <a className="btn btn-primary" href={ctaHref} onClick={close}>
           {strings.headerCta}
         </a>
