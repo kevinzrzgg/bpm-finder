@@ -18,6 +18,7 @@ import { PrivacyPage } from "./PrivacyPage";
 import { RefundPolicyPage } from "./RefundPolicyPage";
 import { SongKeyFinderPage } from "./SongKeyFinderPage";
 import { TapTempoPage } from "./TapTempoPage";
+import { TempoCalculatorPage } from "./TempoCalculatorPage";
 import { TermsPage } from "./TermsPage";
 
 // AUTO-COMPOSED by the per-route native authoring pass — entries are
@@ -45,6 +46,7 @@ export const nativeRoutes: Record<string, ComponentType<NativeRouteProps>> = {
   "/refund-policy/": RefundPolicyPage,
   "/song-key-finder/": SongKeyFinderPage,
   "/tap-tempo/": TapTempoPage,
+  "/tempo-calculator/": TempoCalculatorPage,
   "/terms/": TermsPage,
 };
 

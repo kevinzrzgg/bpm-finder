@@ -1,0 +1,118 @@
+{
+  "title": "Tempo Calculator — BPM to Beat, Bar & Delay Times",
+  "description": "Enter a BPM and get beat length in ms, bar duration and quarter, eighth and dotted delay times. Free tempo calculator with a producer's usage guide.",
+  "h1": "Tempo Calculator: Turn BPM into Beat, Bar and Delay Times",
+  "heroText": "Type a BPM and the tempo calculator converts it on the spot: the beat length in milliseconds, the duration of one bar, and the straight, dotted and half-beat delay times your plugins ask for. It runs the same conversion engine as our BPM calculator in reverse — there, beats and time become BPM; here, BPM becomes the numbers you type into a delay, reverb or LFO. Everything computes in your browser: free, no sign-up, nothing sent anywhere.",
+  "ctas": [
+    {
+      "label": "Convert a BPM",
+      "href": "/tempo-calculator/",
+      "primary": true
+    },
+    {
+      "label": "No BPM yet? Tap it out",
+      "href": "/tap-tempo/"
+    }
+  ],
+  "sections": [
+    {
+      "id": "beat-length-formula",
+      "title": "The formula behind the conversion",
+      "body": "One beat in milliseconds is 60,000 divided by the BPM — 60,000 is how many milliseconds a minute holds, and dividing it by the beats in that minute gives the length of each one. Worked by hand at 120 BPM: 60,000 ÷ 120 = 500 ms per beat. Every other number the tool returns is built from that single line — double or halve the beat for the note divisions, multiply it by four for a bar in 4/4."
+    },
+    {
+      "id": "note-values-at-a-glance",
+      "title": "One bar and the common note values",
+      "body": "The table reads straight off that formula at 120 BPM, so you can take a duration without recomputing it. For any other tempo, enter the BPM in the calculator above and the same values update in place.",
+      "items": [
+        {
+          "title": "Whole note — one bar in 4/4",
+          "body": "2,000 ms (2 seconds): four beats of 500 ms each."
+        },
+        {
+          "title": "Half note — half a bar",
+          "body": "1,000 ms: two beats."
+        },
+        {
+          "title": "Quarter note — one beat",
+          "body": "500 ms: the beat length itself."
+        },
+        {
+          "title": "Eighth note — half a beat",
+          "body": "250 ms: the beat cut in two."
+        },
+        {
+          "title": "Sixteenth note — a quarter of a beat",
+          "body": "125 ms: the beat cut in four."
+        }
+      ]
+    },
+    {
+      "id": "delay-times-at-120",
+      "title": "Worked example: delay times at 120 BPM",
+      "body": "This is the part a BPM number alone never gives you — the actual milliseconds to type into a delay plugin. At 120 BPM the beat is 500 ms, and every delay subdivision falls out of it:",
+      "items": [
+        {
+          "title": "Straight delays",
+          "body": "Quarter note 500 ms, eighth note 250 ms, sixteenth note 125 ms — the table's rows again, read as delay settings."
+        },
+        {
+          "title": "Dotted delays",
+          "body": "A dot adds half the note's length: dotted quarter 750 ms, dotted eighth 375 ms, dotted sixteenth 187.5 ms."
+        },
+        {
+          "title": "Bar and half-bar delays",
+          "body": "Half a bar 1,000 ms, one full bar 2,000 ms — long echoes that land on the next downbeat instead of crowding the current one."
+        }
+      ]
+    },
+    {
+      "id": "using-the-numbers",
+      "title": "What to do with these numbers",
+      "body": "Milliseconds are the language your plugins actually speak. Three places a tempo conversion earns its keep in a session:",
+      "items": [
+        {
+          "title": "Set the delay time to match the tempo",
+          "body": "Switch the delay from beat-synced to milliseconds and type the subdivision you hear in your head — a quarter-note echo at 120 BPM is 500 ms, an eighth is 250 ms. Millisecond mode keeps the echo locked even when the host's sync misreads a project tempo."
+        },
+        {
+          "title": "Time a reverb to the bar",
+          "body": "A pre-delay of a sixteenth (125 ms at 120 BPM) keeps the dry signal ahead of the wash, and a decay around one bar (2,000 ms) lets the tail clear before the next phrase starts — vocals and leads stay legible instead of smearing."
+        },
+        {
+          "title": "Sync an LFO to a note division",
+          "body": "A filter or tremolo LFO set in Hz follows the same conversion: an eighth-note wobble at 120 BPM cycles twice per beat, which is 250 ms — or 4 Hz. Match the LFO rate to a division and the movement locks to the grid."
+        },
+        {
+          "title": "When dotted or half-beat is the right choice",
+          "body": "A dotted eighth (375 ms at 120 BPM) is the classic skipping pulse of trance and techno — the echo falls between the grid's notes and drives the groove forward. A half-beat (eighth, 250 ms) doubles the rhythm tightly without the swing; reach for it when you want density, and for the dotted value when you want push."
+        }
+      ]
+    },
+    {
+      "id": "related-tools",
+      "title": "The other direction, and the rest of the kit",
+      "body": "If you have the numbers but need the tempo, the [BPM calculator](/bpm-calculator/) runs this same engine the opposite way — beats and elapsed time in, BPM out. When there is no file and no count yet, [tap tempo](/tap-tempo/) turns your keystrokes into a BPM you can bring straight back here, and the [homepage finder](/) measures tempo and key from an audio file itself.",
+      "items": [
+        {
+          "title": "Convert a BPM now",
+          "body": "Everything above updates from one number: [enter your BPM in the tempo calculator](/tempo-calculator/) at the top of this page and read off the beat, bar and delay times."
+        }
+      ]
+    }
+  ],
+  "faq": [
+    {
+      "question": "What does a tempo calculator do?",
+      "answer": "It converts a tempo into time. You give it a BPM; it returns the length of one beat in milliseconds, the duration of a bar, and the delay times for the common note divisions — straight, dotted and bar-length — so the numbers are ready for any plugin that thinks in milliseconds."
+    },
+    {
+      "question": "Why are the results in milliseconds?",
+      "answer": "Because that is what audio plugins ask for. Delays, reverbs and LFOs are set in milliseconds or Hertz, not in BPM, so a tempo on its own cannot be typed into them — the conversion turns the BPM into units the plugin accepts."
+    },
+    {
+      "question": "Do the results work in any DAW?",
+      "answer": "Yes. Milliseconds are universal, so the same values apply whether you set them in Ableton Live, FL Studio, Logic Pro or any other host — the conversion happens before the DAW is involved."
+    }
+  ]
+}

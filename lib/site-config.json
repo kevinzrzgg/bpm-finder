@@ -440,6 +440,17 @@
       "verdict": "not_applicable",
       "publicExposure": true,
       "lastModified": "2026-12-14"
+    },
+    {
+      "path": "/tempo-calculator/",
+      "contentKey": "tempo-calculator",
+      "role": "tool_variant",
+      "title": "Tempo Calculator — BPM to Beat, Bar & Delay Times",
+      "description": "Enter a BPM and get beat length in ms, bar duration and quarter, eighth and dotted delay times. Free tempo calculator with a producer's usage guide.",
+      "index": true,
+      "navLabel": "Tempo Calculator",
+      "lastModified": "2026-12-15",
+      "canonical": "/tempo-calculator/"
     }
   ],
   "nav": [
@@ -450,13 +461,40 @@
     {
       "label": "Pricing",
       "href": "/pricing/"
-    },
-    {
-      "label": "BPM & Key Finder",
-      "href": "/bpm-key-finder/"
     }
   ],
-  "navGroups": [],
+  "navGroups": [
+    {
+      "label": "Tools",
+      "items": [
+        {
+          "label": "Tap Tempo",
+          "href": "/tap-tempo/"
+        },
+        {
+          "label": "BPM & Key Finder",
+          "href": "/bpm-key-finder/"
+        },
+        {
+          "label": "Tempo Calculator",
+          "href": "/tempo-calculator/"
+        }
+      ]
+    },
+    {
+      "label": "Learn",
+      "items": [
+        {
+          "label": "BPM Finder vs Tunebat",
+          "href": "/bpm-finder-vs-tunebat/"
+        },
+        {
+          "label": "How to Find the BPM of a Song",
+          "href": "/how-to-find-the-bpm-of-a-song/"
+        }
+      ]
+    }
+  ],
   "navMore": [],
   "design": {
     "background": "#14110b",
@@ -2110,6 +2148,10 @@
         {
           "label": "BPM Calculator",
           "href": "/bpm-calculator/"
+        },
+        {
+          "label": "Tempo Calculator",
+          "href": "/tempo-calculator/"
         }
       ]
     },
