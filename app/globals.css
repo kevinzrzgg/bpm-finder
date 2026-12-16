@@ -1513,6 +1513,13 @@ button:not(:disabled){cursor:pointer}
 .btn-secondary{border-color:var(--line);color:var(--text)}
 .btn-secondary:hover{border-color:var(--accent)}
 .link-quiet{display:inline-flex;align-items:center;min-height:24px;padding:0;border:0;background:none;color:var(--accent);text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+.link-inline{color:var(--accent);text-decoration:underline;text-underline-offset:3px}
+/* ---- billing period switch (/pricing): room between the two labels and a
+   pressed state that reads as pressed — .deck-pill (recipe) carries the pill
+   fill; the recipe has no gap rule, so the switch spacing lives here. ---- */
+.billing-toggle{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:16px}
+.billing-toggle .deck-pill{min-height:36px;cursor:pointer}
+.billing-toggle .deck-pill[aria-pressed="true"]{font-weight:700}
 .link-quiet:hover{color:var(--text)}
 
 /* ---- result finishing action (Export CSV): a real button with a 40px+ hit box ---- */

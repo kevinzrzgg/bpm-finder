@@ -45,7 +45,7 @@
         },
         {
           "title": "Key and Camelot code",
-          "body": "The musical key shown with its Camelot code, the number-and-letter pair DJs use for harmonic mixing. Our [Song Key Finder](/song-key-finder/) goes deeper on this."
+          "body": "The musical key shown with its Camelot code, the number-and-letter pair DJs use for harmonic mixing. Our [song key finder](/song-key-finder/) goes deeper on this."
         },
         {
           "title": "Confidence score",
@@ -92,7 +92,7 @@
     {
       "id": "three-ways",
       "title": "Three ways to find a song's tempo",
-      "body": "Each method answers a slightly different situation. Pick the one that matches what you have in hand — [tap tempo](/tap-tempo/) and the [BPM calculator](/bpm-calculator/) sit on their own pages.",
+      "body": "Each method answers a slightly different situation. Pick the one that matches what you have in hand — [tap tempo](/tap-tempo/) and the [bpm calculator](/bpm-calculator/) sit on their own pages.",
       "table": {
         "caption": "Three ways to find a song's BPM",
         "columns": [

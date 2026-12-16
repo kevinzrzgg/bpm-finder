@@ -203,7 +203,7 @@
         },
         {
           "title": "Production and remixing",
-          "body": "Set the project tempo to a sample's BPM before you chop it, so loops land on the grid without warping."
+          "body": "Set the project tempo to a sample's BPM before you chop it, so loops land on the grid without warping. Not sure of the sample's tempo yet? The [bpm calculator](/bpm-calculator/) works it out from the loop's length and beat count."
         }
       ]
     },
