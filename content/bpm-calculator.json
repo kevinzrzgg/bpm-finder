@@ -23,7 +23,7 @@
       "steps": [
         {
           "title": "Count the beats",
-          "body": "Pick a clear, steady part of the song and count each beat you hear. Sixteen or thirty-two beats is enough for a reliable answer; the longer the count, the steadier the result."
+          "body": "Pick a clear, steady part of the song and count each beat you hear — musicians call this [counting](https://en.wikipedia.org/wiki/Counting_%28music%29), and grouping the beats in fours keeps the count honest over long stretches. Sixteen or thirty-two beats is enough for a reliable answer; the longer the count, the steadier the result."
         },
         {
           "title": "Time that stretch",
@@ -48,7 +48,7 @@
     {
       "id": "next-steps",
       "title": "From tempo to the rest of the track",
-      "body": "Tempo is one of the two numbers DJs and producers match first. For the other one, the [guide to finding a song's BPM](/how-to-find-the-bpm-of-a-song/) walks through five ways to measure a tempo, including this one. And once you have the tempo, the [tempo calculator](/tempo-calculator/) turns it into beat, bar and delay times in milliseconds."
+      "body": "Tempo is one of the two numbers DJs and producers match first; [Wikipedia's tempo article](https://en.wikipedia.org/wiki/Tempo) covers what the number describes and where each style's range sits. For the other one, the [guide to finding a song's BPM](/how-to-find-the-bpm-of-a-song/) walks through five ways to measure a tempo, including this one. And once you have the tempo, the [tempo calculator](/tempo-calculator/) turns it into beat, bar and delay times in milliseconds."
     }
   ],
   "faq": [

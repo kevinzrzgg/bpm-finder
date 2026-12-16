@@ -19,7 +19,7 @@
     {
       "id": "how-it-works",
       "title": "How the key reading works",
-      "body": "The tool listens to the pitches in your file and works out which note the music resolves to — that note, major or minor, is the song key. It reports the key in two forms at once: the note name musicians read and the Camelot code DJ software sorts by.",
+      "body": "The tool listens to the pitches in your file and works out which note the music resolves to — that note, major or minor, is the song key. It reports the key in two forms at once: the note name musicians read and the Camelot code DJ software sorts by. That is the core of a song key finder: the reading is made for you in both forms, so you act on it instead of deriving it.",
       "steps": [
         {
           "title": "Drop your file",
@@ -38,7 +38,7 @@
     {
       "id": "camelot-chart",
       "title": "Camelot chart: every code and what mixes with it",
-      "body": "The Camelot wheel gives each musical key a number from 1 to 12 and a letter — A for minor, B for major. Read your code in the table, then follow the adjacent codes to the tracks that will sound settled against it.",
+      "body": "The Camelot wheel gives each musical key a number from 1 to 12 and a letter — A for minor, B for major. Read your code in the table, then follow the adjacent codes to the tracks that will sound settled against it. Run a track through this song key finder and its code appears here ready to read.",
       "table": {
         "caption": "Camelot codes for all 24 major and minor keys, with the codes that mix harmonically",
         "columns": [
@@ -365,7 +365,7 @@
     {
       "id": "harmonic-mixing",
       "title": "Harmonic mixing without the theory",
-      "body": "Harmonic mixing means choosing the next track whose key will not clash with the one playing. The Camelot system turns that into counting: as [Mixed In Key](https://mixedinkey.com/harmonic-mixing-guide/), the publisher of the system, explains in its guide, a track at 5A mixes smoothly into 4A or 6A, into 5B (the same number, the major key), and back into 5A itself.",
+      "body": "Harmonic mixing means choosing the next track whose key will not clash with the one playing. The Camelot system turns that into counting: as [Mixed In Key](https://mixedinkey.com/harmonic-mixing-guide/), the publisher of the system, explains in its guide, a track at 5A mixes smoothly into 4A or 6A, into 5B (the same number, the major key), and back into 5A itself. Any track you run through a song key finder lands in this system with a code already attached, so you never place it by ear.",
       "items": [
         {
           "title": "Same letter, one number apart",
@@ -384,7 +384,7 @@
     {
       "id": "privacy-note",
       "title": "Your library stays on your machine",
-      "body": "The key detection runs entirely in the browser on your device. No copy of the file reaches a server, so analysing unreleased music or licensed stems leaks nothing. If a reading looks off, tell us what you got on the [contact page](/contact/) and include the file's name and the key you expected."
+      "body": "The key detection runs entirely in the browser on your device. No copy of the file reaches a server, so analysing unreleased music or licensed stems leaks nothing. A song key finder with no upload step also suits unreleased work, which is why the promise matters as much as the reading itself. If a reading looks off, tell us what you got on the [contact page](/contact/) and include the file's name and the key you expected."
     },
     {
       "id": "faq",
@@ -395,7 +395,7 @@
   "faq": [
     {
       "question": "Is the Camelot code the same as the musical key?",
-      "answer": "They are two ways of naming the same reading. The musical key says the note and mode, such as C minor; the Camelot code says the same thing as 5A, a number and letter designed so adjacent codes are compatible keys. Every code in the chart above maps to exactly one key, so a DJ who reads only codes and a pianist who reads only note names get the same answer from one analysis."
+      "answer": "They are two ways of naming the same reading. The musical key says the note and mode, such as C minor; the Camelot code says the same thing as 5A, a number and letter designed so adjacent codes are compatible keys. Every code in the chart above maps to exactly one key, so a DJ who reads only codes and a pianist who reads only note names get the same answer from one analysis. That is exactly what a song key finder hands over: both names at once."
     },
     {
       "question": "Does my audio file leave my computer?",
@@ -407,7 +407,7 @@
     },
     {
       "question": "Do I need to know music theory to use this?",
-      "answer": "No. You only need the code or note name the tool shows. The chart above lists what each code mixes with, so you can build a harmonically compatible set without knowing what a scale is; if you want to learn, the how-to guide on finding a song's BPM covers the tempo side step by step."
+      "answer": "No. You only need the code or note name the tool shows. The chart above lists what each code mixes with, so you can build a harmonically compatible set without knowing what a scale is; if you want to learn, the how-to guide on finding a song's BPM covers the tempo side step by step. A song key finder exists precisely so you can act on the reading without deriving anything."
     },
     {
       "question": "Why does my track show a key I did not expect?",

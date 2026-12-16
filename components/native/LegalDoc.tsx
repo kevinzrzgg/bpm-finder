@@ -32,6 +32,16 @@ export function LegalDoc({ route, content, config }: { route: string; content: P
               <section key={s.id} id={s.id}>
                 <h2>{s.title}</h2>
                 <CopyText text={s.body} />
+                {s.items?.length ? (
+                  <div className="item-grid">
+                    {s.items.map((item) => (
+                      <div key={item.title}>
+                        <h3>{item.title}</h3>
+                        <CopyText text={item.body ?? ""} />
+                      </div>
+                    ))}
+                  </div>
+                ) : null}
               </section>
             ))}
           </div>

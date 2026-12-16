@@ -20,7 +20,7 @@
     {
       "id": "what-is-a-tempo-finder",
       "title": "What a tempo finder does",
-      "body": "A tempo finder answers one question: how fast does this track run, in beats per minute (BPM)? You need that number to beatmatch two records, to practise a riff against the right click, or to set your project tempo before you start producing — and it is rarely written anywhere on the music. Most MP3s and streams carry no BPM tag at all, so you measure it yourself. There are two honest ways to do it in a browser: feed an audio file to the [BPM Finder](/), which listens to the track and reads its beat grid, or tap along with the pulse on the pad at the top of this page. Both return a BPM figure; they differ in how they measure and in how exact the answer can be. This guide covers both routes, works the same track through each so you can compare readings and error side by side, and explains the half-time / double-time judgement every tempo finder eventually leaves to you."
+      "body": "A tempo finder answers one question: how fast does this track run, in beats per minute (BPM)? You need that number to beatmatch two records, to practise a riff against the right click, or to set your project tempo before you start producing — and it is rarely written anywhere on the music. Most MP3s and streams carry no BPM tag at all, so you measure it yourself. There are two honest ways to do it in a browser: feed an audio file to the [BPM Finder](/), which listens to the track and reads its beat grid, or tap along with the pulse on the pad at the top of this page. Both return a BPM figure; they differ in how they measure and in how exact the answer can be. This guide covers both routes, works the same track through each so you can compare readings and error side by side, and explains the half-time / double-time judgement every tempo finder eventually leaves to you. Where tap tempo and the file route disagree, the sections below show how to read the gap rather than average it away."
     },
     {
       "id": "find-from-file",
@@ -44,7 +44,7 @@
     {
       "id": "how-it-works",
       "title": "No audio file? Tap the tempo",
-      "body": "A tempo finder that only takes files stops where most real situations start: the song is playing on a speaker, in a club, on vinyl, or inside a video you cannot download. Tapping covers all of them — you measure the pulse directly, and only the tap count is processed, never the audio. The tap pad sits at the top of this page.",
+      "body": "A tempo finder that only takes files stops where most real situations start: the song is playing on a speaker, in a club, on vinyl, or inside a video you cannot download. Tapping covers all of them — you measure the pulse directly, and only the tap count is processed, never the audio. The tap pad sits at the top of this page. Tap tempo beats a stopwatch here: you press on the pulse you hear, and the pad's rolling average absorbs the small slips any hand makes.",
       "steps": [
         {
           "title": "Play the track",
@@ -119,11 +119,11 @@
         {
           "title": "Uneven tapping",
           "anchor": "why-average",
-          "body": "A tap landing a few milliseconds early or late barely moves the average; a run of them swings it. Tap steady and give the pad at least eight taps before you trust the number."
+          "body": "A tap landing a few milliseconds early or late barely moves the average; a run of them swings it. Tap steady and give the pad at least eight taps before you trust the number. It is also why tap tempo averages recent taps rather than the whole run — one early press cannot wreck the figure."
         },
         {
           "title": "Live and drifting tempo",
-          "body": "A band that speeds up has no single BPM. The tap average follows you rather than locking to the first bars, so tap the section you actually care about."
+          "body": "A band that speeds up has no single BPM. The tap average follows you rather than locking to the first bars, so tap the section you actually care about. Tap tempo follows a live drummer's drift, which is what you want when the live reading is the one that matters."
         },
         {
           "title": "A loose beat grid",
@@ -134,7 +134,7 @@
     {
       "id": "tempo-ranges",
       "title": "Common tempo ranges",
-      "body": "A reading is easiest to trust when it lands where its style lives. These ranges are conventions, not laws — plenty of tracks sit outside them — but a figure far from its genre's usual band is a prompt to check for a half-time or double-time reading:",
+      "body": "A reading is easiest to trust when it lands where its style lives. These ranges are conventions, not laws — [Wikipedia's tempo article](https://en.wikipedia.org/wiki/Tempo) shows how loosely even the classical terms map to fixed speeds, and plenty of tracks sit outside them — but a figure far from its genre's usual band is a prompt to check for a half-time or double-time reading:",
       "table": {
         "caption": "Typical BPM ranges by style",
         "columns": [
@@ -199,7 +199,7 @@
         },
         {
           "title": "Practice",
-          "body": "Set a metronome or click track to the song's BPM, slow it 10–20% to learn a part, then bring the click back up to full speed."
+          "body": "Set a metronome or click track to the song's BPM, slow it 10–20% to learn a part, then bring the click back up to full speed — the [metronome](https://en.wikipedia.org/wiki/Metronome) has anchored practice like this since its invention."
         },
         {
           "title": "Production and remixing",
@@ -216,7 +216,7 @@
   "faq": [
     {
       "question": "How accurate is tap tempo?",
-      "answer": "With eight or more even taps, within one or two BPM of the track's true tempo. Your steadiness sets the ceiling and the rolling average does the rest."
+      "answer": "With eight or more even taps, within one or two BPM of the track's true tempo. Your steadiness sets the ceiling and the rolling average does the rest — a tap tempo reading is an average, not a stopwatch count, so it settles as you keep going."
     },
     {
       "question": "Is the tempo finder free to use?",
