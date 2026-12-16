@@ -43,17 +43,44 @@
       "steps": [
         {
           "title": "Open the BPM Finder",
-          "body": "The tool is ready on the [homepage](/) in the first screen. Nothing to install, nothing to sign."
+          "body": "The [homepage tool](/) is ready in the first screen — nothing to install or sign."
         },
         {
           "title": "Drop your file",
-          "body": "Drag the audio file onto the drop pad, or use Choose file to pick one. MP3, WAV, FLAC and M4A all work."
+          "body": "Drag it onto the drop pad, or pick it with Choose file. MP3, WAV, FLAC and M4A work."
         },
         {
           "title": "Read the BPM",
-          "body": "The analyser returns a BPM with a confidence score in seconds, plus the key if you want it. Re-run a cleaner section of the track if the score reads low."
+          "body": "A BPM and confidence score come back in seconds, with the key on request."
         }
-      ]
+      ],
+      "table": {
+        "caption": "What the BPM Finder returns for one file",
+        "columns": [
+          "Reading",
+          "What it tells you"
+        ],
+        "rows": [
+          {
+            "cells": [
+              "BPM",
+              "The track's tempo, with half-time and double-time candidates when the beat grid is ambiguous"
+            ]
+          },
+          {
+            "cells": [
+              "Confidence score",
+              "How sure the analyser is — re-run a cleaner section of the track if it reads low"
+            ]
+          },
+          {
+            "cells": [
+              "Key and Camelot code",
+              "The harmonic side, so one pass also sets up mixing"
+            ]
+          }
+        ]
+      }
     },
     {
       "id": "how-it-works",

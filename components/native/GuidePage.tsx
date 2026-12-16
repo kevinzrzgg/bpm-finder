@@ -1,4 +1,4 @@
-import type { PageContent, PageSection, SiteConfig } from "../../lib/content";
+import { formatUpdated, type PageContent, type PageSection, type SiteConfig } from "../../lib/content";
 import { uiStringsFor } from "../../lib/ui-strings";
 import { SiteFooter, SiteHeader, TaskEventObserver } from "../site/SiteChrome";
 import { CopyText } from "../copy/CopyText";
@@ -69,6 +69,8 @@ function FaqList({ faq }: { faq: FaqEntry[] }) {
 // /how-to-find-the-bpm-of-a-song/: a guide in the content family — head action
 // first, sections in the copy's order, FAQ, and one action back to the tool.
 export function GuidePage({ content, config }: Props) {
+  const updated = config.routes.find((r) => r.path === "/how-to-find-the-bpm-of-a-song/")?.lastModified
+    ?? content.dateModified;
   const strings = uiStringsFor(config.language ?? "en");
   const faq = ((content as unknown as { faq?: FaqEntry[] }).faq ?? []);
   const primary = content.ctas.find((c) => c.primary) ?? content.ctas[0];
@@ -101,6 +103,11 @@ export function GuidePage({ content, config }: Props) {
             </p>
           ) : null}
         </div>
+      {updated ? (
+        <p className="page-updated">
+          <time dateTime={updated}>{formatUpdated(updated)}</time>
+        </p>
+      ) : null}
       </main>
       <SiteFooter config={config} strings={strings} />
     </>

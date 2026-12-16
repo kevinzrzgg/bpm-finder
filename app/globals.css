@@ -1002,12 +1002,18 @@ a.account-upgrade:hover {
   padding: 0;
   margin: 0;
   counter-reset: s;
+  /* A step list scans as a row of numbered cards, not a stack of long
+     paragraphs: each step gets its own column, number beside a short body. */
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 20px;
 }
 .steps li {
   counter-increment: s;
-  padding: 12px 0;
-  display: flex;
-  gap: 16px;
+  padding: 0;
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  column-gap: 12px;
   align-items: baseline;
 }
 .steps li::before {
@@ -1232,10 +1238,12 @@ figcaption .credit {
   font-weight: 600;
   font-size: 18px;
   margin-bottom: 4px;
+  grid-column: 2;
 }
 .steps p {
   margin: 0;
   color: var(--text-dim);
+  grid-column: 2;
 }
 .item-grid {
   display: grid;
