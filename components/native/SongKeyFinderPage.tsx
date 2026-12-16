@@ -64,11 +64,37 @@ function CamelotSection({ section }: { section: PageSection }) {
   );
 }
 
+// TextSection carries prose, a supporting fact table (in the layout kit's
+// scroll wrapper) and item cards — whichever shape the section's copy takes.
 function TextSection({ section }: { section: PageSection }) {
+  const table = section.table;
   return (
     <section id={section.id} className="section">
       <h2>{section.title}</h2>
       {section.body ? <p className="section-lede"><CopyText text={section.body} /></p> : null}
+      {table ? (
+        <div className="ss-scroll">
+          <table className="data-table fact-table">
+            <caption className="visually-hidden">{table.caption}</caption>
+            <thead>
+              <tr>
+                {table.columns.map((c) => (
+                  <th key={c} scope="col">{c}</th>
+                ))}
+              </tr>
+            </thead>
+            <tbody>
+              {table.rows.map((row) => (
+                <tr key={row.cells[0] ?? undefined}>
+                  {row.cells.map((cell, i) => (
+                    <td key={i} data-label={table.columns[i]}><CopyText text={cell} /></td>
+                  ))}
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      ) : null}
       {section.items?.length ? (
         <div className="item-grid">
           {section.items.map((item) => (

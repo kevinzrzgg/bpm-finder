@@ -50,7 +50,7 @@
     {
       "id": "delay-times-at-120",
       "title": "Worked example: delay times at 120 BPM",
-      "body": "This is the part a BPM number alone never gives you — the actual milliseconds to type into a delay plugin. Every delay subdivision below falls out of the beat length the formula gave:",
+      "body": "This is the part a BPM number alone never gives you — the actual milliseconds to type into a [delay](https://en.wikipedia.org/wiki/Delay_%28audio_effect%29) plugin. Every delay subdivision below falls out of the beat length the formula gave:",
       "items": [
         {
           "title": "Straight delays",
@@ -62,7 +62,7 @@
         },
         {
           "title": "Bar and half-bar delays",
-          "body": "Half a bar 1,000 ms, one full bar 2,000 ms — long echoes that land on the next downbeat instead of crowding the current one."
+          "body": "The half-bar and whole-bar rows of the table are the long echoes: they land on the next downbeat instead of crowding the current one."
         }
       ]
     },
@@ -77,15 +77,15 @@
         },
         {
           "title": "Time a reverb to the bar",
-          "body": "A pre-delay of a sixteenth (125 ms) keeps the dry signal ahead of the wash, and a decay around one bar (2,000 ms) lets the tail clear before the next phrase starts — vocals and leads stay legible instead of smearing."
+          "body": "A [reverb](https://en.wikipedia.org/wiki/Reverberation) tail is timed the same way: a pre-delay of a sixteenth keeps the dry signal ahead of the wash, and a decay around one bar lets the tail clear before the next phrase starts — vocals and leads stay legible instead of smearing."
         },
         {
           "title": "Sync an LFO to a note division",
-          "body": "A filter or tremolo LFO set in Hz follows the same conversion: an eighth-note wobble at 120 BPM cycles twice per beat, which is 250 ms — or 4 Hz. Match the LFO rate to a division and the movement locks to the grid."
+          "body": "A filter or tremolo LFO set in Hz follows the same conversion: an eighth-note wobble at 120 BPM cycles twice per beat, which is 4 Hz. Match the LFO rate to a division and the movement locks to the grid."
         },
         {
           "title": "When dotted or half-beat is the right choice",
-          "body": "A dotted eighth (375 ms) is the classic skipping pulse of trance and techno — the echo falls between the grid's notes and drives the groove forward. A half-beat (eighth, 250 ms) doubles the rhythm tightly without the swing; reach for it when you want density, and for the dotted value when you want push."
+          "body": "A dotted eighth (375 ms) is the classic skipping pulse of trance and techno — the echo falls between the grid's notes and drives the groove forward. A half-beat (the eighth row) doubles the rhythm tightly without the swing; reach for it when you want density, and for the dotted value when you want push."
         }
       ]
     },

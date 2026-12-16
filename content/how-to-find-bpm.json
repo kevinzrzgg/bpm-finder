@@ -48,7 +48,7 @@
     {
       "id": "way-metronome",
       "title": "5. Check against a metronome",
-      "body": "The way to verify every other method. Set a metronome near your guess and adjust until the clicks land exactly on the beats. If they keep sliding apart, your guess is off; if the song fits at 80 and 160, you have found the half/double pair and you choose by feel. The finder on this site has a click-along metronome built in, so checking costs nothing extra."
+      "body": "The way to verify every other method. Set a [metronome](https://en.wikipedia.org/wiki/Metronome) near your guess and adjust until the clicks land exactly on the beats. If they keep sliding apart, your guess is off; if the song fits at 80 and 160, you have found the half/double pair and you choose by feel. The finder on this site has a click-along metronome built in, so checking costs nothing extra."
     },
     {
       "id": "choosing",
@@ -59,7 +59,7 @@
   "faq": [
     {
       "question": "What does BPM actually measure?",
-      "answer": "Beats per minute: how many steady pulses the music carries in one minute. Dance music sits roughly between 120 and 130, hip-hop between 70 and 100, drum and bass around 170–180."
+      "answer": "[Beats per minute](https://en.wikipedia.org/wiki/Tempo): how many steady pulses the music carries in one minute. Dance music sits roughly between 120 and 130, hip-hop between 70 and 100, drum and bass around 170–180."
     },
     {
       "question": "Why do two tools give different BPMs for the same song?",

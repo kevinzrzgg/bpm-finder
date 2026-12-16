@@ -91,7 +91,7 @@
       "id": "method-streaming-metadata",
       "aside": true,
       "title": "Method 4: streaming metadata and tempo databases",
-      "body": "Services like Tunebat, and the metadata carried by some streaming platforms, list a BPM for millions of tracks with zero listening on your part. That speed is real and it is the fastest of the four — but the number is submitted or scraped, not measured for your file, and it carries no confidence information. Listings are sometimes half or double the true tempo, sometimes rounded to a whole number that is a few BPM off, and sometimes describe a different master of the track than the one you play. Treat metadata as a starting hypothesis: check it with one of the methods above before you mix against it.",
+      "body": "Services like [Tunebat](https://tunebat.com), and the metadata carried by some streaming platforms, list a BPM for millions of tracks with zero listening on your part. That speed is real and it is the fastest of the four — but the number is submitted or scraped, not measured for your file, and it carries no confidence information. Listings are sometimes half or double the true tempo, sometimes rounded to a whole number that is a few BPM off, and sometimes describe a different master of the track than the one you play. Treat metadata as a starting hypothesis: check it with one of the methods above before you mix against it.",
       "items": [
         {
           "title": "Works best when",
