@@ -84,6 +84,15 @@ const PLANS = [
   { id: "free", label: "Free", storage: "free", price_usd: 0, billing: "none", price_var: "",
     limits: FREE_LIMITS,
     benefits: ["Unlimited local analysis", "Batch queue and CSV export", "Confidence and half/double-time candidates", "Tap tempo"] },
+  { id: "pro", label: "Pro", storage: "pro_monthly", price_usd: 9, billing: "monthly", price_var: "WAFFO_PRODUCT_PRO",
+    limits: { synced_tracks_per_library: 500, bulk_fix_tracks_per_batch: 500, saved_analysis_settings: true, priority_email_support: true },
+    benefits: ["Everything in Free", "Cross-device library sync, up to 500 tracks", "Bulk octave fix: select every double-time track and halve them all at once", "Saved analysis settings applied to every new batch", "Priority email support"] },
+  { id: "pro-annual", label: "Pro yearly", storage: "pro_annual", price_usd: 90, billing: "yearly", price_var: "WAFFO_PRODUCT_PRO_ANNUAL",
+    limits: { synced_tracks_per_library: 500, bulk_fix_tracks_per_batch: 500, saved_analysis_settings: true, priority_email_support: true },
+    benefits: ["Everything in Pro, billed once a year"] },
+  { id: "pro-lifetime", label: "Pro Lifetime", storage: "pro_lifetime", price_usd: 99, billing: "once", price_var: "WAFFO_PRODUCT_PRO_LIFETIME",
+    limits: { synced_tracks_per_library: 1000, bulk_fix_tracks_per_batch: 500, saved_analysis_settings: true, priority_email_support: true },
+    benefits: ["One payment, Pro for good — no renewal, ever", "Library sync up to 1000 tracks", "Bulk octave fix and saved settings, like Pro"] },
 ];
 
 // The checkout link's ?plan= takes a tier id; the older storage ids still work.

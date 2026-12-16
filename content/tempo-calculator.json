@@ -92,7 +92,7 @@
     {
       "id": "related-tools",
       "title": "The other direction, and the rest of the kit",
-      "body": "If you have the numbers but need the tempo, the [BPM calculator](/bpm-calculator/) runs this same engine the opposite way — beats and elapsed time in, BPM out. When there is no file and no count yet, [tap tempo](/tap-tempo/) turns your keystrokes into a BPM you can bring straight back here, and the [homepage finder](/) measures tempo and key from an audio file itself.",
+      "body": "If you have the numbers but need the tempo, the [bpm calculator](/bpm-calculator/) runs this same engine the opposite way — beats and elapsed time in, BPM out. When there is no file and no count yet, [tap tempo](/tap-tempo/) turns your keystrokes into a BPM you can bring straight back here, and the [homepage finder](/) measures tempo and key from an audio file itself.",
       "items": [
         {
           "title": "Convert a BPM now",
