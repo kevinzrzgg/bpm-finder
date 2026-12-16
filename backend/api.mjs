@@ -139,8 +139,8 @@ function payPriceId(env, plan) {
 }
 
 // A tier is sellable only when the contract prices it with a Waffo product id
-// (a WAFFO_PRODUCT_* var in wrangler.toml). This version sells nothing: the
-// pricing contract has no paid tiers, so no tier carries one.
+// (a WAFFO_PRODUCT_* var in wrangler.toml). Pro carries one: the owner priced
+// it at $1 the first month, then $9/mo (the trial amount is set on the product).
 function hasSellablePlans(env) {
   return PLANS.some((p) => p.id !== "free" && payPriceId(env, p));
 }
@@ -760,9 +760,9 @@ function payHtmlPage(title, message, status, extra) {
 }
 
 async function payCheckout(request, env, url) {
-  // This version sells nothing: the pricing contract has no paid tiers, so a
+  // No tier carries a WAFFO_PRODUCT_* var (or payments are not wired), so a
   // checkout link answers a readable 404 page instead of a payment page. The
-  // Waffo path below only runs once a tier carries a WAFFO_PRODUCT_* var.
+  // Waffo path below runs once a tier carries a WAFFO_PRODUCT_* var.
   if (!payEnabled(env) || !hasSellablePlans(env)) {
     await recordEvent(env, "checkout_error", { path: url.pathname, error: "nothing_sold" });
     return payHtmlPage("Nothing is sold here", "BPM Finder's analyzer, tap tempo, key finder and calculator all run free — there is no paid plan, so this checkout link has nothing to open. Nothing was charged.", 404);

@@ -47,10 +47,13 @@ NEXT_PUBLIC_SITE_URL = "https://prj-b4cbddc3-7bb-bpm-finder.shipsite-preview.dev
 SHIPSITE_ENVIRONMENT = "preview"
 CONTACT_MAIL_TO = "kevinzrzgg@gmail.com"
 # Waffo (the payment platform): provider + this site's one store, the same id
-# in all three vars tables. A tier sells only when the contract prices it with
-# a WAFFO_PRODUCT_* var; this version sells nothing (no paid tiers).
+# in all three vars tables. Each tier's product id below (test and live share
+# it; the merchant key decides the environment).
 PAYMENT_PROVIDER = "Waffo"
 WAFFO_STORE_ID = "STO_1hZ2VXlDB7QMInvSOLAFoJ"
+WAFFO_PRODUCT_PRO = "PROD_0rllJlCgHQo1xl4Ap3FUP5"
+WAFFO_PRODUCT_PRO_ANNUAL = "PROD_7VUPDmLlzmPq6IW5Bhvdh6"
+WAFFO_PRODUCT_PRO_LIFETIME = "PROD_12nFkT4hY4vpn0EpYQHC7M"
 # CONTACT_MAIL_TO is forwarded to the owner (verified destination of the hello@ routing rule).
 [[env.preview.send_email]]
 name = "SEND_EMAIL"
@@ -83,6 +86,9 @@ CONTACT_MAIL_TO = "kevinzrzgg@gmail.com"
 # production share the store id; the merchant key decides the environment).
 PAYMENT_PROVIDER = "Waffo"
 WAFFO_STORE_ID = "STO_1hZ2VXlDB7QMInvSOLAFoJ"
+WAFFO_PRODUCT_PRO = "PROD_0rllJlCgHQo1xl4Ap3FUP5"
+WAFFO_PRODUCT_PRO_ANNUAL = "PROD_7VUPDmLlzmPq6IW5Bhvdh6"
+WAFFO_PRODUCT_PRO_LIFETIME = "PROD_12nFkT4hY4vpn0EpYQHC7M"
 
 [[env.production.send_email]]
 name = "SEND_EMAIL"
