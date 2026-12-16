@@ -20,7 +20,21 @@
     {
       "id": "what-is-a-tempo-finder",
       "title": "What a tempo finder does",
-      "body": "A tempo finder answers one question: how fast does this track run, in beats per minute (BPM)? You need that number to beatmatch two records, to practise a riff against the right click, or to set your project tempo before you start producing — and it is rarely written anywhere on the music. Most MP3s and streams carry no BPM tag at all, so you measure it yourself. There are two honest ways to do it in a browser: feed an audio file to the [BPM Finder](/), which listens to the track and reads its beat grid, or tap along with the pulse on the pad at the top of this page. Both return a BPM figure; they differ in how they measure and in how exact the answer can be. This guide covers both routes, works the same track through each so you can compare readings and error side by side, and explains the half-time / double-time judgement every tempo finder eventually leaves to you. Where tap tempo and the file route disagree, the sections below show how to read the gap rather than average it away."
+      "body": "A tempo finder answers one question: how fast does this track run, in beats per minute (BPM)? Most MP3s and streams carry no BPM tag at all, so you measure it yourself.",
+      "items": [
+        {
+          "title": "Why you need the number",
+          "body": "To beatmatch two records, to practise a riff against the right click, or to set your project tempo before you start producing — and the tempo is rarely written anywhere on the music."
+        },
+        {
+          "title": "Two honest ways to measure it in a browser",
+          "body": "Feed an audio file to the [BPM Finder](/), which listens to the track and reads its beat grid, or tap along with the pulse on the pad at the top of this page. Both return a BPM figure; they differ in how they measure and in how exact the answer can be."
+        },
+        {
+          "title": "What this guide covers",
+          "body": "It works the same track through each route so you can compare readings and error side by side, and explains the half-time / double-time judgement every tempo finder eventually leaves to you. Where tap tempo and the file route disagree, the sections below show how to read the gap rather than average it away."
+        }
+      ]
     },
     {
       "id": "find-from-file",
