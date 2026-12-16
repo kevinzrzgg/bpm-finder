@@ -129,7 +129,17 @@
     {
       "id": "genre-tempo-key",
       "title": "Common genre tempo and key combinations",
-      "body": "Genre gives you a first guess for the tempo and warns you which way a detection is likely to lean. The table below collects the ranges that come up most in mixing work — treat them as starting points, not rules, and let the reading plus your ears settle it. Drum and bass is the classic trap: it lives at 170–176 BPM ([reference](https://en.wikipedia.org/wiki/Drum_and_bass), read 2026-12-14), but much of its drumming is written to be felt at 85, so the half-time candidate is often the number you actually mix with. If your count comes from beats and a stopwatch instead of a drop, the [BPM calculator](/bpm-calculator/) turns it into the same tempo this finder reports.",
+      "body": "Genre gives you a first guess for the tempo and warns you which way a detection is likely to lean. The table below collects the ranges that come up most in mixing work — treat them as starting points, not rules, and let the reading plus your ears settle it.",
+      "items": [
+        {
+          "title": "Drum and bass is the classic trap",
+          "body": "It lives at 170–176 BPM ([reference](https://en.wikipedia.org/wiki/Drum_and_bass), read 2026-12-14), but much of its drumming is written to be felt at 85, so the half-time candidate is often the number you actually mix with."
+        },
+        {
+          "title": "Counting beats and a stopwatch",
+          "body": "If your count comes from beats and a stopwatch instead of a drop, the [BPM calculator](/bpm-calculator/) turns it into the same tempo this finder reports."
+        }
+      ],
       "table": {
         "caption": "Typical tempo ranges and the misreads to expect, by genre",
         "columns": [

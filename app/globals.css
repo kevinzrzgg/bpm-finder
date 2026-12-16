@@ -1278,7 +1278,7 @@ figcaption .credit {
 
 /* ————— Inner-page shells ————— */
 .page-head{max-width:880px;padding-top:44px}
-.page-head h1{margin-bottom:14px}
+.page-head h1{font-size:var(--text-display);margin-bottom:14px}
 .page-head-row{display:grid;grid-template-columns:minmax(0,var(--measure)) minmax(260px,1fr);gap:40px;align-items:end;padding-top:44px}
 .page-head-row .lede{margin-bottom:0}
 .head-actions{display:flex;gap:14px;justify-content:flex-end;align-items:center;flex-wrap:wrap}

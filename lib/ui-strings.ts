@@ -96,7 +96,7 @@ const primaryStrings = {
 
   // Tap tempo counter
   tapPad: "TAP the beat",
-  tapToStart: "Tap to start",
+  tapToStart: "0 taps — tap to start",
   tapReset: "Reset taps",
   tapReadout: "{bpm} BPM · {n} taps",
   tapKeep: "Keep tapping…",

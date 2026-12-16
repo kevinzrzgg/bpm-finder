@@ -109,6 +109,7 @@ export function BpmCalculator({ strings }: Props) {
           <label htmlFor="calc-beats">{strings.calcBeats}</label>
           <input
             id="calc-beats"
+            data-tool-input="beats"
             type="number"
             min="1"
             step="1"
@@ -124,6 +125,7 @@ export function BpmCalculator({ strings }: Props) {
           <label htmlFor="calc-seconds">{strings.calcSeconds}</label>
           <input
             id="calc-seconds"
+            data-tool-input="seconds"
             type="number"
             min="0"
             step="0.1"
@@ -139,6 +141,7 @@ export function BpmCalculator({ strings }: Props) {
 
       <button
         type="button"
+        data-jtbd-action=""
         className={ready ? "btn btn-primary calc-main" : "btn btn-primary is-not-ready calc-main"}
         aria-disabled={!ready}
         onClick={calculate}
