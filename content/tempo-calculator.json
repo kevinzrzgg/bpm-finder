@@ -23,11 +23,11 @@
     {
       "id": "note-values-at-a-glance",
       "title": "One bar and the common note values",
-      "body": "The table reads straight off that formula at 120 BPM, so you can take a duration without recomputing it. For any other tempo, enter the BPM in the calculator above and the same values update in place.",
+      "body": "The table reads straight off that formula, so you can take a duration without recomputing it. For any other tempo, enter the BPM in the calculator above and the same values update in place.",
       "items": [
         {
           "title": "Whole note — one bar in 4/4",
-          "body": "2,000 ms (2 seconds): four beats of 500 ms each."
+          "body": "2,000 ms (2 seconds): four beats."
         },
         {
           "title": "Half note — half a bar",
@@ -50,11 +50,11 @@
     {
       "id": "delay-times-at-120",
       "title": "Worked example: delay times at 120 BPM",
-      "body": "This is the part a BPM number alone never gives you — the actual milliseconds to type into a delay plugin. At 120 BPM the beat is 500 ms, and every delay subdivision falls out of it:",
+      "body": "This is the part a BPM number alone never gives you — the actual milliseconds to type into a delay plugin. Every delay subdivision below falls out of the beat length the formula gave:",
       "items": [
         {
           "title": "Straight delays",
-          "body": "Quarter note 500 ms, eighth note 250 ms, sixteenth note 125 ms — the table's rows again, read as delay settings."
+          "body": "The quarter, eighth and sixteenth rows of the table again, read as delay settings."
         },
         {
           "title": "Dotted delays",
@@ -73,11 +73,11 @@
       "items": [
         {
           "title": "Set the delay time to match the tempo",
-          "body": "Switch the delay from beat-synced to milliseconds and type the subdivision you hear in your head — a quarter-note echo at 120 BPM is 500 ms, an eighth is 250 ms. Millisecond mode keeps the echo locked even when the host's sync misreads a project tempo."
+          "body": "Switch the delay from beat-synced to milliseconds and type the subdivision you hear in your head — the quarter-note echo from the table, or the eighth for a tighter repeat. Millisecond mode keeps the echo locked even when the host's sync misreads a project tempo."
         },
         {
           "title": "Time a reverb to the bar",
-          "body": "A pre-delay of a sixteenth (125 ms at 120 BPM) keeps the dry signal ahead of the wash, and a decay around one bar (2,000 ms) lets the tail clear before the next phrase starts — vocals and leads stay legible instead of smearing."
+          "body": "A pre-delay of a sixteenth (125 ms) keeps the dry signal ahead of the wash, and a decay around one bar (2,000 ms) lets the tail clear before the next phrase starts — vocals and leads stay legible instead of smearing."
         },
         {
           "title": "Sync an LFO to a note division",
@@ -85,7 +85,7 @@
         },
         {
           "title": "When dotted or half-beat is the right choice",
-          "body": "A dotted eighth (375 ms at 120 BPM) is the classic skipping pulse of trance and techno — the echo falls between the grid's notes and drives the groove forward. A half-beat (eighth, 250 ms) doubles the rhythm tightly without the swing; reach for it when you want density, and for the dotted value when you want push."
+          "body": "A dotted eighth (375 ms) is the classic skipping pulse of trance and techno — the echo falls between the grid's notes and drives the groove forward. A half-beat (eighth, 250 ms) doubles the rhythm tightly without the swing; reach for it when you want density, and for the dotted value when you want push."
         }
       ]
     },

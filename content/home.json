@@ -1,5 +1,6 @@
 {
   "title": "BPM Finder — Free Online BPM & Key Finder (No Upload)",
+  "dateModified": "2026-12-14",
   "description": "Find any song's BPM and musical key free in your browser. Drop an audio file to get tempo, key, Camelot code and a confidence score, then check the beat with a metronome.",
   "h1": "BPM Finder",
   "heroText": "Drop an audio file below and this BPM finder reads its beats per minute, musical key and Camelot code right in your browser — nothing is uploaded. You get a confidence score, half-time and double-time candidates, and a click-along metronome to check the result by ear. Free, and no sign-up.",
