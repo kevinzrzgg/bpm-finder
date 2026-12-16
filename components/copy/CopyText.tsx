@@ -12,7 +12,7 @@ export function CopyText({ text }: { text: string }) {
   while ((m = re.exec(text)) !== null) {
     if (m.index > last) nodes.push(text.slice(last, m.index));
     nodes.push(
-      <a key={key++} href={m[2]}>
+      <a key={key++} href={m[2]} className="link-inline">
         {m[1]}
       </a>,
     );

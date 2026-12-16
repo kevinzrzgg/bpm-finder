@@ -71,7 +71,7 @@ function PlansSection({ section, strings, analyzeCta, salesAllowed }: { section:
                 <span className="amount">$1</span>
                 <span className="per">first month</span>
               </div>
-              <p className="price-note only-monthly"><s>$9</s> {strings.planNoteMonthly}</p>
+              <p className="price-note only-monthly">{strings.planNoteMonthly}</p>
               <div className="price only-annual">
                 <span className="amount">$7.50</span>
                 <span className="per">/mo</span>

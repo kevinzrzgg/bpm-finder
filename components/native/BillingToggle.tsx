@@ -14,6 +14,7 @@ export function BillingToggle({ strings, children }: { strings: UiStrings; child
       <div className="billing-toggle" role="group" aria-label={strings.billingLabel}>
         <button
           type="button"
+          className="deck-pill"
           aria-pressed={billing === "month"}
           onClick={() => setBilling("month")}
         >
@@ -21,6 +22,7 @@ export function BillingToggle({ strings, children }: { strings: UiStrings; child
         </button>
         <button
           type="button"
+          className="deck-pill"
           aria-pressed={billing === "annual"}
           onClick={() => setBilling("annual")}
         >
