@@ -42,7 +42,6 @@ export function TempoCalculator() {
         { label: "Eighth note", value: beat / 2 },
         { label: "Dotted eighth", value: beat * 0.75 },
         { label: "Sixteenth note", value: beat / 4 },
-        { label: "Bar — full echo", value: beat * 4 },
       ],
     };
   }, [bpmNum, valid]);

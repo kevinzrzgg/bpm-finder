@@ -114,13 +114,20 @@ export function TapTempo({ strings, pageKeys }: { strings: UiStrings; pageKeys?:
     readout = strings.tapOnce;
   } else if (n > 1) {
     // Average the real intervals; ignore accidental double-fires (< 50 ms).
+    const raw: number[] = [];
     const intervals: number[] = [];
     for (let i = 1; i < taps.length; i++) {
       const gap = taps[i] - taps[i - 1];
+      raw.push(gap);
       if (gap >= 50) intervals.push(gap);
     }
-    if (intervals.length > 0) {
-      const avg = intervals.reduce((a, b) => a + b, 0) / intervals.length;
+    // When every gap is a sub-50 ms double-fire, the raw gaps still answer:
+    // an implausible tempo shows with the honest fast warning instead of
+    // leaving the pad on "Keep tapping…" with no output (the same rule that
+    // keeps slow taps visible).
+    const used = intervals.length > 0 ? intervals : raw;
+    if (used.length > 0) {
+      const avg = used.reduce((a, b) => a + b, 0) / used.length;
       const bpm = Math.round(60000 / avg);
       warn =
         bpm < MIN_PLAUSIBLE
