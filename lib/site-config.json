@@ -454,8 +454,14 @@
     }
   ],
   "nav": [
-    { "label": "BPM Finder", "href": "/" },
-    { "label": "Pricing", "href": "/pricing/" }
+    {
+      "label": "BPM Finder",
+      "href": "/"
+    },
+    {
+      "label": "Pricing",
+      "href": "/pricing/"
+    }
   ],
   "navGroups": [
     {
