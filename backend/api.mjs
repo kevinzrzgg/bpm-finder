@@ -709,8 +709,8 @@ function payStatus(env) {
 }
 
 // The product ids this environment's checkout charges with, read from the same
-// plan table the checkout reads. No tier carries one in this version, so the
-// catalog answers empty and nothing is sold.
+// plan table the checkout reads. Every sold tier carries a WAFFO_PRODUCT_* var
+// in wrangler.toml, so the catalog lists all three here.
 function productsAnswer(env) {
   return Object.fromEntries(
     PLANS.filter((p) => p.id !== "free" && payPriceId(env, p)).map((p) => [p.id, payPriceId(env, p)]),
@@ -760,9 +760,9 @@ function payHtmlPage(title, message, status, extra) {
 }
 
 async function payCheckout(request, env, url) {
-  // No tier carries a WAFFO_PRODUCT_* var (or payments are not wired), so a
-  // checkout link answers a readable 404 page instead of a payment page. The
-  // Waffo path below runs once a tier carries a WAFFO_PRODUCT_* var.
+  // A tier without its WAFFO_PRODUCT_* var (or payments not wired) answers a
+  // readable 404 page instead of a payment page; all three sold tiers carry
+  // their WAFFO_PRODUCT_* var, so the Waffo path below is the one that runs.
   if (!payEnabled(env) || !hasSellablePlans(env)) {
     await recordEvent(env, "checkout_error", { path: url.pathname, error: "nothing_sold" });
     return payHtmlPage("Nothing is sold here", "BPM Finder's analyzer, tap tempo, key finder and calculator all run free — there is no paid plan, so this checkout link has nothing to open. Nothing was charged.", 404);
