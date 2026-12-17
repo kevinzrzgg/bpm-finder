@@ -463,7 +463,7 @@ a.account-upgrade:hover {
   position: relative;
   cursor: pointer;
   background: var(--surface-raised);
-  border: 1.5px dashed var(--edge-strong);
+  border: 2px dashed var(--edge-strong);
   border-radius: var(--radius-control);
 }
 .drop-pad.is-dragover,
@@ -1009,9 +1009,10 @@ a.account-upgrade:hover {
   /* A step list scans as a row of numbered cards, not a stack of long
      paragraphs: each step gets its own column, number beside a short body. */
   display: grid;
-  /* 360px keeps each step's body near a 50-60-character measure at the wide
-     container (3 tracks); 300px gave ~37 characters a line on the tool pages. */
-  grid-template-columns: repeat(auto-fit, minmax(360px, 1fr));
+  /* 520px gives two tracks at the wide container, so each step's body reads
+     near a 45-75-character measure (the old 432px 3-track cards measured
+     ~30-41 characters a line); below ~1080px of container it falls to one. */
+  grid-template-columns: repeat(auto-fit, minmax(520px, 1fr));
   gap: 20px;
 }
 .steps li {
@@ -1102,6 +1103,7 @@ figcaption .credit {
 .faq-dl .faq-pair dd {
   margin: 6px 0 0;
   color: var(--text-muted);
+  max-width: var(--measure);
 }
 .faq-dl .faq-pair dd p {
   margin: 0;
@@ -1451,7 +1453,7 @@ button:not(:disabled){cursor:pointer}
 .plan-soon{display:flex;align-items:center;justify-content:flex-start;min-height:48px;margin:0;padding:0 16px;color:var(--text-dim);font-size:14px;text-align:left}
 
 /* Tap strip lives inside the analyzer tool card (dark card context) */
-.tool-card .tap-strip{background:rgba(255,255,255,0.05);border:1px solid rgba(255,255,255,0.14);margin-top:14px}
+.tool-card .tap-strip{background:var(--surface-alt);border:0;margin-top:14px}
 .intro-band .intro-tail{margin-top:2px}
 
 /* Result controls: the rare ones (copy, beat grid, the other candidate,
@@ -1473,7 +1475,7 @@ button:not(:disabled){cursor:pointer}
 /* The analyzer is the boxed tool: its capability surface carries the card's
    fill and edge, so every analyzer control sits inside one visible frame. */
 .tool-card{background:none;border:0;box-shadow:none;padding:0}
-.tool-analyzer{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius-lg,14px);padding:22px 24px}
+.tool-analyzer{background:var(--surface);border-radius:var(--radius-lg,14px);padding:22px 24px}
 .tool-card .tap-strip{border-radius:12px}
 @media (max-width:600px){.tool-analyzer{padding:16px}}
 
@@ -1614,14 +1616,15 @@ main .prose-col p + p, main .intro-band p + p { margin-top: 12px; }
 /* Item 7: one heading measure beside the one reading measure. */
 .page-head h1 { max-width: 36ch; }
 
-/* Post-launch batch item 3: /pricing/ body prose measure. The site-wide
+/* Post-launch batch: /pricing/ body prose measure. The site-wide
    --measure token (552px) stays for every other page; on the pricing page the
    body paragraphs are set to 600px so each line reads in the 45-90 band.
    (An earlier 80ch value computed to 800px at 17px — wider than the 780px
-   hero column — so it never bound; a fixed px cap does.) */
+   hero column — so it never bound; a fixed px cap does.)
+   The page-head lede is NOT widened: at 600px it ran ~92 characters a line,
+   past the 90 ceiling, so it keeps the site's own .page-head .lede measure. */
 @media (min-width:961px){
   .pricing-page .page-head-row{grid-template-columns:minmax(0,780px) minmax(260px,1fr)}
 }
 .pricing-page :where(p, li, .faq-answer, figcaption),
-.pricing-page .lede,
 .pricing-page .section-lede{max-width:600px}
