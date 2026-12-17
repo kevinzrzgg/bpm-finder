@@ -1011,8 +1011,9 @@ a.account-upgrade:hover {
   display: grid;
   /* 520px gives two tracks at the wide container, so each step's body reads
      near a 45-75-character measure (the old 432px 3-track cards measured
-     ~30-41 characters a line); below ~1080px of container it falls to one. */
-  grid-template-columns: repeat(auto-fit, minmax(520px, 1fr));
+     ~30-41 characters a line); a container narrower than 520px takes one
+     full-width track. */
+  grid-template-columns: repeat(auto-fit, minmax(min(520px, 100%), 1fr));
   gap: 20px;
 }
 .steps li {
@@ -1505,7 +1506,7 @@ button:not(:disabled){cursor:pointer}
 }
 .tap-tempo-tool .tap-pad{min-height:360px;font-size:32px}
 .tap-tempo-tool .tap-side{flex:none;min-width:0;justify-content:center;align-items:center;text-align:center}
-.tap-tempo-tool .tap-out{font-size:72px}
+.tap-tempo-tool .tap-out{font-size:64px}
 .tap-tempo-tool .tap-actions{grid-column:1/-1;flex-basis:auto;justify-content:center}
 .tap-tempo-page .lede{margin-top:28px}
 .tap-hand-back{margin-top:28px}
