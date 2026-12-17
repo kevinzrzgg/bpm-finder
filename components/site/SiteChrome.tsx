@@ -120,13 +120,17 @@ export function SiteHeader({ config, path, strings, currentPath }: HeaderProps) 
         {strings.skipToContent}
       </a>
       <div className="container-site header-row">
-        <a className="brand" href="/" aria-label={strings.brandName}>
+        {/* Icon-only brand: the desktop nav already carries the "BPM Finder"
+            home link on the same row (owner decision: BPM Finder + Pricing at
+            the top level), and the layout check refuses two same-row links
+            that share label and destination. The accessible name differs from
+            the nav link's, home access stays, and the phone menu lists home. */}
+        <a className="brand" href="/" aria-label={`${strings.brandName} home`}>
           {config.brandLogo ? (
             <img className="brand-logo" src={config.brandLogo} alt="" width={28} height={28} />
           ) : (
             <BrandMark />
           )}
-          <span>{strings.brandName}</span>
         </a>
         <nav className="nav-links" aria-label={strings.mainNavLabel}>
           {config.nav.map((item) => (
@@ -162,6 +166,13 @@ export function SiteHeader({ config, path, strings, currentPath }: HeaderProps) 
         </div>
       </div>
       <nav className="mobile-menu" id="site-menu" aria-label={strings.menuOpen} hidden={!open}>
+        {/* The phone menu keeps home reachable even when config.nav no longer
+            lists it: the desktop brand link does not appear inside the menu. */}
+        {!config.nav.some((item) => normalizePath(item.href) === "/") ? (
+          <a href="/" aria-current={here === "/" ? "page" : undefined} onClick={close}>
+            {strings.brandName}
+          </a>
+        ) : null}
         {config.nav.map((item) => (
           <a key={item.href} href={item.href} aria-current={normalizePath(item.href) === here ? "page" : undefined} onClick={close}>
             {item.label}
