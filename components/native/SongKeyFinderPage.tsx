@@ -33,9 +33,10 @@ function CamelotSection({ section }: { section: PageSection }) {
   return (
     <section id={section.id} className="section">
       <h2>{section.title}</h2>
-      <div className="split">
-        {section.body ? <p className="section-lede"><CopyText text={section.body} /></p> : null}
-        <div className="ss-scroll">
+      {/* The lede leads above the chart: inside .split it sat beside the wide
+          table column and left most of that column empty. */}
+      {section.body ? <p className="section-lede"><CopyText text={section.body} /></p> : null}
+      <div className="ss-scroll">
           <table className="data-table camelot-table fact-table">
           <caption className="visually-hidden">{table.caption}</caption>
           <thead>
@@ -56,7 +57,6 @@ function CamelotSection({ section }: { section: PageSection }) {
           </tbody>
         </table>
         </div>
-      </div>
       {table.lastCheckedAt ? (
         <p className="table-checked">
           Chart checked <time dateTime={table.lastCheckedAt}>{formatUpdated(table.lastCheckedAt)}</time>.
