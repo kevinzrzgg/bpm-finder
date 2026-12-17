@@ -1606,3 +1606,13 @@ main .prose-col p + p, main .intro-band p + p { margin-top: 12px; }
 .account-page .account-deck { margin-block: var(--space-section) 40px; }
 /* Item 7: one heading measure beside the one reading measure. */
 .page-head h1 { max-width: 36ch; }
+
+/* Post-launch finding A28: /pricing/ body prose measure. The site-wide
+   --measure token (552px) stays for every other page; on the pricing page the
+   body paragraphs are set wider so each line reads in the 45-75 band. */
+@media (min-width:961px){
+  .pricing-page .page-head-row{grid-template-columns:minmax(0,780px) minmax(260px,1fr)}
+}
+.pricing-page :where(p, li, .faq-answer, figcaption),
+.pricing-page .lede,
+.pricing-page .section-lede{max-width:780px}
