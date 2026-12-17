@@ -365,7 +365,21 @@
     {
       "id": "harmonic-mixing",
       "title": "Harmonic mixing without the theory",
-      "body": "Harmonic mixing means choosing the next track whose key will not clash with the one playing. The Camelot system turns that into counting: as [Mixed In Key](https://mixedinkey.com/harmonic-mixing-guide/), the publisher of the system, explains in its guide, a track at 5A mixes smoothly into 4A or 6A, into 5B (the same number, the major key), and back into 5A itself. Any track you run through a song key finder lands in this system with a code already attached, so you never place it by ear. Keys that match still clash if the beats drift, so check each track's BPM with the [tap tempo](/tap-tempo/) page and beatmatch before you drop the second track in.",
+      "body": "Harmonic mixing means choosing the next track whose key will not clash with the one playing.",
+      "items": [
+        {
+          "title": "Count with Camelot",
+          "body": "The Camelot system turns that into counting: as [Mixed In Key](https://mixedinkey.com/harmonic-mixing-guide/), the publisher of the system, explains in its guide, a track at 5A mixes smoothly into 4A or 6A, into 5B (the same number, the major key), and back into 5A itself."
+        },
+        {
+          "title": "The code comes with the track",
+          "body": "Any track you run through a song key finder lands in this system with a code already attached, so you never place it by ear."
+        },
+        {
+          "title": "Matching keys still need matching beats",
+          "body": "Keys that match still clash if the beats drift, so check each track's BPM with the [tap tempo](/tap-tempo/) page and beatmatch before you drop the second track in."
+        }
+      ],
       "table": {
         "caption": "From 5A: the moves that always settle",
         "columns": [

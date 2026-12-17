@@ -22,6 +22,10 @@
  * palette's own derived steps (warm black ground, amber accent, sage second). */
 :root {
   --surface-alt: #262117;
+  /* The one-tone-step raised surface. The recipe names no --surface-raised,
+     so without this every raised fill (drop pad, exports, cards) computed to
+     transparent and those boxes read as bare 1px outlines. */
+  --surface-raised: var(--surface-alt);
   --text-muted: #b7ad9a;
   --text-dim: #b7ad9a;
   --line: #3a3426;
@@ -1005,7 +1009,9 @@ a.account-upgrade:hover {
   /* A step list scans as a row of numbered cards, not a stack of long
      paragraphs: each step gets its own column, number beside a short body. */
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  /* 360px keeps each step's body near a 50-60-character measure at the wide
+     container (3 tracks); 300px gave ~37 characters a line on the tool pages. */
+  grid-template-columns: repeat(auto-fit, minmax(360px, 1fr));
   gap: 20px;
 }
 .steps li {
@@ -1519,7 +1525,7 @@ button:not(:disabled){cursor:pointer}
 .btn-primary:hover{filter:brightness(1.06)}
 .btn-primary:active{filter:brightness(0.94)}
 .btn-primary[aria-disabled="true"],.btn-primary.is-not-ready{opacity:0.45;cursor:not-allowed;filter:none}
-.btn-secondary{border-color:var(--line);color:var(--text)}
+.btn-secondary{background:var(--surface-raised);border-color:var(--line);color:var(--text)}
 .btn-secondary:hover{border-color:var(--accent)}
 .link-quiet{display:inline-flex;align-items:center;min-height:24px;padding:0;border:0;background:none;color:var(--accent);text-decoration:underline;text-underline-offset:3px;cursor:pointer}
 .link-inline{color:var(--accent);text-decoration:underline;text-underline-offset:3px}
@@ -1575,7 +1581,7 @@ main .prose-col p + p, main .intro-band p + p { margin-top: 12px; }
 .recovery-copy span{color:var(--text-muted);font-size:.875rem}
 .recovery-actions{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-left:auto}
 .recovery-countdown{font-variant-numeric:tabular-nums;color:var(--secondary);font-weight:600;white-space:nowrap}
-.plan-coming-soon{margin:0;padding:10px 14px;min-height:44px;display:flex;align-items:center;justify-content:center;border:1px solid var(--line);border-radius:8px;color:var(--text-muted);font-weight:600}
+.plan-coming-soon{margin:0;padding:10px 14px;min-height:44px;display:flex;align-items:center;justify-content:center;background:var(--surface-2, var(--surface));border-radius:8px;color:var(--text-muted);font-weight:600}
 .free-now-note{margin:14px 0 0;padding:10px 14px;border-left:3px solid var(--accent);background:var(--surface-2, var(--surface));border-radius:0 8px 8px 0}
 
 /* The pricing photo band never sets the page's width: its figure may shrink
@@ -1608,12 +1614,14 @@ main .prose-col p + p, main .intro-band p + p { margin-top: 12px; }
 /* Item 7: one heading measure beside the one reading measure. */
 .page-head h1 { max-width: 36ch; }
 
-/* Post-launch finding A28: /pricing/ body prose measure. The site-wide
+/* Post-launch batch item 3: /pricing/ body prose measure. The site-wide
    --measure token (552px) stays for every other page; on the pricing page the
-   body paragraphs are set wider so each line reads in the 45-75 band. */
+   body paragraphs are set to 600px so each line reads in the 45-90 band.
+   (An earlier 80ch value computed to 800px at 17px — wider than the 780px
+   hero column — so it never bound; a fixed px cap does.) */
 @media (min-width:961px){
   .pricing-page .page-head-row{grid-template-columns:minmax(0,780px) minmax(260px,1fr)}
 }
 .pricing-page :where(p, li, .faq-answer, figcaption),
 .pricing-page .lede,
-.pricing-page .section-lede{max-width:780px}
+.pricing-page .section-lede{max-width:600px}
