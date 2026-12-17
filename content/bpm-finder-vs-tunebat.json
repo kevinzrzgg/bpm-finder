@@ -1,6 +1,6 @@
 {
-  "title": "BPM Finder vs Tunebat — Which Tempo & Key Tool to Use",
-  "description": "BPM Finder vs Tunebat compared: file analysis on your device with confidence scores, or a 100M-track database lookup. See which tool fits your task.",
+  "title": "Tunebat BPM & Key: What It Does + Free No-Upload Alternative",
+  "description": "What Tunebat reads from a track — BPM, key, Camelot — and where it stops short; see how a free, no-upload browser BPM finder compares on both.",
   "h1": "BPM Finder vs Tunebat",
   "heroText": "The difference is what you start from. Tunebat looks up the key and BPM of a known track in a database of over 100 million songs; BPM Finder analyzes the audio file itself, on your device, and returns the tempo with confidence details you can check by ear.",
   "ctas": [
@@ -158,7 +158,7 @@
     {
       "id": "when-bpm-finder-fits",
       "title": "Where BPM Finder wins",
-      "body": "A database can only tell you what someone already catalogued. When the track is your own export, a demo, a vinyl rip or anything unreleased, it has to be analyzed — and that is what this tool does, without the file ever leaving your machine.",
+      "body": "A database can only tell you what someone already catalogued. When the track is your own export, a demo, a vinyl rip or anything unreleased, it has to be analyzed — and that is what this tool does, without the file ever leaving your machine. The same file pass is our [tempo and key finder](/bpm-key-finder/), which pairs the tempo with the key and Camelot code.",
       "items": [
         {
           "title": "Unreleased and local files",

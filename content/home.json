@@ -93,7 +93,7 @@
     {
       "id": "three-ways",
       "title": "Three ways to find a song's tempo",
-      "body": "Each method answers a slightly different situation. Pick the one that matches what you have in hand — [tap tempo](/tap-tempo/) and the [bpm calculator](/bpm-calculator/) sit on their own pages.",
+      "body": "Each method answers a slightly different situation. Pick the one that matches what you have in hand — [tap tempo](/tap-tempo/) and the [bpm calculator](/bpm-calculator/) sit on their own pages. When you want the key read alongside the tempo, the [tempo and key finder](/bpm-key-finder/) does both in one pass.",
       "table": {
         "caption": "Three ways to find a song's BPM",
         "columns": [
