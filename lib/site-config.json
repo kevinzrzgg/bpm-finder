@@ -159,8 +159,8 @@
     {
       "path": "/how-to-find-the-bpm-of-a-song/",
       "contentKey": "how-to-find-bpm",
-      "title": "How to Find the BPM of a Song (5 Ways) — BPM Finder",
-      "description": "Five ways to find a song's BPM: an automatic finder, tap tempo, a beat counter, the beats-and-time formula and a metronome check — with when each one wins.",
+      "title": "How to Find the BPM of a Song — Online Tempo Finder Guide",
+      "description": "How to find a song's BPM with an online tempo finder: file analysis, tap tempo, stopwatch counting, DAW tempo and metadata — with worked, reproducible examples and when each method wins.",
       "index": true,
       "canonical": "/how-to-find-the-bpm-of-a-song/",
       "navLabel": "Find a Song's BPM",
@@ -182,7 +182,7 @@
       "copyContractRef": "copy:137998fa047ac797fb41d020902c6199c767854272aae0931fce3fdc9f564344",
       "verdict": "not_applicable",
       "publicExposure": true,
-      "lastModified": "2026-12-14"
+      "lastModified": "2026-12-18"
     },
     {
       "path": "/bpm-finder-vs-tunebat/",
