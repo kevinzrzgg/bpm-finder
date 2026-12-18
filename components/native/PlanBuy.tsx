@@ -4,8 +4,8 @@
 // only while publicSalesAllowed in lib/site-config.json is false — the site's
 // free-first launch switch; the platform turns it on once the owner's live
 // payment keys are saved. Google sign-in is not a wall in front of Checkout:
-// a signed-out visitor still opens Stripe, and the plan is delivered from the
-// email Stripe collects.
+// a signed-out visitor still opens Waffo, and the plan is delivered from the
+// email Waffo collects.
 import { useEffect, useState } from "react";
 import { getVisitorId } from "../../lib/visitor-id";
 
