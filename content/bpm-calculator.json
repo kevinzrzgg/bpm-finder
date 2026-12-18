@@ -23,15 +23,18 @@
       "steps": [
         {
           "title": "Count the beats",
-          "body": "Pick a clear, steady part of the song and count each beat you hear — musicians call this [counting](https://en.wikipedia.org/wiki/Counting_%28music%29), and grouping the beats in fours keeps the count honest over long stretches. Sixteen or thirty-two beats is enough for a reliable answer; the longer the count, the steadier the result."
+          "lead": "Pick a clear, steady part of the song and count each beat you hear.",
+          "body": "Musicians call this [counting](https://en.wikipedia.org/wiki/Counting_%28music%29), and grouping the beats in fours keeps the count honest over long stretches. Sixteen or thirty-two beats is enough for a reliable answer; the longer the count, the steadier the result."
         },
         {
           "title": "Time that stretch",
-          "body": "Start a stopwatch on the first beat and stop it exactly on the last one. Round to the nearest second or half second — small timing errors move the final number by only a beat or two per minute."
+          "lead": "Start a stopwatch on the first beat and stop it exactly on the last one.",
+          "body": "Round to the nearest second or half second — small timing errors move the final number by only a beat or two per minute."
         },
         {
           "title": "Read your BPM",
-          "body": "Enter the beats and the time, and the page shows the tempo in BPM. If the number looks odd, double the count or halve it: counting every second beat instead of every one gives the same tempo at a different scale."
+          "lead": "Enter the beats and the time, and the page shows the tempo in BPM.",
+          "body": "If the number looks odd, double the count or halve it: counting every second beat instead of every one gives the same tempo at a different scale."
         }
       ]
     },

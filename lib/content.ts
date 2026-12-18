@@ -70,7 +70,7 @@ export type PageSection = {
   image?: PageImage;
   video?: PageVideo;
   table?: PageTable;
-  steps?: { title: string; body: string; image?: PageImage; /** Optional visible anchor id for in-page jump links. */ anchor?: string }[];
+  steps?: { title: string; body: string; /** One scannable lead sentence; the body carries the supporting detail. */ lead?: string; image?: PageImage; /** Optional visible anchor id for in-page jump links. */ anchor?: string }[];
 };
 
 export type PageContent = {
@@ -194,7 +194,7 @@ export function sanitizePageContent(page: PageContent): PageContent {
       title: sanitizeHeading(section.title) || "Overview",
       body: sanitizeProse(section.body),
       items: section.items?.map((item) => ({ ...item, title: sanitizeHeading(item.title), body: sanitizeProse(item.body), table: item.table ? { ...item.table, caption: item.table.caption ? sanitizeHeading(item.table.caption) : item.table.caption } : item.table })),
-      steps: section.steps?.map((step) => ({ ...step, title: sanitizeHeading(step.title), body: sanitizeProse(step.body) })),
+      steps: section.steps?.map((step) => ({ ...step, title: sanitizeHeading(step.title), lead: step.lead ? sanitizeProse(step.lead) : undefined, body: sanitizeProse(step.body) })),
       table: section.table
         ? { ...section.table, caption: section.table.caption ? sanitizeHeading(section.table.caption) : section.table.caption }
         : section.table,
