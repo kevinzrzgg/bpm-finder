@@ -1377,7 +1377,7 @@
     "requiresAuth": false,
     "requiresBilling": false
   },
-  "publicSalesAllowed": false,
+  "publicSalesAllowed": true,
   "runtimePrivacy": {
     "analytics": "aggregate",
     "requiresConsent": false
