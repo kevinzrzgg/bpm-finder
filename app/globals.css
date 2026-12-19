@@ -1254,6 +1254,14 @@ figcaption .credit {
   color: var(--text-dim);
   grid-column: 2;
 }
+/* Lead + detail: the lead sentence is the scan line in full text colour, the
+   supporting detail recedes below it. */
+.steps p.step-lead {
+  color: var(--text);
+}
+.steps .step-detail {
+  margin-top: 6px;
+}
 .item-grid {
   display: grid;
   /* two columns keep each card's prose near the site's 45-90 cpl measure */

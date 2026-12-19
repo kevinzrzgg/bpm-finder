@@ -13,11 +13,12 @@ function StepsSection({ section }: { section: PageSection }) {
       <h2>{section.title}</h2>
       {section.body ? <p className="section-lede"><CopyText text={section.body} /></p> : null}
       {section.steps?.length ? (
-        <ol className="step-list">
+        <ol className="steps">
           {section.steps.map((st) => (
             <li key={st.title}>
-              <h3>{st.title}</h3>
-              <CopyText text={st.body} />
+              <strong>{st.title}</strong>
+              {st.lead ? <p className="step-lead"><CopyText text={st.lead} /></p> : null}
+              <p className="step-detail"><CopyText text={st.body} /></p>
             </li>
           ))}
         </ol>

@@ -39,12 +39,12 @@
     {
       "id": "way-counter",
       "title": "3. Count beats against a stopwatch",
-      "body": "The classic bpm counter method needs nothing but a clock. Count the beats you hear for exactly 30 seconds, then double the count. A song where you count 60 beats in half a minute is 120 BPM. For a quicker rough check, count 15 seconds and multiply by four; for slow songs, count the full minute and read the number directly."
+      "body": "The classic bpm counter method needs nothing but a clock. Count the beats you hear for exactly 30 seconds, then double the count. A song where you count 48 beats in half a minute is 96 BPM. For a quicker rough check, count 15 seconds and multiply by four; for slow songs, count the full minute and read the number directly."
     },
     {
       "id": "way-formula",
       "title": "4. Convert beats and time into BPM",
-      "body": "When you already know how many beats passed and how long they took, the conversion is one division: beats ÷ seconds × 60. The [BPM calculator](/bpm-calculator/) does that arithmetic for you — 32 beats in 16 seconds comes out at 120 BPM. This is the way to use when you have timing data already, for example from editing software or a transcription."
+      "body": "When you already know how many beats passed and how long they took, the conversion is one division: beats ÷ seconds × 60. The [BPM calculator](/bpm-calculator/) does that arithmetic for you — 45 beats in 18 seconds comes out at 150 BPM. This is the way to use when you have timing data already, for example from editing software or a transcription."
     },
     {
       "id": "way-metronome",
