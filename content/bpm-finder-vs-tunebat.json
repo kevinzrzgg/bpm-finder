@@ -18,6 +18,7 @@
       "table": {
         "caption": "The two approaches side by side",
         "columns": [
+          "",
           "BPM Finder",
           "Tunebat"
         ],
@@ -25,7 +26,8 @@
           {
             "cells": [
               "Input",
-              "The audio file itself"
+              "The audio file itself",
+              "A track name you type"
             ],
             "status": "unconfirmed",
             "recordKey": "vs-input",
@@ -35,7 +37,8 @@
           {
             "cells": [
               "Also returns",
-              "Musical key with Camelot code, confidence score, half- or double-time candidate"
+              "Musical key with Camelot code, confidence score, half- or double-time candidate",
+              "BPM and key listed for the track, from its database"
             ],
             "status": "unconfirmed",
             "recordKey": "vs-returns",
@@ -45,7 +48,8 @@
           {
             "cells": [
               "Track not in the database",
-              "Still works: it analyzes your file"
+              "Still works: it analyzes your file",
+              "No entry, no answer"
             ],
             "status": "working",
             "recordKey": "vs-missing",
@@ -54,7 +58,8 @@
           {
             "cells": [
               "Where it runs",
-              "In your browser on your device; the file never uploads"
+              "In your browser on your device; the file never uploads",
+              "On Tunebat's site, from its stored data"
             ],
             "status": "working",
             "recordKey": "vs-runs",

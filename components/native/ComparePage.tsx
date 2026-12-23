@@ -58,7 +58,7 @@ function ItemsSection({ section }: { section: PageSection }) {
           </table>
           {section.table.rows.some((r) => r.sourceUrl) ? (
             <p className="table-checked">
-              Tunebat cells checked against{" "}
+              Tunebat cells checked <time dateTime={String((section.table as unknown as { lastCheckedAt?: string }).lastCheckedAt ?? "")}>{String((section.table as unknown as { lastCheckedAt?: string }).lastCheckedAt ?? "")}</time> against{" "}
               {[...new Set(section.table.rows.map((r) => r.sourceUrl).filter(Boolean))].map((u, i) => (
                 <span key={u}>{i ? " and " : ""}<a href={String(u)} target="_blank" rel="noopener noreferrer">{new URL(String(u)).hostname}</a></span>
               ))}.
