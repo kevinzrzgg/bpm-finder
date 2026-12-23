@@ -1,66 +1,79 @@
 {
-  "title": "Cookie Policy — BPM Finder",
-  "description": "How BPM Finder uses cookies: what we store on your device, what we do not, and how to control it.",
-  "h1": "Cookie Policy",
-  "heroText": "This site keeps cookies to a minimum. We use only the cookies the tools need to work, and we do not run advertising or cross-site tracking cookies.",
-  "ctas": [
-    {
-      "label": "Adjust your cookie choices",
-      "href": "/cookies/",
-      "primary": true
-    }
-  ],
+  "title": "Cookie Policy – BPM Finder",
+  "description": "The cookies and local storage BPM Finder uses: your cookie choice, your sign-in session and your tool settings. No advertising trackers.",
+  "h1": "Cookie policy",
+  "heroText": "",
+  "ctas": [],
   "sections": [
     {
       "id": "what-we-store",
       "title": "What we store",
-      "body": "A cookie is a small file a site saves in your browser. Here is the complete list of what this site may store.",
-      "items": [
-        {
-          "title": "Essential cookies",
-          "body": "These keep the site working, for example remembering a preference you set while using a tool. They do not identify you and are needed for the site to function."
-        },
-        {
-          "title": "Preference storage",
-          "body": "Choices you make, such as a cookie consent setting, are saved so we do not ask again. You can change them on the cookie preferences page."
-        }
-      ]
+      "body": "This site keeps only what it needs to run. The table below lists every category, what it does, and how long it lasts.",
+      "table": {
+        "caption": "Cookies and local storage on this site",
+        "columns": [
+          "Category",
+          "What it does",
+          "How long"
+        ],
+        "rows": [
+          {
+            "cells": [
+              "Cookie choice",
+              "Remembers your answer to the cookie banner so it doesn't ask again",
+              "12 months"
+            ],
+            "status": "working",
+            "recordKey": "cookie-choice",
+            "observedAt": "2026-12-23",
+            "sourceUrl": "https://bpmfindertool.com/cookie-policy/"
+          },
+          {
+            "cells": [
+              "Sign-in session",
+              "Keeps you signed in to your plan between visits",
+              "Until you sign out"
+            ],
+            "status": "working",
+            "recordKey": "cookie-session",
+            "observedAt": "2026-12-23",
+            "sourceUrl": "https://bpmfindertool.com/cookie-policy/"
+          },
+          {
+            "cells": [
+              "Tool settings",
+              "Keeps your tool preferences on this device",
+              "Until you clear site data"
+            ],
+            "status": "working",
+            "recordKey": "cookie-settings",
+            "observedAt": "2026-12-23",
+            "sourceUrl": "https://bpmfindertool.com/cookie-policy/"
+          }
+        ],
+        "lastCheckedAt": "2026-12-23"
+      }
     },
     {
-      "id": "what-we-do-not-do",
-      "title": "What we do not do",
-      "body": "No advertising cookies, no cross-site trackers, no profiling. We do not sell data about visitors, and we do not embed third-party ad scripts.",
-      "items": [
-        {
-          "title": "Your controls",
-          "body": "You can clear or block cookies in your browser settings at any time; the tools will still work, since file analysis happens on your device and needs no cookie."
-        }
-      ]
+      "id": "third-parties",
+      "title": "Third parties",
+      "body": "Payments go through Stripe, which sets its own cookies on the checkout page under Stripe's own policy; we set none of them. No advertising or analytics trackers run on this site."
     },
     {
-      "id": "related",
-      "title": "Related policies",
-      "body": "How we handle the data that does reach the site is described in the privacy policy. To change your consent choices, use the cookie preferences page.",
-      "items": [
-        {
-          "title": "Questions",
-          "body": "If this page does not answer your question about cookies, write to us through the contact page."
-        }
-      ]
+      "id": "changing",
+      "title": "Changing your choice",
+      "body": "You can review or change your cookie choice any time on the [Cookies](/cookies/) page, or clear site data in your browser settings. Questions go through the [contact form](/contact/)."
     }
   ],
   "schema": {
     "@context": "https://schema.org",
-    "@graph": [
-      {
-        "@type": "WebPage",
-        "name": "Cookie Policy",
-        "url": "https://bpmfindertool.com/cookie-policy/",
-        "publisher": {
-          "@type": "Organization",
-          "name": "BPM Finder"
-        }
-      }
-    ]
+    "@type": "WebPage",
+    "@id": "https://bpmfindertool.com/cookie-policy/#webpage",
+    "url": "https://bpmfindertool.com/cookie-policy/",
+    "name": "Cookie Policy – BPM Finder",
+    "publisher": {
+      "@type": "Organization",
+      "name": "BPM Finder"
+    }
   }
 }

@@ -1,250 +1,124 @@
 {
-  "title": "BPM Finder — Free Online BPM & Key Finder (No Upload)",
-  "dateModified": "2026-12-14",
-  "description": "Find any song's BPM and musical key free in your browser. Drop an audio file to get tempo, key, Camelot code and a confidence score, then check the beat with a metronome.",
+  "title": "BPM Finder – Find the BPM and Key of Any Song Online",
+  "description": "Drop in an audio file and get its BPM, key and Camelot code in seconds. Free, runs in your browser, nothing is uploaded. Tap tempo and beat calculator included.",
   "h1": "BPM Finder",
-  "heroText": "Drop an audio file below and this BPM finder reads its beats per minute, musical key and Camelot code right in your browser — nothing is uploaded. You get a confidence score, half-time and double-time candidates, and a click-along metronome to check the result by ear. Free, and no sign-up.",
+  "heroText": "Drop in a song and BPM Finder reads its tempo and key right on your device in a few seconds. You get the tempo in BPM with a confidence score, a half-time or double-time candidate, and the key with its Camelot code for mixing. Nothing is uploaded: the free analysis runs in your browser. Cloud analysis for large batches is sold on the paid plans only. Not sure of the number? Cross-check it with [Tap Tempo](/tap-tempo/) or read [how to find the BPM of a song](/how-to-find-the-bpm-of-a-song/) four ways.",
   "ctas": [
     {
-      "label": "Analyse a track now",
+      "label": "Drop an audio file to analyze",
       "href": "/",
       "primary": true
+    },
+    {
+      "label": "See paid plans",
+      "href": "/pricing/",
+      "primary": false
     }
   ],
   "sections": [
     {
-      "id": "how-it-works",
-      "title": "How the BPM finder works",
-      "body": "One file in, one answer out. Every step runs in your browser, so the result comes back in seconds and the file stays on your machine.",
-      "steps": [
-        {
-          "title": "Drop a file",
-          "body": "Drag an MP3, WAV or other common audio file onto the page, or pick one from your computer. There is no account and no upload step — the file opens where it already is."
-        },
-        {
-          "title": "Read the result",
-          "body": "The page shows the tempo in beats per minute, the musical key with its Camelot code, and a confidence score so you know how sure the reading is."
-        },
-        {
-          "title": "Check it by ear",
-          "body": "Turn on the click-along metronome. If the clicks sit on the beat, the number is right. If they drift, the half-time and double-time candidates give you the likely alternative."
-        },
-        {
-          "title": "Take the numbers with you",
-          "body": "Copy the BPM and key into your DJ software, or export a whole batch as a CSV when you analyse several tracks at once."
-        }
-      ]
-    },
-    {
-      "id": "read-the-result",
-      "title": "What the result tells you",
-      "body": "Four numbers, each one answering a different question about the track.",
+      "id": "methodology",
+      "title": "How the tempo detection works",
+      "body": "The tool estimates tempo and key from the audio itself, then hands you three checks so you can trust the number before you build a set around it.",
       "items": [
         {
-          "title": "Tempo and its candidates",
-          "body": "The main BPM plus half-time and double-time candidates, because some rhythms can be counted twice as fast or half as fast and still fit."
+          "title": "Tempo detection",
+          "body": "It reads the beat pulse from the track and returns a BPM value with a confidence score, so you know when to double-check. The approach mirrors established methods from [open-source audio analysis guides](https://raw.githubusercontent.com/librosa/librosa/main/librosa/beat.py)."
+        },
+        {
+          "title": "Half tempo and double time",
+          "body": "Drum patterns often sit half as fast as the track feels. The result lists a half tempo candidate beside the main reading, so a 174 BPM drum-and-bass loop can be confirmed at 87 when that is how you mix it."
         },
         {
           "title": "Key and Camelot code",
-          "body": "The musical key shown with its Camelot code, the number-and-letter pair DJs use for harmonic mixing. Our [song key finder](/song-key-finder/) goes deeper on this."
+          "body": "The tool reads the tonal content of the track and names the key with its Camelot wheel code, so you can pick compatible keys without a music-theory refresher."
         },
         {
-          "title": "Confidence score",
-          "body": "One score that says how certain the detection is, so a quiet or drum-light recording never pretends to be a sure result."
-        },
-        {
-          "title": "A beat you can hear",
-          "body": "A metronome click locked to the detected tempo, so the final check is your own ear, not an algorithm."
+          "title": "Manual checks",
+          "body": "Count the beats over a known duration with the [BPM calculator](/bpm-calculator/), or convert a reading into beat and bar lengths with the [tempo calculator](/tempo-calculator/)."
         }
       ]
     },
     {
-      "id": "private-by-design",
-      "title": "Your files never leave your device",
-      "body": "Everything runs in your browser: the detection happens on your own machine, and files are never uploaded to a server. Close the tab and nothing is left behind. If a result ever looks wrong, [tell us through the contact page](/contact/) and include the file's name and what you expected.",
-      "items": [
-        {
-          "title": "No account, no sign-up",
-          "body": "The tool works the moment the page loads. Nothing to install, nothing to register, no limit on how many files you check."
-        }
-      ]
-    },
-    {
-      "id": "what-is-bpm",
-      "title": "What beats per minute means",
-      "body": "Beats per minute counts how many steady pulses a track plays in one minute. A song at 60 BPM has one beat per second; at 120 BPM, two ([Wikipedia](https://en.wikipedia.org/wiki/Tempo)).",
-      "items": [
-        {
-          "title": "Where the number comes from",
-          "body": "Maelzel's metronome made BPM a standard measure in the 19th century, and today every DJ deck and DAW reads tempo in BPM."
-        },
-        {
-          "title": "Why the number matters",
-          "body": "Beatmatching two records only works when their tempos are close, so an exact BPM is the first thing a DJ checks before planning a mix. For other methods, see [how to find the BPM of a song](/how-to-find-the-bpm-of-a-song/)."
-        }
-      ],
-      "image": {
-        "src": "/images/what-is-bpm-metronome.png",
-        "alt": "A metronome, the classic device for keeping a steady tempo",
-        "credit": "Pixabay via Pexels",
-        "sourceUrl": "https://www.pexels.com/photo/black-and-red-electric-device-162550/"
-      }
-    },
-    {
-      "id": "three-ways",
-      "title": "Three ways to find a song's tempo",
-      "body": "Each method answers a slightly different situation. Pick the one that matches what you have in hand — [tap tempo](/tap-tempo/) and the [bpm calculator](/bpm-calculator/) sit on their own pages. When you want the key read alongside the tempo, the [tempo and key finder](/bpm-key-finder/) does both in one pass.",
-      "table": {
-        "caption": "Three ways to find a song's BPM",
-        "columns": [
-          "Method",
-          "What it gives you",
-          "Best when"
-        ],
-        "rows": [
-          {
-            "cells": [
-              "Drop the file into the analyser",
-              "BPM, key, Camelot code and a confidence score",
-              "You have the audio file and want the full picture in seconds"
-            ]
-          },
-          {
-            "cells": [
-              "Tap along on a button",
-              "The tempo you feel, as a rolling average",
-              "No file to hand, or the track is playing out loud"
-            ]
-          },
-          {
-            "cells": [
-              "Count beats against a clock",
-              "BPM from the beats you counted and the time they took",
-              "You want to do the maths yourself or double-check a detector"
-            ]
-          }
-        ]
-      }
-    },
-    {
-      "id": "who-its-for",
-      "title": "Who this is for",
-      "body": "One tool, three jobs.",
-      "items": [
-        {
-          "title": "DJs planning a set",
-          "body": "Check BPM and key before you buy or cue a track, and group songs by compatible keys so your transitions stay smooth."
-        },
-        {
-          "title": "Producers matching a reference",
-          "body": "Set your project's tempo to a reference track's exact BPM and check its key before writing to it."
-        },
-        {
-          "title": "Dancers and teachers",
-          "body": "Find the tempo of a routine's music and rehearse against a steady click instead of guessing."
-        }
-      ]
-    },
-    {
-      "id": "get-started",
-      "title": "Find your first BPM",
-      "body": "Scroll back up, drop a track, and you will have its tempo and key in a few seconds."
+      "id": "faq",
+      "title": "BPM Finder FAQ",
+      "body": "Short answers to what people ask before their first analysis."
     }
   ],
   "faq": [
     {
-      "question": "Which audio file types can I drop in?",
-      "answer": "MP3 and WAV work, and so do other common audio formats your browser can play. The file is analysed on your own device, so format support follows your browser, not a server."
+      "question": "Is this BPM finder really free?",
+      "answer": "Yes. The analysis runs on your own device in the browser, so a free use costs nothing and needs no account or sign-in. Cloud analysis, which sends your file to a server, is sold on the paid plans for large batches."
     },
     {
-      "question": "How accurate is the detected BPM?",
-      "answer": "The tool never claims a perfect number. It shows a confidence score with each result, and when a reading is ambiguous it lists half-time and double-time candidates. The click-along metronome lets you confirm the answer by ear in a few seconds."
+      "question": "What do I get from one analysis?",
+      "answer": "The tempo in BPM with a confidence score, a half tempo or double-time candidate, and the musical key with its Camelot code. You can also see which keys mix harmonically with the detected key."
     },
     {
-      "question": "The BPM looks doubled or halved. Which is right?",
-      "answer": "Some rhythms are legitimately countable at two speeds. Listen to the metronome against the track and pick the count that matches how you would mix or play it — the candidates list exists exactly for this choice."
+      "question": "Is my file uploaded anywhere?",
+      "answer": "Not on the free path. The work happens in your browser and the file never leaves your device. Only the paid cloud analysis sends the file to a server."
     },
     {
-      "question": "Why is this tool free?",
-      "answer": "Because the analysis runs on your device, there is no server cost per use to recover — so there is nothing to charge for."
+      "question": "How accurate is the BPM result?",
+      "answer": "Every result carries a confidence score. When the score is low, or the track feels twice as fast or slow as the reading, compare the half tempo candidate or count the beats yourself with the BPM calculator."
     },
     {
-      "question": "What is BPM used for in DJing?",
-      "answer": "DJs use beats per minute to beatmatch — align two tracks so their beats line up — and keys to plan harmonic mixing. If you are comparing tools, see [BPM Finder vs Tunebat](/bpm-finder-vs-tunebat/)."
+      "question": "What is a BPM counter and when do I need one?",
+      "answer": "A BPM counter works from taps or counted beats instead of analysis. If a live recording or unusual groove confuses the detector, tap along with Tap Tempo or count beats over a set number of seconds to get the tempo yourself."
+    },
+    {
+      "question": "Can I check the key without analyzing a file?",
+      "answer": "Yes. The song key finder page explains how to work a key out by ear, and the [BPM and key finder](/bpm-key-finder/) runs the full tempo-and-key analysis in one pass when you do have the file. For beat counting without a file, the [BPM calculator](/bpm-calculator/) converts beats over a duration into a tempo."
     }
   ],
   "schema": {
     "@context": "https://schema.org",
     "@graph": [
       {
-        "@type": "WebPage",
-        "@id": "https://bpmfindertool.com/#webpage",
-        "url": "https://bpmfindertool.com/",
-        "name": "BPM Finder — Free Online BPM & Key Finder (No Upload)",
-        "description": "Find any song's BPM and musical key free in your browser. Drop an audio file to get tempo, key, Camelot code and a confidence score, then check the beat with a metronome.",
-        "inLanguage": "en"
-      },
-      {
-        "@type": "SoftwareApplication",
+        "@type": "WebApplication",
         "name": "BPM Finder",
         "url": "https://bpmfindertool.com/",
         "applicationCategory": "MultimediaApplication",
-        "operatingSystem": "Any modern web browser",
+        "operatingSystem": "Any",
         "offers": {
           "@type": "Offer",
           "price": "0",
           "priceCurrency": "USD"
-        },
-        "description": "Free browser-based BPM and key finder: analyse an audio file for tempo, musical key and Camelot code with a confidence score, and verify the beat with a metronome. Files are never uploaded.",
-        "featureList": [
-          "Audio file BPM detection with half-time and double-time candidates",
-          "Musical key and Camelot code detection",
-          "Confidence score for every result",
-          "Click-along metronome to verify tempo by ear",
-          "CSV export for batch analysis"
-        ]
+        }
       },
       {
         "@type": "FAQPage",
         "mainEntity": [
           {
             "@type": "Question",
-            "name": "Which audio file types can I drop in?",
+            "name": "Is this BPM finder really free?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "MP3 and WAV work, and so do other common audio formats your browser can play. The file is analysed on your own device, so format support follows your browser, not a server."
+              "text": "Yes. The analysis runs on your own device in the browser, so a free use costs nothing and needs no account or sign-in. Cloud analysis is sold on the paid plans for large batches."
             }
           },
           {
             "@type": "Question",
-            "name": "How accurate is the detected BPM?",
+            "name": "What do I get from one analysis?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "The tool never claims a perfect number. It shows a confidence score with each result, and when a reading is ambiguous it lists half-time and double-time candidates. The click-along metronome lets you confirm the answer by ear in a few seconds."
+              "text": "The tempo in BPM with a confidence score, a half tempo or double-time candidate, and the musical key with its Camelot code."
             }
           },
           {
             "@type": "Question",
-            "name": "The BPM looks doubled or halved. Which is right?",
+            "name": "Is my file uploaded anywhere?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "Some rhythms are legitimately countable at two speeds. Listen to the metronome against the track and pick the count that matches how you would mix or play it — the candidates list exists exactly for this choice."
+              "text": "Not on the free path. The work happens in your browser and the file never leaves your device. Only the paid cloud analysis sends the file to a server."
             }
           },
           {
             "@type": "Question",
-            "name": "Why is this tool free?",
+            "name": "How accurate is the BPM result?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "Because the analysis runs on your device, there is no server cost per use to recover — so there is nothing to charge for."
-            }
-          },
-          {
-            "@type": "Question",
-            "name": "What is BPM used for in DJing?",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "DJs use beats per minute to beatmatch — align two tracks so their beats line up — and keys to plan harmonic mixing. If you are comparing tools, see BPM Finder vs Tunebat."
+              "text": "Every result carries a confidence score. When the score is low, compare the half tempo candidate or count the beats yourself with the BPM calculator."
             }
           }
         ]

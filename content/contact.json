@@ -1,51 +1,58 @@
 {
-  "title": "Contact BPM Finder",
-  "description": "Reach the owner of BPM Finder through the message form: a result that looks wrong, a feature idea, or a privacy request. Say what you put in and what you expected.",
+  "title": "Contact – BPM Finder",
+  "description": "Reach BPM Finder through the message form: wrong-looking results, billing and refunds, feature requests or deleting your data. Say what to include and we'll answer.",
   "h1": "Contact BPM Finder",
-  "heroText": "Use the message form below. Every message goes straight to the owner of the site, and most get an answer within a few days.",
+  "heroText": "",
   "ctas": [],
   "sections": [
     {
-      "id": "what-to-write",
+      "id": "who",
+      "title": "Who you're writing to",
+      "body": "BPM Finder is an independent site run by its owner — there is no support desk, so messages through the form on this page are read and answered by the person who builds and runs the site."
+    },
+    {
+      "id": "write-about",
       "title": "What to write about",
-      "body": "Three kinds of message are useful here.",
+      "body": "Use the form for anything about this site or your plan. Whatever the topic, include what we need to act: the more specific the message, the faster the answer.",
       "items": [
         {
           "title": "A result that looks wrong",
-          "body": "Tell us the track, the BPM or key the tool reported, and what you expected it to be. That input-and-expected pair is what makes the report fixable."
+          "body": "Say the file format (mp3, wav, flac…), the BPM or key the tool returned, and what you expected. If you can, name the track's style or tell us where the tempo shifts — that's enough for us to re-check."
         },
         {
-          "title": "A missing feature or an idea",
-          "body": "Say what you were trying to do and where you got stuck. Requests that name the job get taken seriously."
+          "title": "Billing and refunds",
+          "body": "Name your plan and paste the receipt from Stripe. Wrong or double charges are refunded to the original payment method; see the [Refund Policy](/refund-policy/)."
         },
         {
-          "title": "A privacy or deletion request",
-          "body": "Describe what you want removed or clarified. Because audio analysis runs on your device, there is normally no file of yours to delete."
+          "title": "Features and corrections",
+          "body": "Tell us what you tried to do and where the site got in the way. Missing tools, confusing wording and wrong facts are all worth a message."
+        },
+        {
+          "title": "Privacy requests",
+          "body": "Ask for your account or cloud-analysis records to be deleted. Mention the email on the account so we find the right one."
         }
       ]
     },
     {
-      "id": "limits",
-      "title": "What this site cannot help with",
-      "body": "We cannot help recover audio you lost, identify songs from a melody, or give DJ software support beyond the tools on this site. Privacy details live on the [privacy page](/privacy/), and the rules of using the site on the [terms page](/terms/)."
+      "id": "cant-help",
+      "title": "What we can't help with",
+      "body": "We can't identify a song from a hummed or recorded clip, extract files from streaming services, or teach the broader craft of mixing — for the last one, the guides on this site, like [how to find the BPM of a song](/how-to-find-the-bpm-of-a-song/), are the help we offer."
+    },
+    {
+      "id": "reply",
+      "title": "What happens after you send",
+      "body": "You get a reply by email to the address you give in the form, usually within a couple of days. Nothing else is done with your message; it is kept only so the reply makes sense and deleted on request."
     }
   ],
   "schema": {
     "@context": "https://schema.org",
-    "@graph": [
-      {
-        "@type": "Article",
-        "headline": "Contact BPM Finder",
-        "author": {
-          "@type": "Organization",
-          "name": "BPM Finder"
-        },
-        "publisher": {
-          "@type": "Organization",
-          "name": "BPM Finder"
-        },
-        "url": "https://bpmfindertool.com/contact/"
-      }
-    ]
+    "@type": "WebPage",
+    "@id": "https://bpmfindertool.com/contact/#webpage",
+    "url": "https://bpmfindertool.com/contact/",
+    "name": "Contact – BPM Finder",
+    "publisher": {
+      "@type": "Organization",
+      "name": "BPM Finder"
+    }
   }
 }

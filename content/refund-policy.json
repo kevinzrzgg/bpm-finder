@@ -1,51 +1,40 @@
 {
-  "title": "Refund Policy — BPM Finder",
-  "description": "BPM Finder has no paid plans and takes no payments, so there is nothing to refund. What to do if you were charged by a third party in error.",
-  "h1": "Refund Policy",
-  "heroText": "BPM Finder is free and takes no payments. There is no subscription, no one-off purchase and no checkout on this site, so there is nothing we can charge you for or refund.",
-  "ctas": [
-    {
-      "label": "Message us through the contact page",
-      "href": "/contact/",
-      "primary": true
-    }
-  ],
+  "title": "Refund Policy – BPM Finder",
+  "description": "Cancelling a BPM Finder plan stops future charges immediately; this page explains refunds for wrong charges, one-time packs and the first-month offer.",
+  "h1": "Refund policy",
+  "heroText": "",
+  "ctas": [],
   "sections": [
     {
-      "id": "no-charges",
-      "title": "No charges, no refunds",
-      "body": "You cannot pay for anything here, so no refund process applies to this site. The tools are free and always will be shown that way.",
-      "items": [
-        {
-          "title": "If you see a charge you did not expect",
-          "body": "Check your statement for the merchant's name. It is likely another service with a similar name. If you still believe a charge relates to bpmfindertool.com, write to us through the contact form with the amount, date and merchant name, and we will help you identify it."
-        }
-      ]
+      "id": "cancelling",
+      "title": "Cancelling a subscription",
+      "body": "You can cancel Pro or Studio at any time from your account page, and cancelling takes effect immediately: no further charges are made. Your plan stays active until the end of the period you already paid for, and your remaining cloud analyses stay usable until then."
     },
     {
-      "id": "if-paid-features-launch",
-      "title": "If paid features ever launch",
-      "body": "This page would be rewritten before any payment is taken, and its refund terms would be stated here, clearly and in advance. Until then, treat this page as the current answer: nothing here costs money.",
-      "items": [
-        {
-          "title": "Third-party purchases",
-          "body": "Purchases you make on other sites or app stores are governed by their own refund policies, not ours."
-        }
-      ]
+      "id": "refunds",
+      "title": "When we refund",
+      "body": "We refund charges made in error — a duplicate payment, a renewal after a cancellation that didn't register, a plan bought by mistake. Write through the [contact form](/contact/) with the plan name and the receipt from Stripe, and we refund to the original payment method."
+    },
+    {
+      "id": "no-refunds",
+      "title": "What is not refunded",
+      "body": "A subscription cancelled mid-period keeps its access to the end of that period rather than a partial refund, unless the charge was in error. One-time plans (Credit Pack and Lifetime) are refundable only for a wrong or duplicate charge, since their analyses never expire."
+    },
+    {
+      "id": "first-month",
+      "title": "The first-month offer",
+      "body": "Pro's intro price applies to your first month as a new customer. From the second month the regular price renews, which the [pricing page](/pricing/) states on the plan card before you buy. Cancelling during the first month ends the subscription at that period's end."
     }
   ],
   "schema": {
     "@context": "https://schema.org",
-    "@graph": [
-      {
-        "@type": "WebPage",
-        "name": "Refund Policy",
-        "url": "https://bpmfindertool.com/refund-policy/",
-        "publisher": {
-          "@type": "Organization",
-          "name": "BPM Finder"
-        }
-      }
-    ]
+    "@type": "WebPage",
+    "@id": "https://bpmfindertool.com/refund-policy/#webpage",
+    "url": "https://bpmfindertool.com/refund-policy/",
+    "name": "Refund Policy – BPM Finder",
+    "publisher": {
+      "@type": "Organization",
+      "name": "BPM Finder"
+    }
   }
 }

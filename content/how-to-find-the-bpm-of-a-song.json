@@ -1,286 +1,152 @@
 {
-  "title": "How to Find the BPM of a Song — Online Tempo Finder Guide",
-  "description": "How to find a song's BPM with an online tempo finder: file analysis, tap tempo, stopwatch counting, DAW tempo and metadata — with worked, reproducible examples and when each method wins.",
-  "dateModified": "2026-12-18",
-  "h1": "How to find the BPM of a song: four methods, compared",
-  "heroText": "There is more than one way to find a song's tempo, and the best one depends on what you have in your hand: a file, a playing track, or just a streaming app's listing. This guide compares the four practical methods — tapping the beat, uploading the audio for automatic analysis, cross-checking in a DAW or against a metronome, and reading streaming metadata — with accuracy tips and a verdict on when each works best.",
+  "title": "How to Find the BPM of a Song: 4 Ways That Work | BPM Finder",
+  "description": "Four ways to find a song's BPM: file analysis with a confidence score, tap tempo, counting beats, and checking half or double time.",
+  "h1": "How to Find the BPM of a Song",
+  "heroText": "There are four ways to find the BPM of a song, and the right one depends on what you have: the audio file, a playing track, or a number you doubt. This guide walks through each, with the checks that separate a trustworthy reading from a lucky one.",
   "ctas": [
     {
-      "label": "Analyze a file now",
+      "label": "Find a BPM now",
       "href": "/",
       "primary": true
-    },
-    {
-      "label": "Tap the beat instead",
-      "href": "/tap-tempo/"
     }
   ],
   "sections": [
     {
-      "id": "methods-at-a-glance",
-      "title": "The four methods at a glance",
-      "body": "Every method below answers the same question — how many beats per minute does this track carry? — but they trade speed, precision and effort differently. Pick by what you actually hold: a file you can open, a track playing out loud, a DAW project, or nothing but the song's listing on a streaming service.",
-      "items": [
+      "id": "way-1",
+      "title": "Way 1: analyze the file",
+      "body": "The most complete route is a file analysis, and it takes one drop.",
+      "steps": [
         {
-          "title": "1. Tap tempo",
-          "body": "Tap a button in time with the beat and read the averaged [beats per minute](https://en.wikipedia.org/wiki/Tempo). Needs no file at all. The [tap tempo counter](/tap-tempo/) works with a song playing from any source — club system, radio, vinyl, streaming app."
+          "title": "Drop the audio file into the home tool",
+          "body": "The [BPM Finder](/) home page analyzes the recording on your device, in your browser. The file never leaves it, so nothing is uploaded and the result costs nothing."
         },
         {
-          "title": "2. Automatic audio analysis",
-          "body": "Drop the audio file into an analyzer and let it compute the tempo. The most precise option when you have the file: the [BPM Finder on the homepage](/) reads the file in your browser and returns tempo, key, Camelot code and a confidence score, with half-tempo and double-tempo candidates."
+          "title": "Read the confidence score first",
+          "body": "The result carries a confidence score. A high score means the beat was clear and the number is settled; a low score means the track confused the analysis and deserves a second method below."
         },
         {
-          "title": "3. DAW or metronome cross-check",
-          "body": "Set your DAW project tempo or metronome to a candidate reading and play the track against it. This does not find a tempo on its own — it confirms or corrects one, which makes it the verification step for every other method."
-        },
-        {
-          "title": "4. Streaming metadata",
-          "body": "Look the track up on a service that lists tempos, such as Tunebat or the metadata behind a streaming app. Instant, no listening needed — but the number comes from whoever submitted it, and it is sometimes half, double or simply wrong."
+          "title": "Note the key and the Camelot position",
+          "body": "The same pass returns the musical key with its Camelot code. On the Camelot wheel, neighboring codes are the harmonically compatible keys, which is what you need for harmonic mixing, not just a tempo."
         }
       ]
     },
     {
-      "id": "method-tap-tempo",
-      "aside": true,
-      "title": "Method 1: tap tempo",
-      "body": "Play the track from any source, tap a key or pad in time with the kick, and let the tool average your taps into a rolling BPM figure. Because it needs no file, tap tempo is the only method that works when the music is playing somewhere you cannot drag audio from. Its precision depends entirely on your finger: tap a steady element like the kick rather than the vocal, keep the taps relaxed and even, and tap at least 15 times so the average smooths out early wobble. The [tap tempo guide](/tap-tempo/) walks through the whole technique. Budget about 20–30 seconds per track, and treat readings within about ±1 BPM as agreement.",
-      "items": [
-        {
-          "title": "Works best when",
-          "body": "There is no file: the track is playing in a club, on the radio, in a streaming app or on vinyl, and you need a number now."
-        },
-        {
-          "title": "Watch out for",
-          "body": "Your own tap drift during busy or syncopated passages, and half or double readings when you lock onto the wrong pulse level. Reset and retap if the number wanders."
-        }
-      ]
+      "id": "way-2",
+      "title": "Way 2: tap it out",
+      "body": "When there is no file to drop, a vinyl rip on the turntable or a track playing in a club, tap along. The [tap tempo](/tap-tempo/) page measures the gaps between your taps and averages them into a reading. Two or three steady seconds are enough, and on a hard-to-hear pulse, tapping every other beat halves the reading, while tapping twice per beat doubles it."
     },
     {
-      "id": "method-audio-analysis",
-      "aside": true,
-      "title": "Method 2: upload the audio for automatic analysis",
-      "body": "When you have the file, automatic analysis is the fastest precise route. An analyzer detects the beat grid from the audio itself, so it is repeatable — you get the same reading for the same file every time, with no human tapping to wobble. Choose an analyzer that shows a confidence score, not just a bare number: a low score tells you the file needs an ear check before you trust it. The [BPM Finder](/) reads the file entirely in your browser, keeps it on your device, and pairs the tempo with the key and half/double-time candidates, which matters because ambiguous tracks are where naive analyzers mislead. Batch drops work too: a whole folder becomes one results table you can export as CSV for set prep. Comparing analyzers? Read [BPM Finder vs Tunebat](/bpm-finder-vs-tunebat/).",
-      "items": [
-        {
-          "title": "Works best when",
-          "body": "You have the audio file, you need precision — a reading you can set a DAW project or a deck pitch to — or you have many tracks to process at once."
-        },
-        {
-          "title": "Watch out for",
-          "body": "Half-time drums and syncopated intros can read at half or double speed. Use the candidates and the confidence score rather than the headline number alone."
-        }
-      ]
+      "id": "way-3",
+      "title": "Way 3: count beats against a stopwatch",
+      "body": "Counting beats is the method that needs nothing but your attention. Count a fixed number of beats such as 48, time it, and let the [BPM calculator](/bpm-calculator/) do the division. It is slower than tapping but steadier on fast or uneven material, because a fixed count absorbs small slips in the timing."
     },
     {
-      "id": "method-daw-metronome",
-      "aside": true,
-      "title": "Method 3: DAW or metronome cross-check",
-      "body": "A [digital audio workstation](https://en.wikipedia.org/wiki/Digital_audio_workstation) or a plain metronome confirms a tempo instead of finding one. Take a candidate reading from any other method, set the project tempo or click to it, and play the track alongside: clicks that lock onto the beat confirm the reading; clicks that drift or sit on the off-beat mean the candidate is off — halve it, double it, or nudge it and try again. This is the step that settles half/double disputes in seconds, by ear, and it is how producers lock a sample's tempo before chopping it; the [bpm calculator](/bpm-calculator/) gives you a candidate reading to verify when you know the track's length. The BPM Finder builds it in: every result comes with a metronome you can play against the track. Budget about a minute per track, and get the most reliable verification of the four.",
-      "items": [
-        {
-          "title": "Works best when",
-          "body": "You already have a candidate reading — from an analyzer, a tap, or a metadata listing — and need to know whether it is the right one before you commit."
-        },
-        {
-          "title": "Watch out for",
-          "body": "It never produces a first number, so on its own it answers nothing. Always pair it with a source reading; do not dial the metronome until it 'sounds right' and call that the tempo."
-        }
-      ]
+      "id": "way-4",
+      "title": "Way 4: check the half and double time",
+      "body": "Many disagreements about a song's tempo are half-tempo or double-time pairs rather than errors. A reading of 70 and a database entry of 140 can both be right. Decide by feel, which number you would nod to, and if you need bar or delay times from the winner, the [tempo calculator](/tempo-calculator/) converts it."
     },
     {
-      "id": "method-streaming-metadata",
-      "aside": true,
-      "title": "Method 4: streaming metadata and tempo databases",
-      "body": "Services like [Tunebat](https://tunebat.com), and the metadata carried by some streaming platforms, list a BPM for millions of tracks with zero listening on your part. That speed is real and it is the fastest of the four — but the number is submitted or scraped, not measured for your file, and it carries no confidence information. Listings are sometimes half or double the true tempo, sometimes rounded to a whole number that is a few BPM off, and sometimes describe a different master of the track than the one you play. Treat metadata as a starting hypothesis: check it with one of the methods above before you mix against it.",
-      "items": [
-        {
-          "title": "Works best when",
-          "body": "You need a rough idea in five seconds — sorting a playlist, sizing up a genre — and being a few BPM off does not matter yet."
-        },
-        {
-          "title": "Watch out for",
-          "body": "Silent half/double errors and rounding; no way to tell a good listing from a bad one. Never set a deck pitch or a project tempo from metadata alone."
-        }
-      ]
-    },
-    {
-      "id": "accuracy-tips",
-      "title": "Accuracy tips that apply to every method",
-      "body": "Whichever route you take, the same pitfalls decide whether the number you end up with can be mixed with. Five habits cover most of them.",
-      "items": [
-        {
-          "title": "Mind the octave",
-          "body": "A reading exactly half or double what you expect is usually a counting-level question, not an error: [a beat](https://en.wikipedia.org/wiki/Beat_%28music%29) can be counted at more than one level of the same rhythm. Dubstep-style half-time genres are usually labeled by the faster pulse even though the snare lands at half that rate."
-        },
-        {
-          "title": "Anchor to the rhythm section",
-          "body": "Taps and ear checks both lock better to a kick or hi-hat than to a vocal or melody, which phrasing pulls around."
-        },
-        {
-          "title": "Cross-check anything you will act on",
-          "body": "A number you will set a deck, a project or a mashup from deserves the metronome test. A number for a playlist heading does not."
-        },
-        {
-          "title": "Prefer readings with confidence information",
-          "body": "A bare number hides its uncertainty; a confidence score tells you when the analyzer saw more than one possible grid and is telling you so."
-        },
-        {
-          "title": "Compare like with like",
-          "body": "Genres sit in known ranges — house around 120–128 BPM, drum and bass near 170–180. A reading far outside its genre's range is often a half or double reading, not a surprise."
-        }
-      ]
-    },
-    {
-      "id": "which-method",
-      "title": "Which method should you use?",
-      "body": "One decision, by what you hold in your hand.",
-      "items": [
-        {
-          "title": "Have the file, need precision → analyze it",
-          "body": "Automatic analysis on the [homepage tool](/): repeatable, precise, with confidence and key in the same pass, and batch export for a whole set."
-        },
-        {
-          "title": "No file, track is playing → tap it",
-          "body": "The [tap tempo counter](/tap-tempo/): the only method that works straight off a club system, a stream or vinyl."
-        },
-        {
-          "title": "Have a reading, need certainty → cross-check it",
-          "body": "DAW project tempo or the built-in metronome against the track: settles half/double disputes by ear in under a minute."
-        },
-        {
-          "title": "Need a rough number in seconds → look it up",
-          "body": "Streaming metadata and tempo databases — then verify before you mix against it."
-        }
-      ]
-    },
-    {
-      "id": "bpm-finder",
-      "title": "What a BPM finder actually does",
-      "body": "A BPM finder is the tool you open when the question is simply “what is this track’s tempo?” The name covers more than one job. A file BPM finder, like the [BPM finder on the homepage](/), measures the audio you drop in: it returns beats per minute, key and Camelot, plus a confidence score so a weak reading is obvious. A song BPM finder that only searches a database is a lookup, not a measurement — it can be faster, and it can also describe a different edit than the one you are holding. Use the file analyzer when you have the audio and the number has to match that file. Use a lookup only for a first guess, then confirm it."
-    },
-    {
-      "id": "checker-vs-detector",
-      "title": "BPM checker and BPM detector: not the same job",
-      "body": "People search “BPM checker” and “BPM detector” as if they were one product. They are two moments in the same workflow. A BPM detector estimates tempo from audio — the [on-device BPM detector](/) does that from the file itself, without an upload. A BPM checker is what you do next: you already have a number (from a detector, a tag, or a streaming listing) and you want to know whether it is the tempo you should mix against. Checking means playing a click at that BPM, or tapping along on the [BPM tapper](/tap-tempo/) and seeing whether your taps land on the same figure. Detector first when you have nothing; checker when a number is already on the screen and you do not trust it yet."
-    },
-    {
-      "id": "tempo-finder-fast",
-      "title": "The fastest way: an online tempo finder, one step",
-      "body": "An online tempo finder does the whole job in one move: drop the audio file and read the BPM with a confidence score. This site's built-in BPM detection works exactly that way: the [BPM finder on the homepage](/) reads the file in the browser and returns BPM, candidates and confidence on one screen. No install, no account, and the audio never leaves the device. Use this first when you have the file."
-    },
-    {
-      "id": "tempo-tap",
-      "title": "Tap the tempo by hand",
-      "body": "No file? Tap along with a [tempo counter](/tap-tempo/): fifteen or more steady beats, read the averaged BPM, reset and repeat. Two runs that land within ±1 BPM of each other agree, and that is your tempo."
-    },
-    {
-      "id": "tempo-stopwatch",
-      "title": "Time it with a stopwatch (count 8 or 16 beats)",
-      "body": "BPM = beats ÷ seconds × 60. Worked example: you count 16 beats in 7.5 seconds, so 16 ÷ 7.5 × 60 = 128 BPM. Count the kick drum, not the vocal: the kick carries the steady pulse the tempo finder needs, while a sung melody drifts."
-    },
-    {
-      "id": "tempo-daw",
-      "title": "Read the tempo from a DAW or player plugin",
-      "body": "Ableton, FL Studio and Logic detect tempo on import, and some players and DJ software list a track's BPM right in the library. Convenient, and it costs no upload, but the reading is still an estimate: cross-check it against another method before you commit a mix to the number."
-    },
-    {
-      "id": "tempo-half-double",
-      "title": "Why different tools give different tempos: half/double speed and confidence",
-      "body": "70 and 140 can both be correct, one tool counting half-speed and the other double. Never average the pair: pick the pulse you would nod to and confirm it with a metronome click at that number. A low confidence score means the same thing: check the reading by ear before you trust it."
-    },
-    {
-      "id": "tempo-examples",
-      "title": "Worked example: three real readings you can reproduce",
-      "body": "All three readings use this site's licensed example track, \"Electrodoodle\" by Kevin MacLeod (CC BY 4.0), so anyone pressing \"Load the example track\" gets the same numbers. Reading 1, automatic detection: 120.0 BPM, A major (11B), confidence 90, first beat at 0.49 s, with a 60 BPM half-time candidate; the built-in metronome at 120 locks onto the beat. Reading 2, tap tempo: a steady pass settles at 120. Reading 3, the 60 BPM half-time candidate: tapping at half speed also holds at 60, confirming the pair. One reproducible track, one agreed answer: 120 BPM."
-    },
-    {
-      "id": "tempo-use-tool",
-      "title": "Back to the tool: measure your own song right here",
-      "body": "Drop your own file on the [BPM finder](/) and read the result in seconds. No file to hand? The [tap tempo pad](/tap-tempo/) counts your taps for you. Need the key as well? The [BPM and key finder](/bpm-key-finder/) returns tempo and Camelot key together on one screen."
-    },
-    {
-      "id": "find-bpm-of-a-song",
-      "title": "How to find the BPM of a song, step by step",
-      "body": "To find BPM of a song, match the method to what is in front of you. A find BPM of song search is the same job: measure the recording you can play or open, and skip any method you have no source for.",
-      "items": [
-        {
-          "title": "You have the file",
-          "body": "Drop it on the [song BPM analyzer](/). Read BPM, then glance at the half-time and double-time candidates before you write the number into a crate."
-        },
-        {
-          "title": "The song is playing and you have no file",
-          "body": "Open the [tap tempo pad](/tap-tempo/) and tap the pulse for eight bars. That is a real measurement of the performance you hear, not of a listing."
-        },
-        {
-          "title": "You also need the key",
-          "body": "The same file pass is a [tempo and key finder](/bpm-key-finder/): tempo and Camelot come back together, so you do not run a second tool for harmonic mixing."
-        },
-        {
-          "title": "You only have a title",
-          "body": "A database or streaming tag can start the search. Treat it as unverified until a file analyzer or a tap pass agrees with it."
-        }
-      ]
-    },
-    {
-      "id": "half-double",
-      "title": "Half-time and double-time: why two finders disagree",
-      "body": "A find BPM search often returns 70 from one site and 140 from another for the same record. Both can be counting the same pulse. House and techno are usually written at the faster figure; half-time drum and bass and some hip-hop sit more naturally at the slower one. Neither number is “wrong” until you decide which pulse you will mix on. The [file analyzer](/) shows the main reading and the ÷2 / 2× candidates on purpose. If two sources disagree by about half or double, do not average them — pick the counting level with a metronome click, or tap the pulse you actually want on the [tap counter](/tap-tempo/)."
-    },
-    {
-      "id": "bpm-analyzer",
-      "title": "When a BPM analyzer beats tap tempo",
-      "body": "Tap tempo is the right tool with no file. A BPM analyzer is the right tool when the file is already on the laptop and the number has to be the same tomorrow. Analysis does not drift with a tired hand, it can read a whole folder into one table, and it attaches a confidence score a tap counter cannot. Reach for the [BPM analyzer](/) for crate prep, CSV export and a key in the same pass. Stay on tap when the only copy of the song is coming out of a speaker. If the analyzer’s confidence is low — a breakdown-heavy edit, or a track with no clear kick — use the tap pad as the checker, not as a replacement for the file."
-    },
-    {
-      "id": "faq",
-      "title": "Questions about finding BPM",
-      "body": "Short answers to what people ask before choosing a method."
+      "id": "cross-check",
+      "title": "How to trust the number you got",
+      "body": "Strong readings agree across methods. If the file analysis, a tap and a count all land near the same value, stop there. When they disagree, order the checks by what the track is: a steady studio recording should match its database listing, while an edit, a remix or a live take belongs to your own measurement.",
+      "table": {
+        "caption": "Which method fits which situation",
+        "columns": [
+          "Situation",
+          "Best method"
+        ],
+        "rows": [
+          {
+            "cells": [
+              "You have the audio file",
+              "On-device file analysis with a confidence score"
+            ],
+            "status": "working",
+            "recordKey": "guide-have-file",
+            "observedAt": "2026-12-20"
+          },
+          {
+            "cells": [
+              "No file, beat is clear",
+              "Tap tempo"
+            ],
+            "status": "working",
+            "recordKey": "guide-no-file",
+            "observedAt": "2026-12-20"
+          },
+          {
+            "cells": [
+              "Fast or uneven beat",
+              "Count beats with the BPM calculator"
+            ],
+            "status": "working",
+            "recordKey": "guide-fast",
+            "observedAt": "2026-12-20"
+          },
+          {
+            "cells": [
+              "Two numbers that disagree",
+              "Check half or double time by feel"
+            ],
+            "status": "working",
+            "recordKey": "guide-disagree",
+            "observedAt": "2026-12-20"
+          }
+        ],
+        "lastCheckedAt": "2026-12-20"
+      }
     }
   ],
   "faq": [
     {
-      "question": "What is the most accurate way to find a song's BPM?",
-      "answer": "Automatic analysis of the audio file, cross-checked against a metronome. Analysis computes the tempo from the audio itself and is repeatable; the metronome pass confirms the reading is at the right counting level. Tapping is close behind with a steady hand, and streaming metadata is the least reliable."
+      "question": "Why do databases and my analysis disagree?",
+      "answer": "Lookup sites list one value per release. [SongBPM](https://songbpm.com/) (read 20 Dec 2026) is a typical example: one entry, one number, no view of the exact file you hold. Your own analysis of an edit, a remaster or a live recording can legitimately differ from it."
     },
     {
-      "question": "Can I find a song's BPM without the audio file?",
-      "answer": "Yes. Tap along with the beat using the [tap tempo counter](/tap-tempo/) while the track plays from any source, or look the track up in a tempo database. Tapping is the more trustworthy of the two, because you measure the track in front of you instead of trusting a listing."
+      "question": "What BPM range should I expect across genres?",
+      "answer": "Most dance music sits in familiar bands: house around 120 to 128, drum and bass near 174, hip-hop between 70 and 100. A result far outside the expected band is often a half- or double-time reading rather than a mistake."
     },
     {
-      "question": "Why do different sources give different BPMs for the same song?",
-      "answer": "Three reasons: half/double counting (70 vs 140 describes the same rhythm at different levels), rounding to whole numbers, and metadata describing a different master or edit than the one you are playing. The metronome cross-check settles which reading matches your copy."
-    },
-    {
-      "question": "Is the BPM shown in Spotify or Apple Music reliable?",
-      "answer": "Treat it as a hint, not a measurement. Streaming tempos come from submitted or third-party metadata with no confidence information, and they are sometimes at half or double speed or a few BPM off. Verify with analysis or a metronome before you mix against them."
-    },
-    {
-      "question": "What is a BPM finder?",
-      "answer": "A BPM finder estimates or looks up a track’s beats per minute. A file finder, such as the [homepage BPM finder](/), measures the audio you give it and can also return key. A database finder only repeats a stored number, which may be for a different edit. When the file is in your hand, measure it."
-    },
-    {
-      "question": "Is a BPM checker the same as a BPM detector?",
-      "answer": "No. A BPM detector estimates tempo from audio — that is what the [on-device analyzer](/) does. A BPM checker tests a number you already have, by clicking a metronome at that BPM or by tapping along on the [tap tempo page](/tap-tempo/). Detect when you have no figure yet; check when a tag or a website already printed one."
-    },
-    {
-      "question": "How do I find BPM of a song if I only know the title?",
-      "answer": "Look the title up in a tempo database or on the streaming app, then do not mix on that figure alone. If you can get the file, run it through the [song BPM finder](/). If you can only hear it, [tap the beat](/tap-tempo/) for a full phrase. Title search answers “what do people say this song is”; tap and file analysis answer “what is this copy doing.”"
-    },
-    {
-      "question": "Why does a BPM analyzer show half or double the BPM I expected?",
-      "answer": "Because the same rhythm can be counted on the kick or on the half-note pulse. 87 and 174 are often the same grid. The [BPM analyzer](/) keeps both candidates visible so you can choose the counting level your set uses, instead of silently picking one. Confirm by ear with a click before you lock the tag."
-    },
-    {
-      "question": "Can one tool find BPM and key together?",
-      "answer": "Yes, when it analyzes the file rather than a database row. The [BPM and key finder](/bpm-key-finder/) returns tempo, musical key and Camelot code from the same pass, which is what you want for harmonic mixing. Tap tempo finds BPM only — it never hears pitch — so key still needs the file."
-    },
-    {
-      "question": "What is a tempo finder?",
-      "answer": "A tool that reports a track's tempo. The best ones measure the audio itself, like the BPM finder on this site, which reads your file in the browser and returns the BPM with a confidence score, rather than looking a number up in a database."
-    },
-    {
-      "question": "How do I detect the tempo of a song without uploading it?",
-      "answer": "Tap it: open the tap tempo counter and tap the beat for 15–20 presses while the song plays from any source, then read the averaged BPM."
+      "question": "How do I find a song's BPM on my phone?",
+      "answer": "The same ways, in the phone's browser. The home tool analyzes files on the device, and tapping works anywhere a track is playing. No app install is needed."
     }
-  ]
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Article",
+        "headline": "How to Find the BPM of a Song",
+        "author": {
+          "@type": "Organization",
+          "name": "BPM Finder"
+        },
+        "publisher": {
+          "@type": "Organization",
+          "name": "BPM Finder"
+        }
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "Why do databases and my analysis disagree?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Lookup sites list one value per release. Your own analysis of an edit, a remaster or a live recording can legitimately differ from it."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "What BPM range should I expect across genres?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "House sits around 120 to 128, drum and bass near 174, hip-hop between 70 and 100. A result far outside the band is often a half- or double-time reading."
+            }
+          }
+        ]
+      }
+    ]
+  }
 }

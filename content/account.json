@@ -1,60 +1,84 @@
 {
-  "title": "Your Account — BPM Finder",
-  "description": "BPM Finder has no accounts: nothing to sign in to, no profile, and no data tied to one. What that means for your results and preferences.",
-  "h1": "Your Account",
-  "heroText": "There is nothing to sign in to here. BPM Finder has no accounts, no profiles and no saved history, so this page exists to tell you what that means rather than to log you in.",
+  "title": "Your Account – BPM Finder",
+  "description": "Sign in to see your plan, your monthly cloud analysis allowance and your one-time purchases. Cancel or manage your subscription from here.",
+  "h1": "Your account",
+  "heroText": "One place for your plan and your purchases. Sign in with Google to see which plan you are on, how many cloud analyses you have left this month, and where to cancel.",
   "ctas": [
     {
-      "label": "Use the tools without an account",
-      "href": "/",
-      "primary": true
+      "label": "Sign in with Google",
+      "href": "/account/",
+      "primary": true,
+      "action": "google_login"
     },
     {
-      "label": "Read the privacy policy",
-      "href": "/privacy/",
+      "label": "See plans and prices",
+      "href": "/pricing/",
       "primary": false
     }
   ],
   "sections": [
     {
-      "id": "no-accounts",
-      "title": "No accounts, by design",
-      "body": "Every tool works the moment you open it. No email, no password, no sign-in step stands between you and a result, because the audio analysis runs on your own device and we never see your files.",
+      "id": "free-use-needs-no-account",
+      "title": "Free tools need no account",
+      "body": "Every free tool on BPM Finder works without signing in. The BPM and key analyzer runs in your browser, the tap tempo page counts your taps on your device, and no file ever leaves your computer on the free path. The free result still includes the key with its Camelot code, so you can plan harmonic mixing before you spend anything.",
       "items": [
         {
-          "title": "What this means for your data",
-          "body": "Nothing you analyze is tied to a profile, because there is no profile. There is no usage history to review and no account to delete."
+          "title": "Nothing to create",
+          "body": "There is no registration step before your first analysis. Drop a file, tap a rhythm or count beats, and the result appears on the page."
         },
         {
-          "title": "If a site asks you to sign in",
-          "body": "Only the site at bpmfindertool.com is us. A sign-in prompt with our name on another domain is not this service."
+          "title": "An account buys cloud analyses",
+          "body": "You only need an account once you buy a plan or a credit pack. The account is how the site knows which allowance to give you."
         }
       ]
     },
     {
-      "id": "settings-you-do-have",
-      "title": "The settings you do have",
-      "body": "Your browser remembers the small things: cookie consent, and any preference a tool saves locally. Clearing site data in your browser resets them.",
+      "id": "what-you-see-when-signed-in",
+      "title": "What this page shows when you are signed in",
+      "body": "The page turns into a short summary of what you have bought and what is left of it.",
       "items": [
         {
-          "title": "Questions",
-          "body": "If something on the site behaves as if it has an account for you, that is a bug. Please tell us through the contact page."
+          "title": "Your plan",
+          "body": "The plan you are on, whether it renews monthly or yearly, and the date of the next renewal."
+        },
+        {
+          "title": "This month's allowance",
+          "body": "How many cloud analyses your plan allows and how many you have used. The count resets on your billing date."
+        },
+        {
+          "title": "One-time purchases",
+          "body": "Credit pack and lifetime purchases show here with the analyses that remain. They never expire, so an unused balance simply waits for you."
+        },
+        {
+          "title": "Manage or cancel",
+          "body": "A link to your payment settings, where you can change the card or cancel. Cancelling keeps your plan until the end of the paid period."
         }
       ]
+    },
+    {
+      "id": "fixing-sign-in",
+      "title": "If sign-in does not stick",
+      "body": "If you pick a Google account and land back here still signed out, the sign-in did not complete. Try again in the same browser window, and if it repeats, use the form on the contact page and say which browser you used."
+    }
+  ],
+  "faq": [
+    {
+      "question": "Do I need an account to find a song's BPM or key?",
+      "answer": "No. The free analyzer, tap tempo and calculators all work without an account, and your audio file is analysed on your own device. An account only matters once you buy cloud analyses."
+    },
+    {
+      "question": "Can I change the email on my account?",
+      "answer": "Your account uses your Google sign-in, so it uses the email of the Google account you chose. To move your purchases to another Google account, write through the contact page and include both addresses."
+    },
+    {
+      "question": "How do I delete my account?",
+      "answer": "Send a deletion request through the contact page from the email on the account. Your purchases and remaining cloud analyses are removed with it, so use them or tell us first."
     }
   ],
   "schema": {
     "@context": "https://schema.org",
-    "@graph": [
-      {
-        "@type": "WebPage",
-        "name": "Your Account",
-        "url": "https://bpmfindertool.com/account/",
-        "publisher": {
-          "@type": "Organization",
-          "name": "BPM Finder"
-        }
-      }
-    ]
+    "@type": "WebPage",
+    "name": "Your Account",
+    "url": "https://bpmfindertool.com/account/"
   }
 }

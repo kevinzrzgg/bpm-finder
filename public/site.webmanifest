@@ -1,7 +1,7 @@
 {
   "name": "BPM Finder",
   "short_name": "BPM Finder",
-  "description": "Find any song's BPM, musical key and Camelot code in seconds, right in your browser. Free, no account, and your audio never leaves your device.",
+  "description": "Free online BPM finder. Drop in a song and get its tempo, key and Camelot code in seconds, analyzed in your browser. No upload, no sign-up needed.",
   "start_url": "/",
   "display": "browser",
   "background_color": "#14110b",

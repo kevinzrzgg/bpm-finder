@@ -1,0 +1,70 @@
+{
+  "title": "Billing Help – Refunds and Cancellations – BPM Finder",
+  "description": "How to cancel a BPM Finder subscription, when a refund is possible, and what happens to credit packs and lifetime purchases. Write to us with your order details.",
+  "h1": "Refunds and cancellations",
+  "heroText": "Bought a plan and changed your mind? This page explains how to cancel, when a refund is possible, and what happens to one-time purchases. The legal wording lives in the refund policy.",
+  "ctas": [
+    {
+      "label": "Read the full refund policy",
+      "href": "/refund-policy/",
+      "primary": true
+    },
+    {
+      "label": "Contact us about a payment",
+      "href": "/contact/",
+      "primary": false
+    }
+  ],
+  "sections": [
+    {
+      "id": "cancel-a-subscription",
+      "title": "Cancelling a subscription",
+      "body": "You can cancel at any time from your account page, under manage subscription. Cancelling stops the next charge immediately.",
+      "items": [
+        {
+          "title": "What you keep",
+          "body": "Your plan stays active until the end of the period you already paid for, including any remaining cloud analyses for that month."
+        },
+        {
+          "title": "What you lose",
+          "body": "Nothing else. Your free tools keep working exactly as before, since they never depended on a plan."
+        }
+      ]
+    },
+    {
+      "id": "when-a-refund-is-possible",
+      "title": "When you can get a refund",
+      "body": "The items here are the short version. The refund policy page is the version that governs.",
+      "items": [
+        {
+          "title": "Subscriptions",
+          "body": "If a monthly or yearly plan has just renewed and you have not used its cloud analyses, write to us and we will look at a refund for the unused renewal."
+        },
+        {
+          "title": "One-time purchases",
+          "body": "Credit packs and the lifetime licence are refundable while most of their analyses are unused. Once you have spent most of a pack, the purchase stands."
+        },
+        {
+          "title": "Duplicate or wrong charge",
+          "body": "A double charge or a charge you did not make is refunded once we can find it. Mention it in the message you send."
+        }
+      ]
+    },
+    {
+      "id": "what-to-include",
+      "title": "What to include in your message",
+      "body": "Write through the contact page. To act on a billing request we need the email on the purchase, roughly when you paid, and what you bought. For a wrong result that made you want a refund, add the file and the result you expected."
+    },
+    {
+      "id": "credits-after-a-refund",
+      "title": "What happens to your analyses after a refund",
+      "body": "A refunded subscription ends the plan's allowance at once. A refunded credit pack or lifetime licence removes the analyses it came with. We confirm what was removed in our reply, so there is no guessing."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@type": "WebPage",
+    "name": "Refunds and cancellations",
+    "url": "https://bpmfindertool.com/refund/"
+  }
+}
