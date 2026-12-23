@@ -101,7 +101,7 @@ const primaryStrings = {
   tapPad: "TAP the beat",
   tapToStart: "0 taps — tap to start",
   tapReset: "Reset taps",
-  tapReadout: "{bpm} BPM · {n} taps",
+  tapReadout: "{n} taps · {bpm} BPM",
   tapKeep: "Keep tapping…",
   tapExampleCta: "Try a 120 BPM example",
   tapExampleRunning: "Playing the example…",

@@ -354,6 +354,7 @@ export function HomePage({ content, config }: { content: PageContent; config: Si
         </section>
         {content.sections.map(renderSection)}
         <div className="container-site intro-band closing-band">
+          <p className="section-lede">{strings.handBackBody}</p>
           <div className="cta-row">
             <a className="btn btn-primary" href="#analyzer">
               {strings.backToTool}

@@ -144,7 +144,7 @@ export function TapTempo({ strings, pageKeys }: { strings: UiStrings; pageKeys?:
   }
 
   return (
-    <div className="tap-strip" data-capability="tap-tempo-counter" data-operation="tool-spec" data-state={state}>
+    <div className="tap-strip" data-capability="tap-tempo-tool" data-operation="tool-spec" data-state={state}>
       <button type="button" className="tap-pad" id="tap-pad" data-tap-pad data-tool-input="tappad" data-jtbd-action="tap" onClick={tap}>
         {strings.tapPad}
       </button>

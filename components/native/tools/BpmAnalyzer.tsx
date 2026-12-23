@@ -834,7 +834,7 @@ export function BpmAnalyzer({ strings, heading, tapStrip, resultActions, variant
     <div className="tool-card">
       <div
         className={variant === "key" ? "tool-analyzer key-variant" : "tool-analyzer"}
-        data-capability="bpm-analyzer"
+        data-capability="bpm-key-analyzer"
         data-operation="tool-spec"
         data-state={state}
         data-error={state === "error" ? errorReason : undefined}
