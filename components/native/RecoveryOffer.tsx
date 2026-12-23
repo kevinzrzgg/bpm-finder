@@ -13,9 +13,9 @@ type Offer = {
 // The same labels the pricing cards carry, so the entry offer reads
 // identically on every paid control (intro price stays consistent).
 const RECOVERY_CTAS: Record<string, string> = {
-  pro: "Get Pro — $1 first month",
-  "pro-annual": "Get Pro — $90/year",
-  "pro-lifetime": "Get Pro Lifetime — $99",
+  pro: "Get Pro — $2 first month",
+  "pro-annual": "Get Pro yearly — $90/year",
+  "pro-lifetime": "Get Lifetime — $99",
 };
 
 // Conversion step 8 (abandoned-checkout recovery): a visitor who opened a

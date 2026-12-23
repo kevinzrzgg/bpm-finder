@@ -1,26 +1,25 @@
 {
-  "title": "Cookie Preferences – BPM Finder",
-  "description": "Review or change your cookie choice for BPM Finder: keep the essentials, or clear them. Your setting applies to this browser.",
-  "h1": "Cookie preferences",
-  "heroText": "",
+  "title": "Cookie Policy — BPM Finder",
+  "description": "Cookie Policy for BPM Finder: data practices, commitments, and how to reach the operator.",
+  "h1": "Cookie Policy",
+  "heroText": "This page states the cookie policy for BPM Finder. Practices change only after this page is updated.",
   "ctas": [],
   "sections": [
     {
-      "id": "choice",
-      "title": "Your choice",
-      "body": "This site uses only essential storage: your cookie choice, your sign-in session and your tool settings. Nothing here tracks you across other sites, so there is no advertising category to switch off — you simply keep or clear the essentials."
+      "id": "cookies",
+      "title": "Cookies",
+      "body": "This site uses no non-essential cookies, so no consent banner is required. If analytics or advertising cookies are ever introduced, this policy will be updated first and consent collected as described. To learn which pages help visitors, the live site counts page views and clicks in aggregate. These counts use no cookies, no visitor or session identifier and no storage on your device; individual counts are not linked to each other or to you, and browsers that send Do Not Track or Global Privacy Control are not counted."
     },
     {
-      "id": "clear",
-      "title": "Clearing the essentials",
-      "body": "Clearing this site's data in your browser removes your cookie choice and any saved settings, and the site works the same afterwards. Your choice is explained in the [Cookie Policy](/cookie-policy/) and the [Privacy Policy](/privacy/)."
+      "id": "non-affiliation",
+      "title": "Non-Affiliation",
+      "body": "This site is an independent, unofficial reference and is not affiliated with, sponsored by, or endorsed by any product or trademark holder it describes. All trademarks belong to their respective owners."
     }
   ],
   "schema": {
     "@context": "https://schema.org",
     "@type": "WebPage",
-    "@id": "https://bpmfindertool.com/cookies/#webpage",
-    "url": "https://bpmfindertool.com/cookies/",
-    "name": "Cookie Preferences – BPM Finder"
+    "name": "Cookie Policy",
+    "dateModified": "2026-12-23"
   }
 }

@@ -216,10 +216,6 @@ export function HomePage({ content, config }: { content: PageContent; config: Si
   const ctas = content.ctas ?? [];
   const faq = content.faq ?? [];
   const photo = (id: string) => PHOTOS[id];
-  const hero = content.heroText ?? "";
-  const heroDot = hero.indexOf(". ");
-  const heroLead = heroDot > 0 ? hero.slice(0, heroDot + 1) : hero;
-  const heroTail = heroDot > 0 ? hero.slice(heroDot + 2) : "";
 
   const renderSection = (section: Section): ReactNode => {
     if (section.id === "faq") {
@@ -343,15 +339,7 @@ export function HomePage({ content, config }: { content: PageContent; config: Si
       <TaskEventObserver />
       <main id="main" className="home-main">
         <section className="container-site stage" aria-label={strings.cardLabel}>
-          <div className="stage-head">
-            <p className="display-line">{strings.displayLine}</p>
-            <h1 className="display-h1">{content.h1}</h1>
-          </div>
-          <div className="stage-lede">
-            <p className="lede">
-              {heroLead ? <CopyText text={heroLead} /> : null}
-            </p>
-          </div>
+          <h1 className="stage-h1">{content.h1}</h1>
           <div id="analyzer" className="stage-tool">
             <BpmAnalyzer
               strings={strings}
@@ -359,27 +347,24 @@ export function HomePage({ content, config }: { content: PageContent; config: Si
               tapStrip={<TapTempo strings={strings} />}
             />
           </div>
-          <div className="stage-sub">
-            <figure className="stage-figure">
-              <img src="/images/how-it-works-mixer.png" alt={strings.stageFigureAlt} width={650} height={108} loading="eager" />
-              <figcaption>{strings.stageFigureCaption}</figcaption>
-            </figure>
-            <p className="privacy-line">{strings.privacyLine}</p>
-        </div>
+          <p className="hero-intro">
+            <CopyText text={content.heroText} />
+          </p>
+          <p className="privacy-line">{strings.privacyLine}</p>
         </section>
-        <div className="container-site intro-band">
-          <p className="lede intro-tail">{heroTail ? <CopyText text={heroTail} /> : null}</p>
-          {ctas.length > 0 ? (
-            <div className="cta-row">
-              {ctas.map((c: Cta) => (
-                <a key={c.href} className="link-quiet" href={c.href}>
-                  {c.label}
-                </a>
-              ))}
-            </div>
-          ) : null}
-        </div>
         {content.sections.map(renderSection)}
+        <div className="container-site intro-band closing-band">
+          <div className="cta-row">
+            <a className="btn btn-primary" href="#analyzer">
+              {strings.backToTool}
+            </a>
+            {ctas.map((c: Cta) => (
+              <a key={c.href} className="link-quiet" href={c.href}>
+                {c.label}
+              </a>
+            ))}
+          </div>
+        </div>
       {content.dateModified ? (
         <p className="page-updated">
           <time dateTime={content.dateModified}>{formatUpdated(content.dateModified)}</time>

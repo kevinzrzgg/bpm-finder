@@ -16,6 +16,7 @@ import { GuidePage } from "./GuidePage";
 import { PricingPage } from "./PricingPage";
 import { PrivacyPage } from "./PrivacyPage";
 import { RefundPolicyPage } from "./RefundPolicyPage";
+import { RefundPage } from "./RefundPage";
 import { SongKeyFinderPage } from "./SongKeyFinderPage";
 import { TapTempoPage } from "./TapTempoPage";
 import { TempoCalculatorPage } from "./TempoCalculatorPage";
@@ -44,6 +45,7 @@ export const nativeRoutes: Record<string, ComponentType<NativeRouteProps>> = {
   "/pricing/": PricingPage,
   "/privacy/": PrivacyPage,
   "/refund-policy/": RefundPolicyPage,
+  "/refund/": RefundPage,
   "/song-key-finder/": SongKeyFinderPage,
   "/tap-tempo/": TapTempoPage,
   "/tempo-calculator/": TempoCalculatorPage,

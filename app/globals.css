@@ -407,24 +407,26 @@ a.account-upgrade:hover {
 
 /* ---- first screen ---- */
 .stage {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr);
-  grid-template-areas:
-    "head"
-    "lede"
-    "tool"
-    "sub";
-  gap: 12px;
-  align-items: center;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
   padding-block: clamp(14px, 1.6vw, 22px);
 }
-.stage-head { grid-area: head; align-self: end; }
-.stage-lede { grid-area: lede; align-self: start; }
-.stage-tool { grid-area: tool; min-width: 0; }
-.stage-sub { grid-area: sub; margin-top: 6px; }
-.stage-head .display-h1 { margin: 0; }
-.stage-head 
-.stage-lede .lede { margin: 4px 0 0; }
+.stage-h1 {
+  margin: 0;
+  font-size: 32px;
+  line-height: 1.25;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+}
+.stage-tool { min-width: 0; }
+.hero-intro {
+  margin: 2px 0 0;
+  max-width: 720px;
+  color: var(--secondary);
+  font-size: 17px;
+  line-height: 1.6;
+}
 .privacy-line {
   margin-top: 12px;
   color: var(--secondary);
@@ -1548,6 +1550,36 @@ button:not(:disabled){cursor:pointer}
 .billing-toggle .deck-pill[aria-pressed="true"]{font-weight:700}
 .link-quiet:hover{color:var(--text)}
 
+/* ---- home tool body: heading, drop zone left, result deck right; the solid
+   primary sits under the body and opens the file dialog while idle ---- */
+@media (min-width: 880px) {
+  .tool-analyzer {
+    display: grid;
+    grid-template-columns: minmax(280px, 1fr) minmax(300px, 1.15fr);
+    grid-template-rows: auto auto 1fr;
+    gap: 16px 22px;
+    align-items: start;
+  }
+  .tool-analyzer .tool-h1 { grid-column: 1 / -1; grid-row: 1; }
+  .tool-analyzer .drop-pad { grid-column: 1; grid-row: 2; }
+  .tool-analyzer .example-row { grid-column: 1; grid-row: 3; }
+  .tool-analyzer .readout {
+    grid-column: 2;
+    grid-row: 2 / 4;
+    margin-top: 0;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+  }
+  .tool-analyzer .tool-actions { grid-column: 1 / -1; grid-row: 4; }
+}
+@media (max-width: 879px) {
+  .tool-analyzer .readout { margin-top: 12px; }
+}
+.tool-actions { margin-top: 16px; }
+.tool-start { width: 100%; min-height: 48px; font-size: 17px; }
+
 /* ---- result finishing action (Export CSV): a real button with a 40px+ hit box ---- */
 .tool-foot .actions-inline{display:flex;align-items:center;gap:16px;flex-wrap:wrap}
 .btn-export{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:10px 20px;background:var(--surface-raised);color:var(--text);border:1px solid var(--edge-strong);border-radius:var(--radius-small);font-weight:600;font-size:15px;text-decoration:none}
@@ -1637,3 +1669,29 @@ main .prose-col p + p, main .intro-band p + p { margin-top: 12px; }
 }
 .pricing-page :where(p, li, .faq-answer, figcaption),
 .pricing-page .section-lede{max-width:600px}
+
+/* ---- /pricing/ plan cards (approved drawing) ---- */
+/* Cards side by side at desktop; the billing toggle shows exactly one price
+   set per plan; the recommended card carries the accent band and the only
+   filled button. Fills, not outlines: a surface is one tone step up. */
+.plans-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;align-items:stretch}
+.plan-card{background:var(--surface-raised);border-radius:var(--radius-medium,12px);display:flex;flex-direction:column}
+.plan-card h3{font-size:24px;margin:0 0 8px}
+.plan-specs{flex:1 1 auto}
+.plan-cta{margin-top:auto;display:flex;flex-direction:column;gap:8px}
+.price{margin:4px 0 10px;display:flex;flex-direction:column;gap:2px}
+.price .amount{font-size:32px;font-weight:700;letter-spacing:-0.01em;line-height:1.15}
+.price .per{font-size:17px;color:var(--text)}
+.price .price-note{font-size:13px;color:var(--text-muted)}
+.price .price-note del{color:var(--text-dim)}
+.billing[data-billing="month"] .only-annual{display:none}
+.billing[data-billing="annual"] .only-monthly{display:none}
+.plan-featured{background:var(--accent-soft);border:1px solid var(--accent)}
+.plan-save{margin:0;font-size:13px;color:var(--text-muted)}
+.plan-card--wide{grid-column:1/-1;flex-direction:row;flex-wrap:wrap;align-items:center;gap:8px 24px}
+.plan-card--wide .price{margin:0}
+.plan-card--wide .plan-specs{flex:1 1 260px;margin:0}
+@media (max-width:1100px){.plans-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:640px){.plans-grid{grid-template-columns:1fr}.plan-card--wide{flex-direction:column;align-items:flex-start}}
+.data-table tr[data-recommended] td,
+.data-table tr[data-recommended] th{background:rgba(242,167,27,.07)}

@@ -57,7 +57,7 @@
     {
       "id": "third-parties",
       "title": "Third parties",
-      "body": "Payments go through Stripe, which sets its own cookies on the checkout page under Stripe's own policy; we set none of them. No advertising or analytics trackers run on this site."
+      "body": "Payments go through Waffo, which sets its own cookies on the checkout page under Waffo's own policy; we set none of them. No advertising or analytics trackers run on this site."
     },
     {
       "id": "changing",

@@ -13,7 +13,7 @@
     {
       "id": "plans",
       "title": "Plans and billing",
-      "body": "Subscriptions (Pro and Studio) renew at the start of each billing period at the current price and can be cancelled any time from your account; access runs to the end of the paid period. One-time plans (Credit Pack and Lifetime) are a single charge for analyses that never expire. Pro's first-month price applies once, to new customers, and renews at the regular monthly price. Payments are processed by Stripe."
+      "body": "Subscriptions (Pro and Studio) renew at the start of each billing period at the current price and can be cancelled any time from your account; access runs to the end of the paid period. One-time plans (Credit Pack and Lifetime) are a single charge for analyses that never expire. Pro's first-month price applies once, to new customers, and renews at the regular monthly price. Payments are processed by Waffo."
     },
     {
       "id": "results",

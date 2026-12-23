@@ -26,9 +26,14 @@
       ]
     },
     {
+      "id": "your-files",
+      "title": "Your Files",
+      "body": "Processing that runs on your device uploads no file. The site records only an anonymous summary of each job (such as its length, format and whether it succeeded), never a file's content or name."
+    },
+    {
       "id": "account",
       "title": "Account and payment data",
-      "body": "If you buy a plan, we keep your account email and your plan and usage records so your allowance works and can be restored. Card details never reach us: payments are handled by Stripe, and we see only the payment status, not your card number."
+      "body": "If you buy a plan, we keep your account email and your plan and usage records so your allowance works and can be restored. Card details never reach us: payments are handled by Waffo, and we see only the payment status, not your card number."
     },
     {
       "id": "messages",

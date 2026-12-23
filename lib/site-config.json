@@ -500,15 +500,42 @@
 ],
   "nav": [
   {
-    "label": "Pricing",
-    "href": "/pricing/"
+    "label": "BPM Finder",
+    "href": "/"
   },
   {
-    "label": "Sign in",
-    "href": "/account/"
+    "label": "Pricing",
+    "href": "/pricing/"
   }
 ],
-  "navGroups": [],
+  "navGroups": [
+  {
+    "label": "Tools",
+    "items": [
+      {
+        "label": "Tap Tempo",
+        "href": "/tap-tempo/"
+      },
+      {
+        "label": "BPM & Key Finder",
+        "href": "/bpm-key-finder/"
+      }
+    ]
+  },
+  {
+    "label": "Learn",
+    "items": [
+      {
+        "label": "BPM Finder vs Tunebat",
+        "href": "/bpm-finder-vs-tunebat/"
+      },
+      {
+        "label": "How to find the BPM of a song",
+        "href": "/how-to-find-the-bpm-of-a-song/"
+      }
+    ]
+  }
+],
   "navMore": [],
   "design": {
   "background": "#14110b",

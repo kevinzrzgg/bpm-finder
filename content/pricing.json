@@ -144,7 +144,7 @@
     {
       "id": "trust",
       "title": "How payment works",
-      "body": "Payments run through Stripe with verified payment methods. Cancel from your account page; refunds are covered in the [Refund Policy](/refund-policy/)."
+      "body": "Payments run through Waffo with verified payment methods. Cancel from your account page; refunds are covered in the [Refund Policy](/refund-policy/)."
     }
   ],
   "faq": [

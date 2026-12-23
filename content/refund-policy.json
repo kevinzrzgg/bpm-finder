@@ -13,7 +13,7 @@
     {
       "id": "refunds",
       "title": "When we refund",
-      "body": "We refund charges made in error — a duplicate payment, a renewal after a cancellation that didn't register, a plan bought by mistake. Write through the [contact form](/contact/) with the plan name and the receipt from Stripe, and we refund to the original payment method."
+      "body": "We refund charges made in error — a duplicate payment, a renewal after a cancellation that didn't register, a plan bought by mistake. Write through the [contact form](/contact/) with the plan name and the receipt from Waffo, and we refund to the original payment method."
     },
     {
       "id": "no-refunds",
