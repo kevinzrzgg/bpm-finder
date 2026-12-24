@@ -79,6 +79,52 @@ function PlansSection({
   const proYearly = byTitle("Pro yearly");
   const studioYearly = byTitle("Studio yearly");
   const pack = byTitle("Credit Pack");
+  const proOptions = [
+    {
+      plan: "pro",
+      annual: false,
+      name: "Pro monthly",
+      allowance: "500 cloud analyses a month",
+      price: "$7.50 / month",
+      perAnalysis: "1.5¢ per analysis",
+      label: "Get Pro — $2 first month",
+      className: "btn btn-primary",
+    },
+    {
+      plan: "pro-annual",
+      annual: true,
+      name: "Pro yearly",
+      allowance: "500 cloud analyses a month",
+      price: "$90 / year",
+      perAnalysis: "1.5¢ per analysis",
+      note: "Equals $7.50 / month, billed $90 yearly",
+      label: "Get Pro — $90/year",
+      className: "btn btn-primary",
+    },
+  ];
+  const studioOptions = [
+    {
+      plan: "studio",
+      annual: false,
+      name: "Studio monthly",
+      allowance: "2,500 cloud analyses a month",
+      price: "$19 / month",
+      perAnalysis: "0.8¢ per analysis",
+      label: "Get Studio — $19/month",
+      className: "btn btn-secondary",
+    },
+    {
+      plan: "studio-annual",
+      annual: true,
+      name: "Studio yearly",
+      allowance: "2,500 cloud analyses a month",
+      price: "$190 / year",
+      perAnalysis: "0.6¢ per analysis",
+      note: "Equals $15.83 / month — save 17%",
+      label: "Get Studio — $190/year",
+      className: "btn btn-secondary",
+    },
+  ];
   const buy = (links: { plan: string; label: string; className?: string }[]) => (
     <PlanBuy salesAllowed={salesAllowed} comingSoon="Coming soon" links={links} />
   );
@@ -105,7 +151,18 @@ function PlansSection({
           ) : null}
           {pro ? (
             <article className="plan-card plan-featured">
-              <PlanBilling strings={strings}>
+              <PlanBilling
+                strings={strings}
+                salesAllowed={salesAllowed}
+                comingSoon="Coming soon"
+                options={proOptions}
+                ctaExtra={
+                  <>
+                    <p className="plan-save only-monthly">Save $5.50 on your first month.</p>
+                    <RefundLine planName="Pro" />
+                  </>
+                }
+              >
               <h3>{pro.title}</h3>
               <div className="price only-monthly">
                 <span className="amount">$2</span>
@@ -121,20 +178,18 @@ function PlansSection({
               </div>
               <div className="only-monthly"><PlanSpecs body={pro.body} /></div>
               <div className="only-annual">{proYearly ? <PlanSpecs body={proYearly.body} /> : null}</div>
-              <div className="plan-cta">
-                {buy([
-                  { plan: "pro", label: "Get Pro — $2 first month", className: "btn btn-primary only-monthly" },
-                  { plan: "pro-annual", label: "Get Pro — $90/year", className: "btn btn-primary only-annual" },
-                ])}
-                <p className="plan-save only-monthly">Save $5.50 on your first month.</p>
-                <RefundLine planName="Pro" />
-              </div>
               </PlanBilling>
             </article>
           ) : null}
           {studio ? (
             <article className="plan-card">
-              <PlanBilling strings={strings}>
+              <PlanBilling
+                strings={strings}
+                salesAllowed={salesAllowed}
+                comingSoon="Coming soon"
+                options={studioOptions}
+                ctaExtra={<RefundLine planName="Studio" />}
+              >
               <h3>{studio.title}</h3>
               <div className="price only-monthly">
                 <span className="amount">$19</span>
@@ -147,13 +202,6 @@ function PlansSection({
               </div>
               <div className="only-monthly"><PlanSpecs body={studio.body} /></div>
               <div className="only-annual">{studioYearly ? <PlanSpecs body={studioYearly.body} /> : null}</div>
-              <div className="plan-cta">
-                {buy([
-                  { plan: "studio", label: "Get Studio — $19/month", className: "btn btn-secondary only-monthly" },
-                  { plan: "studio-annual", label: "Get Studio — $190/year", className: "btn btn-secondary only-annual" },
-                ])}
-                <RefundLine planName="Studio" />
-              </div>
               </PlanBilling>
             </article>
           ) : null}
@@ -165,6 +213,19 @@ function PlansSection({
                 <span className="per">once</span>
               </div>
               <PlanSpecs body={pack.body} />
+              <div className="plan-options" role="radiogroup" aria-label={strings.planOptionsLabel}>
+                <label className="plan-option is-selected" data-shipsite-plan-option data-product="credit-pack">
+                  <input type="radio" name="plan-options-credit-pack" defaultChecked />
+                  <span className="plan-option-main">
+                    <span className="plan-option-name">Credit Pack</span>
+                    <span className="plan-option-allowance">400 cloud analyses, never expire</span>
+                  </span>
+                  <span className="plan-option-price">
+                    $9 once
+                    <span className="plan-option-per">About $0.022 per analysis</span>
+                  </span>
+                </label>
+              </div>
               <div className="plan-cta">
                 {buy([{ plan: "credit-pack", label: "Buy Credit Pack — $9", className: "btn btn-secondary" }])}
                 <RefundLine planName={null} />
@@ -177,6 +238,9 @@ function PlansSection({
           {strings.guestRecover}{" "}
           <a href="/api/auth/google/start?returnTo=/pricing/" data-shipsite-google-login rel="nofollow">
             {strings.signInGoogle}
+          </a>{" · "}
+          <a href="/api/auth/google/start?returnTo=/pricing/&restore=1" data-shipsite-restore-purchase rel="nofollow">
+            {strings.restorePurchase}
           </a>
         </p>
       ) : null}

@@ -162,6 +162,8 @@ const primaryStrings = {
   managePlan: "Manage subscription",
   managePlanPolicy: "Cancel or refund policy",
   guestRecover: "Bought without signing in? Sign in with the same email you used at checkout and the plan moves onto that account, on this device or any other.",
+  restorePurchase: "Restore a purchase",
+  planOptionsLabel: "Choose your plan size",
   checkedPrefix: "Prices checked against the billing contract on",
 
   // Abandoned-checkout recovery (conversion step 8): one reminder, on a

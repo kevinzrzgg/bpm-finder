@@ -1067,3 +1067,8 @@ export async function handleApiRequest(request, env, url) {
   if (env.SHIPSITE_ENVIRONMENT === "preview") headers.set("X-Robots-Tag", "noindex, nofollow");
   return new Response(response.body, { status: response.status, headers });
 }
+
+// Offline test harness hooks (scripts/offline-checkout-test.mjs): the guest
+// entitlement match and the checkout plan/price mapping are exercised with
+// in-memory fixtures only — no network, no provider call.
+export { setPlan, claimPendingEntitlement, planByTier, payPriceId, CHECKOUT_PLAN_IDS };
