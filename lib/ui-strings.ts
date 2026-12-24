@@ -162,6 +162,12 @@ const primaryStrings = {
   managePlan: "Manage subscription",
   managePlanPolicy: "Cancel or refund policy",
   guestRecover: "Bought without signing in? Sign in with the same email you used at checkout and the plan moves onto that account, on this device or any other.",
+  restorePurchase: "Restore my purchase",
+  restoreBusy: "Checking…",
+  restoreNeedSignIn: "Sign in with Google using the email you paid with, then press Restore my purchase again.",
+  restoredTo: "Plan restored:",
+  restoreNothing: "No paid plan is on this account yet. If you bought as a guest, sign in with the email you used at checkout.",
+  restoreFailed: "That did not go through — try again in a moment.",
   checkedPrefix: "Prices checked against the billing contract on",
 
   // Abandoned-checkout recovery (conversion step 8): one reminder, on a

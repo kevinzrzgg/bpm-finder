@@ -8,6 +8,7 @@ import { PlanBilling } from "./BillingToggle";
 import { PlanBuy } from "./PlanBuy";
 import { RecoveryOffer } from "./RecoveryOffer";
 import { RefundLine, WeeklyResults } from "./RefundNote";
+import { RestorePurchase } from "./RestorePurchase";
 
 type Props = { content: PageContent; config: SiteConfig };
 
@@ -105,7 +106,28 @@ function PlansSection({
           ) : null}
           {pro ? (
             <article className="plan-card plan-featured">
-              <PlanBilling strings={strings}>
+              <PlanBilling
+                strings={strings}
+                options={[
+                  {
+                    product: "pro",
+                    period: "month",
+                    name: "Pro monthly",
+                    analyses: "500 cloud analyses every month",
+                    price: "$2 first month, then $7.50 / month",
+                    perAnalysis: "$0.015 per analysis",
+                  },
+                  {
+                    product: "pro-annual",
+                    period: "year",
+                    name: "Pro yearly",
+                    analyses: "500 cloud analyses every month",
+                    price: "$90 / year",
+                    perAnalysis: "$0.015 per analysis",
+                    note: "Equals $7.50 / month, billed $90 yearly",
+                  },
+                ]}
+              >
               <h3>{pro.title}</h3>
               <div className="price only-monthly">
                 <span className="amount">$2</span>
@@ -134,7 +156,28 @@ function PlansSection({
           ) : null}
           {studio ? (
             <article className="plan-card">
-              <PlanBilling strings={strings}>
+              <PlanBilling
+                strings={strings}
+                options={[
+                  {
+                    product: "studio",
+                    period: "month",
+                    name: "Studio monthly",
+                    analyses: "2,500 cloud analyses every month",
+                    price: "$19 / month",
+                    perAnalysis: "$0.0076 per analysis",
+                  },
+                  {
+                    product: "studio-annual",
+                    period: "year",
+                    name: "Studio yearly",
+                    analyses: "2,500 cloud analyses every month",
+                    price: "$190 / year",
+                    perAnalysis: "$0.0063 per analysis",
+                    note: "Equals $15.83 / month — saves $38 a year vs the regular $19 monthly price",
+                  },
+                ]}
+              >
               <h3>{studio.title}</h3>
               <div className="price only-monthly">
                 <span className="amount">$19</span>
@@ -143,7 +186,7 @@ function PlansSection({
               <div className="price only-annual">
                 <span className="amount">$190</span>
                 <span className="per">/ year</span>
-                <span className="price-note">Equals $15.83 / month — save 17%</span>
+                <span className="price-note">Equals $15.83 / month — saves $38 a year vs the regular $19 monthly price</span>
               </div>
               <div className="only-monthly"><PlanSpecs body={studio.body} /></div>
               <div className="only-annual">{studioYearly ? <PlanSpecs body={studioYearly.body} /> : null}</div>
@@ -165,6 +208,19 @@ function PlansSection({
                 <span className="per">once</span>
               </div>
               <PlanSpecs body={pack.body} />
+              <ul className="plan-options">
+                <li
+                  data-shipsite-plan-option
+                  data-product="credit-pack"
+                  data-period="none"
+                  data-selected=""
+                >
+                  <span className="opt-name">Credit Pack</span>
+                  <span className="opt-analyses">400 cloud analyses, never expire</span>
+                  <span className="opt-price">$9 once</span>
+                  <span className="opt-per">About $0.022 per analysis</span>
+                </li>
+              </ul>
               <div className="plan-cta">
                 {buy([{ plan: "credit-pack", label: "Buy Credit Pack — $9", className: "btn btn-secondary" }])}
                 <RefundLine planName={null} />
@@ -180,6 +236,7 @@ function PlansSection({
           </a>
         </p>
       ) : null}
+      <RestorePurchase strings={strings} />
       <WeeklyResults />
       <PricingExtras strings={strings} salesAllowed={salesAllowed} />
       <figure className="photo-band">

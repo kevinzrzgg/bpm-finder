@@ -1765,3 +1765,22 @@ main .prose-col p + p, main .intro-band p + p { margin-top: 12px; }
 @media (max-width:640px){.plans-grid{grid-template-columns:1fr}.plan-card--wide{flex-direction:column;align-items:flex-start}}
 .data-table tr[data-recommended] td,
 .data-table tr[data-recommended] th{background:rgba(242,167,27,.07)}
+
+/* ---- /pricing/ per-card Annual switch, option rows, restore action ---- */
+.card-billing{display:flex;flex-direction:column}
+.billing-switch{display:flex;align-items:center;gap:8px;align-self:flex-end;font-size:13px;color:var(--text-muted);margin-bottom:8px}
+.billing-switch input{appearance:none;width:34px;height:20px;border-radius:999px;background:var(--surface-2,var(--surface));border:1px solid var(--edge-strong);position:relative;cursor:pointer;transition:background .15s ease;flex:none}
+.billing-switch input::after{content:"";position:absolute;top:2px;left:2px;width:14px;height:14px;border-radius:50%;background:var(--text-muted);transition:left .15s ease}
+.billing-switch input:checked{background:var(--accent);border-color:var(--accent)}
+.billing-switch input:checked::after{left:16px;background:#14110b}
+.plan-options{list-style:none;margin:12px 0 0;padding:0;display:flex;flex-direction:column;gap:6px}
+.plan-options li{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 10px;padding:8px 10px;border:1px solid var(--edge,var(--edge-strong));border-radius:8px;font-size:13px}
+.plan-options li[data-selected]{border-color:var(--accent);background:var(--accent-soft)}
+.plan-options .opt-name{font-weight:700}
+.plan-options .opt-price{margin-left:auto;font-weight:600;font-variant-numeric:tabular-nums}
+.plan-options .opt-note,
+.plan-options .opt-per{flex-basis:100%;color:var(--text-muted)}
+.plan-badge{display:inline-block;font-size:12px;font-weight:600;color:#14110b;background:var(--accent);border-radius:999px;padding:2px 10px}
+.price .plan-badge{align-self:flex-start;margin-top:4px}
+.restore-purchase{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-top:8px;max-width:600px}
+.restore-purchase [role="status"]{font-size:14px;color:var(--text-muted)}

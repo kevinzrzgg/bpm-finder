@@ -108,7 +108,7 @@ const PLANS = [
     benefits: ["Everything in Pro", "2,500 cloud analyses a month for heavy batch work", "Library sync up to 1,000 tracks", "Priority email support"] },
   { id: "studio-annual", label: "Studio yearly", storage: "studio_annual", price_usd: 190, billing: "yearly", price_var: "WAFFO_PRODUCT_STUDIO_ANNUAL",
     limits: { synced_tracks_per_library: 1000, bulk_fix_tracks_per_batch: 500, saved_analysis_settings: true, priority_email_support: true, cloud_analyses_per_month: 2500, cloud_credits_once: 0, batch_tracks: 100, max_track_minutes: 60, max_file_mb: 300, csv_export: true, processing_queue: "highest" },
-    benefits: ["Everything in Studio, billed once a year — 17% less than monthly", "2,500 cloud analyses a month"] },
+    benefits: ["Everything in Studio, billed once a year — 17% less than the regular $19 monthly price", "2,500 cloud analyses a month"] },
   { id: "credit-pack", label: "Credit Pack", storage: "credit_pack", price_usd: 9, billing: "once", price_var: "WAFFO_PRODUCT_CREDIT_PACK",
     limits: { synced_tracks_per_library: 0, bulk_fix_tracks_per_batch: 1, saved_analysis_settings: false, priority_email_support: false, cloud_analyses_per_month: 0, cloud_credits_once: 400, batch_tracks: 20, max_track_minutes: 60, max_file_mb: 300, csv_export: true, processing_queue: "standard" },
     benefits: ["400 cloud analyses that never expire", "One payment, no subscription to cancel", "About $0.022 per analysis"] },
@@ -166,6 +166,9 @@ function hasSellablePlans(env) {
 }
 
 function waffoClient(env) {
+  // Offline test harness only: scripts/offline-checkout.mjs injects a mock
+  // provider here and captures every request; never set in the deployed Worker.
+  if (env.__waffoMock) return env.__waffoMock;
   return new WaffoPancake({ merchantId: payMerchantId(env), privateKey: payPrivateKeyPem(env) });
 }
 
@@ -814,10 +817,21 @@ async function libraryUsed(env, userId) {
   return Number(row?.n ?? 0);
 }
 
-function plansAnswer() {
-  return Object.fromEntries(PLANS.map((p) => [p.id, {
+// A cookie-free visitor gets only the free plan and its public limits; the
+// full per-tier catalog answers only to a verified session, and a caller's own
+// plan and grants never leave the verified path either.
+function plansAnswer(full) {
+  const tiers = full ? PLANS : PLANS.filter((p) => p.id === "free");
+  return Object.fromEntries(tiers.map((p) => [p.id, {
     label: p.label, price_usd: p.price_usd, billing: p.billing, limits: p.limits, benefits: p.benefits,
   }]));
+}
+
+// The per-tier limit numbers are public marketing facts (the pricing page
+// shows the same ones); a visitor's own plan, email, usage and grants stay
+// behind the verified session.
+function publicLimits() {
+  return Object.fromEntries(PLANS.map((p) => [p.id, p.limits]));
 }
 
 // Every caller gets the limits of their own plan, the free one included, and
@@ -832,7 +846,8 @@ async function payPlan(request, env, url) {
   const remaining = { synced_tracks_per_library: paid ? Math.max(0, plan.limits.synced_tracks_per_library - used.synced_tracks_per_library) : 0 };
   return json({
     paid, plan: plan.id, email: user ? user.email : null, limits: plan.limits, used, remaining,
-    plans: plansAnswer(), checkout_available: payEnabled(env) && hasSellablePlans(env), checkout: null,
+    plans: plansAnswer(Boolean(user)), public_limits: publicLimits(),
+    checkout_available: payEnabled(env) && hasSellablePlans(env), checkout: null,
   });
 }
 
@@ -1021,6 +1036,26 @@ async function payPortal(request, env, url) {
   );
 }
 
+// Purchase recovery (post-launch finding 1): a guest buyer's entitlement sits
+// on the checkout email in pending_entitlements and is claimed onto the
+// account when that email signs in with Google (authCallback). This action
+// re-reads the plan from the verified session only — never from a return URL,
+// query parameter or stored checkout reference — so the same entitlement
+// comes back on any device after signing in there. A signed-out visitor is
+// asked to sign in; nobody is granted from an unverified request.
+async function payRestore(request, env) {
+  const user = await userFromRequest(env, request);
+  if (!user) return json({ error: "sign_in_required" }, 401);
+  await claimPendingEntitlement(env, user);
+  const fresh = await env.DB.prepare(`SELECT plan FROM users WHERE id = ?1`)
+    .bind(user.id)
+    .first()
+    .catch(() => null);
+  const plan = planByStorage(String(fresh?.plan ?? user.plan ?? ""));
+  if (!plan || plan.id === "free") return json({ ok: false, error: "no_plan" }, 404);
+  return json({ ok: true, plan: plan.id, label: plan.label });
+}
+
 // ---- router ----
 
 async function route(request, env, url) {
@@ -1045,6 +1080,8 @@ async function route(request, env, url) {
 
   if (path === "/api/pay/status" && method === "GET") return payStatus(env);
   if (path === "/api/pay/plan" && method === "GET") return payPlan(request, env, url);
+  if (path === "/api/pay/restore" && method === "POST") return payRestore(request, env);
+  if (path === "/api/pay/restore") return json({ error: "method_not_allowed" }, 405);
   if (path === "/api/pay/checkout" && method === "GET") return payCheckout(request, env, url);
   if (path === "/api/pay/return" && method === "GET") return payReturn(request, env, url);
   if (path === "/api/pay/webhook" && method === "POST") return payWebhook(request, env);
