@@ -1,6 +1,6 @@
 {
   "title": "BPM Finder – Find the BPM and Key of Any Song Online",
-  "description": "Drop in an audio file and get its BPM, key and Camelot code in seconds. Free, runs in your browser, nothing is uploaded. Tap tempo and beat calculator included.",
+  "description": "Drop in an audio file and get its BPM, key and Camelot code in seconds. This free online BPM calculator runs in your browser, nothing is uploaded. Tap tempo and beat calculator included.",
   "h1": "BPM Finder",
   "heroText": "Drop in a song and BPM Finder reads its tempo and key right on your device in a few seconds. You get the tempo in BPM with a confidence score, a half-time or double-time candidate, and the key with its Camelot code for mixing. Nothing is uploaded: the free analysis runs in your browser. Cloud analysis for large batches is sold on the paid plans only. Not sure of the number? Cross-check it with [Tap Tempo](/tap-tempo/) or read [how to find the BPM of a song](/how-to-find-the-bpm-of-a-song/) four ways.",
   "ctas": [
@@ -23,7 +23,7 @@
       "items": [
         {
           "title": "Tempo detection",
-          "body": "It reads the beat pulse from the track and returns a BPM value with a confidence score, so you know when to double-check. The approach mirrors established methods from [open-source audio analysis guides](https://raw.githubusercontent.com/librosa/librosa/main/librosa/beat.py)."
+          "body": "It reads the beat pulse from the track and returns a BPM value with a confidence score, so you know when to double-check. That makes BPM Finder work as a free online BPM calculator too: drop in a song and get its beats per minute instantly. The approach mirrors established methods from [open-source audio analysis guides](https://raw.githubusercontent.com/librosa/librosa/main/librosa/beat.py)."
         },
         {
           "title": "Half tempo and double time",
@@ -65,6 +65,10 @@
     {
       "question": "What is a BPM counter and when do I need one?",
       "answer": "A BPM counter works from taps or counted beats instead of analysis. If a live recording or unusual groove confuses the detector, tap along with Tap Tempo or count beats over a set number of seconds to get the tempo yourself."
+    },
+    {
+      "question": "Is this a BPM calculator?",
+      "answer": "Yes. BPM Finder works as a free online BPM calculator: drop in a song (an uploaded file or one of the examples) and it reads the tempo from the audio right in your browser, returning the beats per minute with a confidence score plus half-time and double-time candidates. Nothing is uploaded."
     },
     {
       "question": "Can I check the key without analyzing a file?",

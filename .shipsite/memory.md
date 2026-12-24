@@ -11,6 +11,7 @@ An owner decision that relays your words reads `- date · intent — owner's wor
 _(none yet)_
 
 ## Never do
+- 2026-12-24 · 不要在任何改动里加回 Lifetime 定价档或 $99 一次性终身价；定价只允许 Free / Pro（$7.50/月、首月 $2、年付 $90）/ Studio（$19/月、年付 $190）/ Credit Pack（$9 一次性）。 — why: 所有者明确说「我不希望有Lifetime这种定价」，且 Waffo 审核退回过；平台自动补丁曾试图按旧契约加回 Lifetime，被质检拦下。 (from dijiang:turn_894cfbbbbfca4974af62)
 - 2026-12-06 · The real-use samples drop-wav and half-time-pill upload an empty WAV (a header with zero audio data) and expect 120.0 BPM; the analyzer must keep answering that it contains no audio to analyse, never invent a tempo for i — why: Two builds tried to make that sample pass and the file has no audio; a real track reads 120.0 · A major · 11B with confidence 90. Only a real audio file in that sample can pass it. (from run_8332b21a-1d2)
 - 2026-12-04 · Stripe key in backend/api.mjs is chosen by SHIPSITE_ENVIRONMENT (payKey): preview uses PAYMENT_TEST_SECRET_KEY, production PAYMENT_SECRET_KEY; never register a test-mode webhook or put its secret on a Worker before go-li — why: An earlier turn created a test webhook pointing at a preview address and had to delete it with its secret; the rules forbid a webhook before live sales. (from run_70323afb-dcf)
 
@@ -36,7 +37,7 @@ _(none yet)_
 - 2026-12-02 · Tap Tempo must display the rolling-average BPM and tap count from the first taps at any interval, including slow (≥2 s) taps; an implausible tempo may show with an honest warning but the pad must never sit silent on "Kee — why: QA run_7181dcbb-d25-infra-qa: 5 clicks at 3–16 s spacing produced no output ever, while ~440 ms clicks rendered "137 BPM · 4 taps"; the platform's own slow-tap scenario timed out at 270 s/263 s. A visitor tapping a slow song gets no number without this rule. (from run_7181dcbb-d25-infra-qa)
 
 ## Open issues
-_(none yet)_
+- 2026-12-24 · 平台自动生成的待上线补丁（post-launch fixes, ver_903ef2b3-f9f）其中一条要求按旧契约在 /pricing 补 Lifetime $99，与所有者要求冲突；该补丁已在质检处停住，不应放行或重试。 — why: 避免后续自动跟进误把该版本放行上线。 (from dijiang:turn_894cfbbbbfca4974af62)
 
 ## Lessons
 - 2026-12-23 · components 组件规格必须作为英文小节出现在 prose 里（"components: primary button, …" 关键词 + 每条规格带英文名）才会被校验器/QA 识别为控件表。 — why: 纯中文组件说明在 t2.6/t2.8 的 changes 中不被识别，改写为英文关键词小节后通过。 (from run_92866c6f-6d4-design)
@@ -50,4 +51,3 @@ _(none yet)_
 - 2026-12-17 · Uncommitted edits are wiped by the run/turn boundary (hard reset to the sealed tip): commit the change on the shipsite branch BEFORE run_build_check, then verify the new tip commit actually contains it. — why: run_03a4fb43-910: publicSalesAllowed:true was edited twice and both run_build_check PASSED verdicts sealed the old tree (reflog shows reset --hard to a14fbb7; dist is git-ignored so it kept the good build and masked it). (from run_03a4fb43-910)
 - 2026-12-11 · The home BPM analyzer is not inside ToolFrame, so task_error is recorded by TaskEventObserver in components/site/SiteChrome.tsx from data-task-reason (too_large, unsupported_format, no_audio, decode_failed, example_unava — why: Growth record strat-2026-12-11-e5edf6f4: 1 of 1 task_error events carried no reason, so failures could not be told apart. The kit only watches ToolFrame. (from run_424cc026-652)
 - 2026-12-10 · components/PageIndex.tsx must keep English-only labels (LABEL_EN): the js admission check fails any zh/ja/ko "On this page" labels as wrong_language_ui_text. — why: Build check run_bbc7cc74-bd9 failed on 本页内容/このページの内容/이 페이지의 내용; owner's Chinese words are intent, not copy. (from run_bbc7cc74-bd9)
-- 2026-12-06 · The footer must never render "Made with ShipSite.ai" or any a[href*='shipsite.ai'] credit: the SiteChrome.tsx foot-base span keeps regressing back into new builds, so check for it on every version before handing in (grep — why: Owner asked twice (D09, orq_ru64sd21ct) to remove it; it reappeared on ver_41aa54ba-95e despite an earlier fix. (from run_89bfa2d6-dd9)

@@ -10,7 +10,7 @@
       "path": "/",
       "contentKey": "home",
       "title": "BPM Finder – Find the BPM and Key of Any Song Online",
-      "description": "Drop in an audio file and get its BPM, key and Camelot code in seconds. Free, runs in your browser, nothing is uploaded. Tap tempo and beat calculator included.",
+      "description": "Drop in an audio file and get its BPM, key and Camelot code in seconds. This free online BPM calculator runs in your browser, nothing is uploaded. Tap tempo and beat calculator included.",
       "index": true,
       "canonical": "/",
       "navLabel": "BPM Finder",
