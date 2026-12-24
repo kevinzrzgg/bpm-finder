@@ -109,6 +109,7 @@ function PlansSection({
               <h3>{pro.title}</h3>
               <div className="price only-monthly">
                 <span className="amount">$2</span>
+                <s className="price-was">$7.50</s>
                 <span className="per">for the first month</span>
                 <span className="plan-badge">First-month offer</span>
                 <span className="price-note">Then renews at $7.50 / month</span>
@@ -116,7 +117,7 @@ function PlansSection({
               <div className="price only-annual">
                 <span className="amount">$90</span>
                 <span className="per">/ year</span>
-                <span className="price-note">Equals $7.50 / month, billed once a year</span>
+                <span className="price-note">Equals $7.50 / month, billed $90 yearly</span>
               </div>
               <div className="only-monthly"><PlanSpecs body={pro.body} /></div>
               <div className="only-annual">{proYearly ? <PlanSpecs body={proYearly.body} /> : null}</div>

@@ -95,22 +95,22 @@ const FREE_LIMITS = Object.freeze({
 
 const PLANS = [
   { id: "free", label: "Free", storage: "free", price_usd: 0, billing: "none", price_var: "",
-    limits: { ...FREE_LIMITS, cloud_analyses_per_month: 0, cloud_credits_once: 0 },
+    limits: { ...FREE_LIMITS, cloud_analyses_per_month: 0, cloud_credits_once: 0, batch_tracks: 1, max_track_minutes: 10, max_file_mb: 100, csv_export: false, processing_queue: "local" },
     benefits: ["Unlimited local analysis", "Batch queue and CSV export", "Confidence and half/double-time candidates", "Tap tempo"] },
   { id: "pro", label: "Pro", storage: "pro_monthly", price_usd: 7.5, first_month_usd: 2, billing: "monthly", price_var: "WAFFO_PRODUCT_PRO",
-    limits: { synced_tracks_per_library: 500, bulk_fix_tracks_per_batch: 500, saved_analysis_settings: true, priority_email_support: true, cloud_analyses_per_month: 500, cloud_credits_once: 0 },
+    limits: { synced_tracks_per_library: 500, bulk_fix_tracks_per_batch: 500, saved_analysis_settings: true, priority_email_support: true, cloud_analyses_per_month: 500, cloud_credits_once: 0, batch_tracks: 20, max_track_minutes: 60, max_file_mb: 300, csv_export: true, processing_queue: "priority" },
     benefits: ["Everything in Free", "500 cloud analyses a month", "Cross-device library sync, up to 500 tracks", "Bulk octave fix: select every double-time track and halve them all at once", "Saved analysis settings applied to every new batch", "Priority email support"] },
   { id: "pro-annual", label: "Pro yearly", storage: "pro_annual", price_usd: 90, billing: "yearly", price_var: "WAFFO_PRODUCT_PRO_ANNUAL",
-    limits: { synced_tracks_per_library: 500, bulk_fix_tracks_per_batch: 500, saved_analysis_settings: true, priority_email_support: true, cloud_analyses_per_month: 500, cloud_credits_once: 0 },
+    limits: { synced_tracks_per_library: 500, bulk_fix_tracks_per_batch: 500, saved_analysis_settings: true, priority_email_support: true, cloud_analyses_per_month: 500, cloud_credits_once: 0, batch_tracks: 20, max_track_minutes: 60, max_file_mb: 300, csv_export: true, processing_queue: "priority" },
     benefits: ["Everything in Pro, billed once a year", "500 cloud analyses a month"] },
   { id: "studio", label: "Studio", storage: "studio_monthly", price_usd: 19, billing: "monthly", price_var: "WAFFO_PRODUCT_STUDIO",
-    limits: { synced_tracks_per_library: 1000, bulk_fix_tracks_per_batch: 500, saved_analysis_settings: true, priority_email_support: true, cloud_analyses_per_month: 2500, cloud_credits_once: 0 },
+    limits: { synced_tracks_per_library: 1000, bulk_fix_tracks_per_batch: 500, saved_analysis_settings: true, priority_email_support: true, cloud_analyses_per_month: 2500, cloud_credits_once: 0, batch_tracks: 100, max_track_minutes: 60, max_file_mb: 300, csv_export: true, processing_queue: "highest" },
     benefits: ["Everything in Pro", "2,500 cloud analyses a month for heavy batch work", "Library sync up to 1,000 tracks", "Priority email support"] },
   { id: "studio-annual", label: "Studio yearly", storage: "studio_annual", price_usd: 190, billing: "yearly", price_var: "WAFFO_PRODUCT_STUDIO_ANNUAL",
-    limits: { synced_tracks_per_library: 1000, bulk_fix_tracks_per_batch: 500, saved_analysis_settings: true, priority_email_support: true, cloud_analyses_per_month: 2500, cloud_credits_once: 0 },
+    limits: { synced_tracks_per_library: 1000, bulk_fix_tracks_per_batch: 500, saved_analysis_settings: true, priority_email_support: true, cloud_analyses_per_month: 2500, cloud_credits_once: 0, batch_tracks: 100, max_track_minutes: 60, max_file_mb: 300, csv_export: true, processing_queue: "highest" },
     benefits: ["Everything in Studio, billed once a year — 17% less than monthly", "2,500 cloud analyses a month"] },
   { id: "credit-pack", label: "Credit Pack", storage: "credit_pack", price_usd: 9, billing: "once", price_var: "WAFFO_PRODUCT_CREDIT_PACK",
-    limits: { synced_tracks_per_library: 0, bulk_fix_tracks_per_batch: 1, saved_analysis_settings: false, priority_email_support: false, cloud_analyses_per_month: 0, cloud_credits_once: 400 },
+    limits: { synced_tracks_per_library: 0, bulk_fix_tracks_per_batch: 1, saved_analysis_settings: false, priority_email_support: false, cloud_analyses_per_month: 0, cloud_credits_once: 400, batch_tracks: 20, max_track_minutes: 60, max_file_mb: 300, csv_export: true, processing_queue: "standard" },
     benefits: ["400 cloud analyses that never expire", "One payment, no subscription to cancel", "About $0.022 per analysis"] },
 ];
 

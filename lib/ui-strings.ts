@@ -66,7 +66,7 @@ const primaryStrings = {
   pillOnce: "1×",
   pillDouble: "2× double",
   alsoCandidate: "Also {bpm}",
-  applyAllPro: "Get Pro — $1 first month, then apply to every track",
+  applyAllPro: "Get Pro — $2 first month, then apply to every track",
   playMetronome: "Play metronome",
   pauseMetronome: "Pause metronome",
   estimateNote: "Estimate — verify by ear before your set.",
@@ -206,7 +206,7 @@ const primaryStrings = {
   libErr: "The library could not be reached. Try again.",
   libProTitle: "The synced library is a Pro feature",
   libProBody: "On Pro your library follows you across devices (up to 500 tracks), with bulk octave fix and CSV export.",
-  libUpgrade: "Get Pro — $1 first month",
+  libUpgrade: "Get Pro — $2 first month",
   libSelect: "Select {name}",
   libRemove: "Remove",
 } as const;

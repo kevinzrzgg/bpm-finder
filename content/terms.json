@@ -1,6 +1,6 @@
 {
   "title": "Terms of Service – BPM Finder",
-  "description": "The terms for using BPM Finder: the free on-device analyzer and the optional paid plans — what each plan provides, billing and renewal, cancellation, the 14-day refund, and our liability limits.",
+  "description": "The terms for using BPM Finder: the free on-device analyzer, the paid cloud plans, billing and renewal, cancellation, the 14-day refund and our liability.",
   "h1": "Terms of service",
   "heroText": "",
   "ctas": [],
@@ -48,7 +48,7 @@
     {
       "id": "liability",
       "title": "Liability and changes",
-      "body": "The site is provided as it stands. To the extent the law allows, we are not liable for losses caused by results you act on, or by the site being unavailable. We may change the plans or these terms; material changes are posted on this page before they take effect."
+      "body": "The site is provided as it stands. To the extent the law allows, we are not liable for losses caused by results you act on, or by the site being unavailable. We may change the plans or these terms."
     }
   ],
   "schema": {

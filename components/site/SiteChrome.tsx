@@ -127,7 +127,7 @@ export function SiteHeader({ config, path, strings, currentPath }: HeaderProps) 
             the nav link's, home access stays, and the phone menu lists home. */}
         <a className="brand" href="/" aria-label={`${strings.brandName} home`}>
           {config.brandLogo ? (
-            <img className="brand-logo" src={config.brandLogo} alt="" width={28} height={28} />
+            <img className="brand-logo" src={config.brandLogo} alt={strings.brandName} width={28} height={28} />
           ) : (
             <BrandMark />
           )}
