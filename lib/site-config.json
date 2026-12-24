@@ -2145,24 +2145,6 @@
       "fallbackQuery": null
     },
     {
-      "path": "/images/entities/plan-lifetime.svg",
-      "subject": "Lifetime",
-      "purpose": "",
-      "alt": "Lifetime",
-      "source": "ai-generated-original",
-      "sourcePage": null,
-      "license": "ai-generated-original",
-      "attribution": "",
-      "kind": "decorative",
-      "role": "entity-icon",
-      "route": null,
-      "sectionId": null,
-      "recordKey": "plan-lifetime",
-      "generatedSvg": null,
-      "generationPrompt": null,
-      "fallbackQuery": null
-    },
-    {
       "path": "/images/entities/cookie-choice.svg",
       "subject": "Cookie choice",
       "purpose": "",

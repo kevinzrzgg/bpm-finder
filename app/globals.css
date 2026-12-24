@@ -870,8 +870,8 @@ a.account-upgrade:hover {
   .batch-table td {
     white-space: normal;
   }
-  /* Plan names stay on one line. At 390px the last column was ~90px and
-     "Pro Lifetime" wrapped onto two lines and was cut off. On a phone the
+  /* Plan names stay on one line. At 390px the last column was ~90px and a
+     plan name wrapped onto two lines and was cut off. On a phone the
      comparison lists each feature with its plan values underneath, so the
      plan name has the full width instead of a squeezed column. */
   .cmp-wrap .data-table thead {
