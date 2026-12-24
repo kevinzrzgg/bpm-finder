@@ -126,7 +126,7 @@ function PlansSection({
                   { plan: "pro-annual", label: "Get Pro — $90/year", className: "btn btn-primary only-annual" },
                 ])}
                 <p className="plan-save only-monthly">Save $5.50 on your first month.</p>
-                <RefundLine />
+                <RefundLine planName="Pro" />
               </div>
               </PlanBilling>
             </article>
@@ -151,7 +151,7 @@ function PlansSection({
                   { plan: "studio", label: "Get Studio — $19/month", className: "btn btn-secondary only-monthly" },
                   { plan: "studio-annual", label: "Get Studio — $190/year", className: "btn btn-secondary only-annual" },
                 ])}
-                <RefundLine />
+                <RefundLine planName="Studio" />
               </div>
               </PlanBilling>
             </article>
@@ -166,7 +166,7 @@ function PlansSection({
               <PlanSpecs body={pack.body} />
               <div className="plan-cta">
                 {buy([{ plan: "credit-pack", label: "Buy Credit Pack — $9", className: "btn btn-secondary" }])}
-                <RefundLine />
+                <RefundLine planName={null} />
               </div>
             </article>
           ) : null}

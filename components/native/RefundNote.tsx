@@ -5,13 +5,23 @@ import Link from "next/link";
 
 // The trust line beside every offer: it restates the refund & cancellation
 // policy (content/refund-policy.json) in one sentence, and links to it.
-export const REFUND_LINE =
-  "Cancel Pro any time to stop the next charge; if Pro does not work for you, request a refund within 14 days of the charge.";
+// Plan-aware: each plan card passes its own plan name so the line names the
+// plan it sits on (the default keeps the Pro wording). null renders the
+// plan-neutral wording for a one-time purchase, which never renews and so
+// has nothing to cancel (content/refund-policy.json, "What you are charged").
+export function refundLine(planName: string = "Pro"): string {
+  return `Cancel ${planName} any time to stop the next charge; if ${planName} does not work for you, request a refund within 14 days of the charge.`;
+}
 
-export function RefundLine() {
+export const REFUND_LINE = refundLine("Pro");
+
+export const REFUND_LINE_PACK =
+  "A Credit Pack is one purchase and never renews; if it does not work for you, request a refund within 14 days of purchase while it is unused.";
+
+export function RefundLine({ planName = "Pro" }: { planName?: string | null }) {
   return (
     <p className="refund-line">
-      {REFUND_LINE}{" "}
+      {planName === null ? REFUND_LINE_PACK : refundLine(planName)}{" "}
       <Link href="/refund-policy/">Refund &amp; cancellation policy</Link>
     </p>
   );
