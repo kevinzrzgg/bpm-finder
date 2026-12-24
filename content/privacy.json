@@ -1,47 +1,65 @@
 {
-  "title": "Privacy Policy — BPM Finder",
-  "description": "How BPM Finder handles your data: audio analysis runs on your device, nothing is uploaded, no accounts are kept, and requests go through the contact form.",
-  "h1": "Privacy Policy",
-  "heroText": "BPM Finder works without taking anything from you. The audio tools analyze files on your device, so nothing is uploaded, no account is required, and the site does not sell data.",
+  "title": "Privacy Policy – BPM Finder",
+  "description": "How BPM Finder handles your audio files, account data, payments and messages: what is analysed on your device, what a cloud analysis sends, and what we keep.",
+  "h1": "Privacy policy",
+  "heroText": "",
   "ctas": [],
   "sections": [
     {
-      "id": "what-stays-local",
-      "title": "What stays on your device",
-      "body": "When you drop an audio file into a tool, the analysis runs in your browser. Your file is not transmitted to this site or to anyone else, and no copy is kept. The tap tempo and calculator work on numbers you enter, so there is nothing to transmit at all."
+      "id": "summary",
+      "title": "The short version",
+      "body": "The free tool never uploads your audio: analysis runs in your browser on your device. Data reaches us only when you buy a plan, sign in, send a contact message or run a paid cloud analysis. This page says exactly what that is and what happens to it."
     },
     {
-      "id": "what-is-collected",
-      "title": "What the site collects",
-      "body": "Standard, anonymous technical records a website needs to serve pages — such as the browser type and the pages requested — may be logged. The site uses no advertising trackers and does not build profiles. The cookie policy page describes any cookies in use."
-    },
-    {
-      "id": "requests",
-      "title": "Questions or deletion requests",
-      "body": "If you want something removed or have a question about this policy, write through the [contact form](/contact/). The [terms of use](/terms/) govern use of the site."
+      "id": "audio",
+      "title": "Your audio files",
+      "body": "The free tool reads and analyses your file entirely in your browser. Nothing is uploaded, and we never see or hear it.",
+      "items": [
+        {
+          "title": "Cloud analyses",
+          "body": "A paid cloud analysis sends the file to our server to produce the result. We process it only to return your result and to meter the analyses your plan allows."
+        },
+        {
+          "title": "Deletion requests",
+          "body": "Ask through the [contact form](/contact/) and we delete anything tied to your account that we can delete, including cloud-analysis records."
+        }
+      ]
     },
     {
       "id": "your-files",
       "title": "Your Files",
       "body": "Processing that runs on your device uploads no file. The site records only an anonymous summary of each job (such as its length, format and whether it succeeded), never a file's content or name."
+    },
+    {
+      "id": "account",
+      "title": "Account and payment data",
+      "body": "If you buy a plan, we keep your account email and your plan and usage records so your allowance works and can be restored. Card details never reach us: payments are handled by Waffo, and we see only the payment status, not your card number."
+    },
+    {
+      "id": "messages",
+      "title": "Contact messages",
+      "body": "Messages sent through the contact form are kept so we can read and answer them, and nothing else is done with them. Say plainly in the message if you want it deleted after we reply."
+    },
+    {
+      "id": "cookies",
+      "title": "Cookies and local storage",
+      "body": "The site stores your cookie choice and your sign-in session, and keeps tool settings on your device. No advertising trackers run here. Details are in the [Cookie Policy](/cookie-policy/), and you can change your choice any time on the [Cookies](/cookies/) page."
+    },
+    {
+      "id": "changes",
+      "title": "Changes to this policy",
+      "body": "If the policy changes, we update this page. Questions go through the [contact form](/contact/)."
     }
   ],
   "schema": {
     "@context": "https://schema.org",
-    "@graph": [
-      {
-        "@type": "Article",
-        "headline": "Privacy Policy",
-        "author": {
-          "@type": "Organization",
-          "name": "BPM Finder"
-        },
-        "publisher": {
-          "@type": "Organization",
-          "name": "BPM Finder"
-        },
-        "url": "https://bpmfindertool.com/privacy/"
-      }
-    ]
+    "@type": "WebPage",
+    "@id": "https://bpmfindertool.com/privacy/#webpage",
+    "url": "https://bpmfindertool.com/privacy/",
+    "name": "Privacy Policy – BPM Finder",
+    "publisher": {
+      "@type": "Organization",
+      "name": "BPM Finder"
+    }
   }
 }

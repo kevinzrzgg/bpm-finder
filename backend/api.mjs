@@ -64,6 +64,18 @@ function stateCookie(nonce) {
 function expiredStateCookie() {
   return `${OAUTH_STATE_COOKIE}=; Path=/; HttpOnly; Secure; SameSite=Lax; Max-Age=0`;
 }
+// A readable marker (it carries no data, only "1") that tells the header a
+// session may exist, so the page asks /api/auth/me once instead of every
+// visit. Without it the callback's HttpOnly session cookie is invisible to
+// the page: the owner picked an account on Google, landed home and the header
+// still said "Sign in" (2026-12-23). The header's AccountArea reads exactly
+// this name.
+function sessionHintCookie(maxAge) {
+  return `shipsite_session_hint=1; Path=/; Secure; SameSite=Lax; Max-Age=${maxAge}`;
+}
+function expiredHintCookie() {
+  return `shipsite_session_hint=1; Path=/; Secure; Max-Age=0`;
+}
 
 // Waffo (the payment platform): the SDK signs merchant requests and verifies
 // webhooks with its built-in public keys.
@@ -82,17 +94,26 @@ const FREE_LIMITS = Object.freeze({
 
 const PLANS = [
   { id: "free", label: "Free", storage: "free", price_usd: 0, billing: "none", price_var: "",
-    limits: FREE_LIMITS,
+    limits: { ...FREE_LIMITS, cloud_analyses_per_month: 0, cloud_credits_once: 0 },
     benefits: ["Unlimited local analysis", "Batch queue and CSV export", "Confidence and half/double-time candidates", "Tap tempo"] },
-  { id: "pro", label: "Pro", storage: "pro_monthly", price_usd: 9, billing: "monthly", price_var: "WAFFO_PRODUCT_PRO",
-    limits: { synced_tracks_per_library: 500, bulk_fix_tracks_per_batch: 500, saved_analysis_settings: true, priority_email_support: true },
-    benefits: ["Everything in Free", "Cross-device library sync, up to 500 tracks", "Bulk octave fix: select every double-time track and halve them all at once", "Saved analysis settings applied to every new batch", "Priority email support"] },
+  { id: "pro", label: "Pro", storage: "pro_monthly", price_usd: 7.5, first_month_usd: 2, billing: "monthly", price_var: "WAFFO_PRODUCT_PRO",
+    limits: { synced_tracks_per_library: 500, bulk_fix_tracks_per_batch: 500, saved_analysis_settings: true, priority_email_support: true, cloud_analyses_per_month: 500, cloud_credits_once: 0 },
+    benefits: ["Everything in Free", "500 cloud analyses a month", "Cross-device library sync, up to 500 tracks", "Bulk octave fix: select every double-time track and halve them all at once", "Saved analysis settings applied to every new batch", "Priority email support"] },
   { id: "pro-annual", label: "Pro yearly", storage: "pro_annual", price_usd: 90, billing: "yearly", price_var: "WAFFO_PRODUCT_PRO_ANNUAL",
-    limits: { synced_tracks_per_library: 500, bulk_fix_tracks_per_batch: 500, saved_analysis_settings: true, priority_email_support: true },
-    benefits: ["Everything in Pro, billed once a year"] },
+    limits: { synced_tracks_per_library: 500, bulk_fix_tracks_per_batch: 500, saved_analysis_settings: true, priority_email_support: true, cloud_analyses_per_month: 500, cloud_credits_once: 0 },
+    benefits: ["Everything in Pro, billed once a year", "500 cloud analyses a month"] },
+  { id: "studio", label: "Studio", storage: "studio_monthly", price_usd: 19, billing: "monthly", price_var: "WAFFO_PRODUCT_STUDIO",
+    limits: { synced_tracks_per_library: 1000, bulk_fix_tracks_per_batch: 500, saved_analysis_settings: true, priority_email_support: true, cloud_analyses_per_month: 2500, cloud_credits_once: 0 },
+    benefits: ["Everything in Pro", "2,500 cloud analyses a month for heavy batch work", "Library sync up to 1,000 tracks", "Priority email support"] },
+  { id: "studio-annual", label: "Studio yearly", storage: "studio_annual", price_usd: 190, billing: "yearly", price_var: "WAFFO_PRODUCT_STUDIO_ANNUAL",
+    limits: { synced_tracks_per_library: 1000, bulk_fix_tracks_per_batch: 500, saved_analysis_settings: true, priority_email_support: true, cloud_analyses_per_month: 2500, cloud_credits_once: 0 },
+    benefits: ["Everything in Studio, billed once a year — 17% less than monthly", "2,500 cloud analyses a month"] },
+  { id: "credit-pack", label: "Credit Pack", storage: "credit_pack", price_usd: 9, billing: "once", price_var: "WAFFO_PRODUCT_CREDIT_PACK",
+    limits: { synced_tracks_per_library: 0, bulk_fix_tracks_per_batch: 1, saved_analysis_settings: false, priority_email_support: false, cloud_analyses_per_month: 0, cloud_credits_once: 400 },
+    benefits: ["400 cloud analyses that never expire", "One payment, no subscription to cancel", "About $0.022 per analysis"] },
   { id: "pro-lifetime", label: "Pro Lifetime", storage: "pro_lifetime", price_usd: 99, billing: "once", price_var: "WAFFO_PRODUCT_PRO_LIFETIME",
-    limits: { synced_tracks_per_library: 1000, bulk_fix_tracks_per_batch: 500, saved_analysis_settings: true, priority_email_support: true },
-    benefits: ["One payment, Pro for good — no renewal, ever", "Library sync up to 1000 tracks", "Bulk octave fix and saved settings, like Pro"] },
+    limits: { synced_tracks_per_library: 1000, bulk_fix_tracks_per_batch: 500, saved_analysis_settings: true, priority_email_support: true, cloud_analyses_per_month: 0, cloud_credits_once: 5000 },
+    benefits: ["One payment, Pro for good — no renewal, ever", "5,000 cloud analyses that never expire", "Library sync up to 1,000 tracks", "Bulk octave fix and saved settings, like Pro"] },
 ];
 
 // The checkout link's ?plan= takes a tier id; the older storage ids still work.
@@ -139,8 +160,9 @@ function payPriceId(env, plan) {
 }
 
 // A tier is sellable only when the contract prices it with a Waffo product id
-// (a WAFFO_PRODUCT_* var in wrangler.toml). Pro carries one: the owner priced
-// it at $1 the first month, then $9/mo (the trial amount is set on the product).
+// (a WAFFO_PRODUCT_* var in wrangler.toml). Pro, Studio and the one-time packs
+// carry one. A price change means a NEW product — prices are never edited on
+// Waffo — and the intro amount (Pro's first month) is set on the product.
 function hasSellablePlans(env) {
   return PLANS.some((p) => p.id !== "free" && payPriceId(env, p));
 }
@@ -235,13 +257,25 @@ async function authMe(request, env) {
   const ip = request.headers.get("cf-connecting-ip") ?? "unknown";
   if (!rateLimit(`me:${ip}`, 60, 60_000)) return json({ error: "rate_limited" }, 429);
   const user = await userFromRequest(env, request);
-  if (!user) return json({ signed_in: false, email: null, name: null, picture: null, plan: "free" });
-  return json({
+  if (!user) return json({ error: "not_signed_in" }, 401);
+  let subscription = false;
+  try {
+    const row = await env.DB.prepare(`SELECT 1 AS active FROM subscriptions WHERE user_id = ?1 AND status = 'active'`).bind(user.id).first();
+    subscription = Boolean(row?.active);
+  } catch { subscription = false; }
+  const flat = {
     signed_in: true,
     email: user.email,
     name: user.name ?? null,
     picture: user.picture ?? null,
     plan: tierOfStorage(user.plan),
+  };
+  return json({
+    ...flat,
+    // The shape the header's AccountArea documents: signedIn plus a user object.
+    signedIn: true,
+    user: { email: user.email, name: user.name ?? null, picture: user.picture ?? null },
+    subscription,
   });
 }
 
@@ -279,16 +313,21 @@ async function authCallback(request, env, url) {
     back.searchParams.set("signin", "unavailable");
     return isBrowser ? redirect(back.toString(), 302) : json({ error: "google_auth_not_configured" }, 409);
   }
-  const fail = () => {
+  // Every failure answers the same redirect home; the fixed stage code goes to
+  // the site's own event log so a failed sign-in is diagnosable (the owner's
+  // chooser loop, 2026-12-23, recorded nothing). No account data, no provider
+  // detail — only the stage.
+  const fail = (stage) => {
+    if (env.DB) { try { recordEvent(env, "sign_in_failed", { stage: stage ?? "unknown" }); } catch { /* best effort */ } }
     back.searchParams.set("error", "signin_failed");
     return redirect(back.toString(), 302);
   };
-  if (!env.DB) return fail();
+  if (!env.DB) return fail("no_db");
   const code = url.searchParams.get("code");
   const state = url.searchParams.get("state") ?? "";
   const nonce = getCookie(request, OAUTH_STATE_COOKIE);
   const dot = state.indexOf(".");
-  if (!code || dot < 1 || state.slice(0, dot) !== (nonce ?? "")) return fail();
+  if (!code || dot < 1 || state.slice(0, dot) !== (nonce ?? "")) return fail("state");
   const returnTo = safeReturnTo(state.slice(dot + 1));
 
   let tokens;
@@ -304,36 +343,43 @@ async function authCallback(request, env, url) {
         grant_type: "authorization_code",
       }),
     });
-    if (!tokenRes.ok) return fail();
+    if (!tokenRes.ok) return fail("token");
     tokens = await tokenRes.json();
-  } catch { return fail(); }
+  } catch { return fail("token"); }
 
   let info;
   try {
     const infoRes = await fetch("https://openidconnect.googleapis.com/v1/userinfo", {
       headers: { authorization: `Bearer ${tokens.access_token}` },
     });
-    if (!infoRes.ok) return fail();
+    if (!infoRes.ok) return fail("userinfo");
     info = await infoRes.json();
-  } catch { return fail(); }
-  if (!info?.sub || !info?.email) return fail();
+  } catch { return fail("userinfo"); }
+  if (!info?.sub || !info?.email) return fail("profile");
   // Only a name Google actually returned. Never invent one from the email.
   const profileName = typeof info.name === "string" && info.name.trim() ? info.name.trim().slice(0, 120) : null;
   const picture = typeof info.picture === "string" && /^https:\/\//.test(info.picture) ? info.picture.slice(0, 500) : null;
 
   const email = String(info.email).slice(0, 320).toLowerCase();
-  await env.DB.prepare(
-    `INSERT INTO users (id, google_sub, email, plan, created_at, name, picture)
-     VALUES (?1, ?2, ?3, 'free', datetime('now'), ?4, ?5)
-     ON CONFLICT(google_sub) DO UPDATE SET
-       email = excluded.email,
-       name = COALESCE(excluded.name, users.name),
-       picture = COALESCE(excluded.picture, users.picture)`,
-  ).bind(`usr_${hexId(24)}`, info.sub, email, profileName, picture).run();
+  try {
+    await env.DB.prepare(
+      `INSERT INTO users (id, google_sub, email, plan, created_at, name, picture)
+       VALUES (?1, ?2, ?3, 'free', datetime('now'), ?4, ?5)
+       ON CONFLICT(google_sub) DO UPDATE SET
+         email = excluded.email,
+         name = COALESCE(excluded.name, users.name),
+         picture = COALESCE(excluded.picture, users.picture)`,
+    ).bind(`usr_${hexId(24)}`, info.sub, email, profileName, picture).run();
+  } catch { return fail("user_insert"); }
   const user = await env.DB.prepare(`SELECT id, email, name, picture, plan FROM users WHERE google_sub = ?1`).bind(info.sub).first();
-  if (!user) return fail();
+  if (!user) return fail("missing_user");
   // A checkout that finished before this Google account existed is applied now.
-  await claimPendingEntitlement(env, user);
+  // Best effort: an entitlement claim that throws must not eat the sign-in.
+  try {
+    await claimPendingEntitlement(env, user);
+  } catch {
+    try { await recordEvent(env, "entitlement_claim_failed", { stage: "callback" }); } catch { /* best effort */ }
+  }
 
   const token = `${hexId(32)}${hexId(32)}`;
   await env.DB.prepare(
@@ -346,6 +392,9 @@ async function authCallback(request, env, url) {
     "Cache-Control": "no-store",
   });
   headers.append("Set-Cookie", expiredStateCookie());
+  // The readable marker the header looks for; without it the page never asks
+  // /api/auth/me and the visitor comes home looking signed out.
+  headers.append("Set-Cookie", sessionHintCookie(SESSION_TTL_SECONDS));
   return new Response(null, { status: 302, headers });
 }
 
@@ -355,24 +404,22 @@ async function authSignout(request, env, url, method) {
     await env.DB.prepare(`DELETE FROM sessions WHERE token = ?1`).bind(token).run();
   }
   if (method === "GET") {
-    return new Response(null, {
-      status: 302,
-      headers: { Location: new URL("/", url.origin).toString(), "Set-Cookie": expiredSessionCookie(), "Cache-Control": "no-store" },
-    });
+    const headers = new Headers({ Location: new URL("/", url.origin).toString(), "Cache-Control": "no-store" });
+    headers.append("Set-Cookie", expiredSessionCookie());
+    headers.append("Set-Cookie", expiredHintCookie());
+    return new Response(null, { status: 302, headers });
   }
   // Both sign-out buttons are plain form posts that navigate. Answering the
   // navigation with JSON left the visitor on a page of raw JSON, unable to
   // leave. Every form sign-out gets a redirect to a normal site page instead
   // (303: the browser follows it with GET); only an API-style caller
   // (Sec-Fetch-Mode: cors) keeps the JSON answer.
-  const redirectHome = new Response(null, {
-    status: 303,
-    headers: {
-      Location: new URL("/", url.origin).toString(),
-      "Set-Cookie": expiredSessionCookie(),
-      "Cache-Control": "no-store",
-    },
-  });
+  const redirectHome = (() => {
+    const headers = new Headers({ Location: new URL("/", url.origin).toString(), "Cache-Control": "no-store" });
+    headers.append("Set-Cookie", expiredSessionCookie());
+    headers.append("Set-Cookie", expiredHintCookie());
+    return new Response(null, { status: 303, headers });
+  })();
   const mode = request.headers.get("sec-fetch-mode");
   if (mode && mode !== "cors") return redirectHome;
   return json({ ok: true }, 200, { "Set-Cookie": expiredSessionCookie() });

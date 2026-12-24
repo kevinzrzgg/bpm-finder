@@ -1,209 +1,228 @@
 {
-  "title": "Pricing – BPM Finder Pro",
-  "description": "BPM Finder Pro adds a synced library and bulk octave fix. The analyzer is free to use now with no account; Pro is $1 the first month, $90/year or $99 for life.",
-  "h1": "BPM Finder Pro pricing",
-  "heroText": "Plans are for people who prep sets every week and want their library and fixes to follow them across devices. The analyzer itself needs no plan: the tool on the homepage runs free in your browser with no account, and everything on this page is optional workflow on top of it.",
-  "ctas": [
-    {
-      "label": "Get Pro — $1 first month",
-      "href": "/pricing/",
-      "primary": true
-    },
-    {
-      "label": "Get Pro — $90/year",
-      "href": "/pricing/",
-      "primary": false
-    },
-    {
-      "label": "Get Pro Lifetime — $99",
-      "href": "/pricing/",
-      "primary": false
-    },
-    {
-      "label": "Try the free analyzer",
-      "href": "/",
-      "primary": false
-    }
-  ],
+  "title": "Pricing – BPM Finder",
+  "description": "Free tempo and key analysis on your device, plus paid cloud analyses when you need more. Compare Free, Pro, Studio, Credit Pack and Lifetime plans.",
+  "h1": "Pricing",
+  "heroText": "",
+  "ctas": [],
   "sections": [
+    {
+      "id": "opening",
+      "title": "Plans for DJs and producers",
+      "body": "BPM Finder's tempo, key and Camelot analysis is free on your own device, for as long as you like. The plans below add cloud analyses for the moments you want the work done on our server instead — bigger jobs, batch work or a result on a device that struggles with on-device analysis. The [free tool](/) stays free with no account needed."
+    },
     {
       "id": "plans",
       "title": "The plans",
-      "body": "Pick Pro monthly or yearly, or buy Pro Lifetime once and never think about renewal again. You can cancel anytime, and the refund terms are in the FAQ below.",
+      "body": "Every paid plan buys cloud analyses: one file, one analysis. Pick the shape that matches how often you need them.",
       "items": [
         {
           "title": "Free",
-          "body": "For anyone with a file in hand who wants the reading. No card, no account. Analyze as many files as you like: BPM, key and Camelot code, a batch queue with a results table and CSV export, confidence scores, tap tempo, and half-time or double-time previews corrected one track at a time."
+          "body": "$0. The full on-device tool: BPM, key and Camelot code, half and double-time candidates, a click-along metronome, and the song key finder's compatible keys for mixing. No account, no upload, no count."
         },
         {
           "title": "Pro",
-          "body": "Most DJs choose Pro. Pick monthly or yearly billing, whichever suits how often you prep. Up to 500 tracks sync to your library across all your devices, bulk octave fix halves or doubles every selected track in one go, up to 500 per batch, and your analysis settings are saved for the next batch. Priority email support."
+          "body": "$2 for your first month — ~~$7.50/mo~~ — then $7.50/mo. First month for new customers. 500 cloud analyses a month. Cancels anytime."
         },
         {
-          "title": "Pro Lifetime",
-          "body": "For DJs who know this is part of every week and would rather not see a renewal again. $99 once, nothing recurring. Every Pro feature, with room for 1,000 synced tracks in your library and bulk octave fix for up to 500 tracks per batch."
+          "title": "Pro yearly",
+          "body": "$7.50/mo, billed $90 yearly. 500 cloud analyses a month, same as monthly Pro."
+        },
+        {
+          "title": "Studio",
+          "body": "$19/mo. 2,500 cloud analyses a month for heavy batch work. Cancels anytime."
+        },
+        {
+          "title": "Studio yearly",
+          "body": "$15.83/mo, billed $190 yearly — save 17% against monthly. 2,500 cloud analyses a month. Best value per analysis."
+        },
+        {
+          "title": "Credit Pack",
+          "body": "$9 once. 400 cloud analyses that never expire. About $0.022 per analysis, and no subscription to cancel."
+        },
+        {
+          "title": "Lifetime",
+          "body": "$99 once. 5,000 cloud analyses that never expire. Pay once, keep the allowance for good."
         }
       ]
     },
     {
-      "id": "comparison",
+      "id": "compare",
       "title": "What separates the plans",
-      "body": "The rows below are everything that differs between Free, Pro and Pro Lifetime. Choosing between analyzers? Read [BPM Finder vs Tunebat](/bpm-finder-vs-tunebat/).",
+      "body": "The free tool never expires or counts. Everything paid is about how many cloud analyses you get and how long they last.",
       "table": {
-        "caption": "BPM Finder plans compared",
+        "caption": "Plan comparison",
         "columns": [
-          "Feature",
-          "Free",
-          "Pro",
-          "Pro Lifetime"
+          "Plan",
+          "Cloud analyses",
+          "They expire",
+          "Billing",
+          "Best for"
         ],
         "rows": [
           {
             "cells": [
-              "Synced library across devices",
-              "This device only",
-              "500 tracks",
-              "1,000 tracks"
+              "Free",
+              "No count, on your device",
+              "—",
+              "None",
+              "Anyone trying the tool"
             ],
             "status": "working",
-            "recordKey": "cmp-library",
-            "observedAt": "2026-12-02"
+            "recordKey": "plan-free",
+            "observedAt": "2026-12-23",
+            "sourceUrl": "https://bpmfindertool.com/"
           },
           {
             "cells": [
-              "Bulk octave fix",
-              "Preview, one track at a time",
-              "500 tracks per batch",
-              "500 tracks per batch"
+              "Pro",
+              "500 a month",
+              "Each billing cycle",
+              "Monthly or yearly",
+              "Regular use, low price"
             ],
             "status": "working",
-            "recordKey": "cmp-bulk",
-            "observedAt": "2026-12-02"
+            "recordKey": "plan-pro",
+            "observedAt": "2026-12-23",
+            "sourceUrl": "https://bpmfindertool.com/pricing/"
           },
           {
             "cells": [
-              "Saved analysis settings",
-              "Not included",
-              "Included",
-              "Included"
+              "Pro yearly",
+              "500 a month",
+              "Each billing cycle",
+              "Yearly",
+              "Pro at the same price, paid once a year"
             ],
             "status": "working",
-            "recordKey": "cmp-settings",
-            "observedAt": "2026-12-02"
+            "recordKey": "plan-pro-yearly",
+            "observedAt": "2026-12-23",
+            "sourceUrl": "https://bpmfindertool.com/pricing/"
           },
           {
             "cells": [
-              "Support",
-              "Help pages",
-              "Priority email support",
-              "Priority email support"
+              "Studio",
+              "2,500 a month",
+              "Each billing cycle",
+              "Monthly or yearly",
+              "Batch work and heavy weeks"
             ],
             "status": "working",
-            "recordKey": "cmp-support",
-            "observedAt": "2026-12-02"
+            "recordKey": "plan-studio",
+            "observedAt": "2026-12-23",
+            "sourceUrl": "https://bpmfindertool.com/pricing/"
           },
           {
             "cells": [
-              "Billing",
-              "$0",
-              "$9 a month, or $90 a year",
-              "$99 once"
+              "Credit Pack",
+              "400 once",
+              "Never",
+              "One-time",
+              "Occasional extra analyses"
             ],
             "status": "working",
-            "recordKey": "cmp-billing",
-            "observedAt": "2026-12-02"
+            "recordKey": "plan-credit-pack",
+            "observedAt": "2026-12-23",
+            "sourceUrl": "https://bpmfindertool.com/pricing/"
           },
           {
             "cells": [
-              "Renewal",
-              "Never, nothing to renew",
-              "Monthly or yearly, cancel anytime",
-              "None, ever"
+              "Lifetime",
+              "5,000 once",
+              "Never",
+              "One-time",
+              "Long-term without a subscription"
             ],
             "status": "working",
-            "recordKey": "cmp-renewal",
-            "observedAt": "2026-12-02"
+            "recordKey": "plan-lifetime",
+            "observedAt": "2026-12-23",
+            "sourceUrl": "https://bpmfindertool.com/pricing/"
           }
         ],
-        "lastCheckedAt": "2026-12-02"
+        "lastCheckedAt": "2026-12-23"
       }
     },
     {
-      "id": "faq",
-      "title": "Billing questions",
-      "body": "Answered plainly, with the [full terms](/terms/) and the [refund and cancellation policy](/refund-policy/) a link away."
+      "id": "trust",
+      "title": "How payment works",
+      "body": "Payments run through Waffo with verified payment methods. Cancel from your account page; refunds are covered in the [Refund Policy](/refund-policy/)."
     }
   ],
   "faq": [
     {
-      "question": "What can I pay with?",
-      "answer": "Checkout runs on Waffo and takes major cards. Recurring plans renew at the same price unless you cancel first; the one-time Lifetime purchase never renews."
+      "question": "What is a cloud analysis?",
+      "answer": "The free tool analyses your file on your own device and nothing is uploaded. A cloud analysis sends the audio file to the BPM Finder server and returns the same result set: tempo with a confidence score, half and double-time candidates, the key and its Camelot code. Each file analysed this way uses one analysis from your plan."
     },
     {
-      "question": "Can I cancel Pro anytime?",
-      "answer": "Yes. Cancel whenever you like and Pro stays active until the end of the period you already paid for, with no further charge after that. The steps and the notice period are on the [refund and cancellation policy](/refund-policy/) page."
+      "question": "Do unused cloud analyses roll over?",
+      "answer": "On Pro and Studio the monthly allowance resets at the start of each billing cycle; what you don't use doesn't carry into the next one. Credit Pack and Lifetime analyses never expire, so leftover credits simply wait until your next project."
+    },
+    {
+      "question": "How do I cancel a subscription?",
+      "answer": "Cancel from your account page at any time. Your plan stays active until the end of the period you have paid for, and no further charges are made after that."
     },
     {
       "question": "Can I get a refund?",
-      "answer": "Refunds follow the terms set out on the [refund policy](/refund-policy/) page. If a charge looks wrong, write through the [contact page](/contact/) with the date and amount, and it gets sorted from there."
+      "answer": "Cancelling a subscription stops future charges but does not by itself refund past ones. If a charge is wrong — a double billing, a plan you didn't mean to buy — write to us through the [contact form](/contact/) with the plan and receipt, and we'll sort it out. The full terms are in the [Refund Policy](/refund-policy/)."
     },
     {
-      "question": "Does the free tier expire?",
-      "answer": "No. The analyzer on the homepage runs in your browser with no account and no time limit, and nothing about detection changes on a paid plan."
-    },
-    {
-      "question": "Do I need Pro for beatmatching?",
-      "answer": "No. The readings you mix with, tempo and compatible key, come from the free analyzer on the homepage. Pro is about the work around the music: a synced library, bulk fixes and saved settings."
+      "question": "What happens when my monthly allowance runs out?",
+      "answer": "You finish the month on the free on-device tool, or buy a Credit Pack for analyses that never expire, or move up to Studio. Nothing is charged automatically; your next cycle restores the full allowance."
     }
   ],
   "schema": {
     "@context": "https://schema.org",
     "@graph": [
       {
-        "@type": "Product",
-        "name": "BPM Finder Pro",
-        "description": "Paid plans for BPM Finder: cross-device library sync, bulk octave fix and saved analysis settings.",
-        "offers": [
-          {
-            "@type": "Offer",
-            "name": "Pro",
-            "price": "9.00",
-            "priceCurrency": "USD",
-            "description": "Monthly plan: 500 synced tracks, bulk fix up to 500 per batch, priority email support."
-          },
-          {
-            "@type": "Offer",
-            "name": "Pro yearly",
-            "price": "90.00",
-            "priceCurrency": "USD",
-            "description": "Yearly plan, same entitlements as monthly Pro."
-          },
-          {
-            "@type": "Offer",
-            "name": "Pro Lifetime",
-            "price": "99.00",
-            "priceCurrency": "USD",
-            "description": "One-time purchase: 1,000 synced tracks, bulk fix up to 500 per batch, no renewal."
-          }
-        ]
+        "@type": "WebPage",
+        "@id": "https://bpmfindertool.com/pricing/#webpage",
+        "url": "https://bpmfindertool.com/pricing/",
+        "name": "Pricing – BPM Finder",
+        "publisher": {
+          "@type": "Organization",
+          "name": "BPM Finder"
+        }
       },
       {
         "@type": "FAQPage",
         "mainEntity": [
           {
             "@type": "Question",
-            "name": "Can I cancel Pro anytime?",
+            "name": "What is a cloud analysis?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "Yes. Pro stays active until the end of the period already paid for, and no further charge is made."
+              "text": "The free tool analyses your file on your own device and nothing is uploaded. A cloud analysis sends the audio file to the BPM Finder server and returns the same result set: tempo with a confidence score, half and double-time candidates, the key and its Camelot code. Each file analysed this way uses one analysis from your plan."
             }
           },
           {
             "@type": "Question",
-            "name": "What can I pay with?",
+            "name": "Do unused cloud analyses roll over?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "Checkout runs on Waffo and takes major cards."
+              "text": "On Pro and Studio the monthly allowance resets at the start of each billing cycle; what you don't use doesn't carry into the next one. Credit Pack and Lifetime analyses never expire, so leftover credits simply wait until your next project."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "How do I cancel a subscription?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Cancel from your account page at any time. Your plan stays active until the end of the period you have paid for, and no further charges are made after that."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Can I get a refund?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Cancelling a subscription stops future charges but does not by itself refund past ones. If a charge is wrong — a double billing, a plan you didn't mean to buy — write to us through the contact form with the plan and receipt, and we'll sort it out. The full terms are in the Refund Policy."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "What happens when my monthly allowance runs out?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "You finish the month on the free on-device tool, or buy a Credit Pack for analyses that never expire, or move up to Studio. Nothing is charged automatically; your next cycle restores the full allowance."
             }
           }
         ]

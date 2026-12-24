@@ -1,77 +1,65 @@
 {
-  "title": "Terms of Use — BPM Finder",
-  "description": "The terms that govern your use of BPM Finder: a free, as-is set of browser tools, your content, and the limits of our responsibility.",
-  "h1": "Terms of Use",
-  "heroText": "By using bpmfindertool.com you agree to these terms. They are short because the service is simple: free tools that run in your browser.",
-  "ctas": [
-    {
-      "label": "Contact us about these terms",
-      "href": "/contact/",
-      "primary": true
-    }
-  ],
+  "title": "Terms of Service – BPM Finder",
+  "description": "The terms for using BPM Finder: the free on-device analyzer and the optional paid plans — what each plan provides, billing and renewal, cancellation, the 14-day refund, and our liability limits.",
+  "h1": "Terms of service",
+  "heroText": "",
+  "ctas": [],
   "sections": [
     {
-      "id": "the-service",
-      "title": "What the service is",
-      "body": "BPM Finder provides free web tools that estimate the tempo, musical key and related properties of audio files, count tapped tempo, and convert beats and time into BPM. All analysis runs on your device; we do not receive your files.",
-      "items": [
-        {
-          "title": "Results are estimates",
-          "body": "Tempo and key detection is automated audio analysis. It can be wrong, including by half or double speed. Verify results before relying on them, for example with the click-along metronome."
-        },
-        {
-          "title": "No professional guarantee",
-          "body": "The tools are for personal and production use. They are not a certified measurement service and come with no accuracy warranty."
-        }
-      ]
+      "id": "using",
+      "title": "Using the site",
+      "body": "BPM Finder has two parts. The analyzer on the home page is free: it analyses the audio files you choose, on your own device, at no charge and without an account, and you may use it for any audio you have the right to analyse. The paid plans are optional: they add cloud analyses on the terms below and the rates shown on the [pricing page](/pricing/). Buying a plan is never required to keep using the free analyzer."
     },
     {
-      "id": "your-content",
-      "title": "Your content",
-      "body": "Audio files you analyze never leave your device, and we do not store, copy or claim rights in them. You keep all rights in your music and in anything you make with these tools.",
-      "items": [
-        {
-          "title": "Acceptable use",
-          "body": "Use the site lawfully. Do not attempt to disrupt it, scrape it at scale, or present it as your own product."
-        }
-      ]
+      "id": "plans",
+      "title": "What the paid plans provide",
+      "body": "Every paid plan buys cloud analyses — one file, one analysis, sent to our server and returned as the same result set the free analyzer gives: tempo with a confidence score, half and double-time candidates, the key and its Camelot code. Pro gives 500 cloud analyses a month; Studio gives 2,500 a month for heavy batch work; a Credit Pack gives 400 cloud analyses that never expire; Lifetime gives 5,000 cloud analyses that never expire. Payments are processed by Waffo."
     },
     {
-      "id": "ownership",
-      "title": "Our content and independence",
-      "body": "The site, its design and its text belong to its owner. BPM Finder is an independent site and is not affiliated with, endorsed by or sponsored by Tunebat or any other tool named in our comparisons; those names are used to describe and compare tools factually.",
-      "items": [
-        {
-          "title": "Other sites' names",
-          "body": "Product names used in comparisons belong to their owners and are used nominatively to identify them."
-        }
-      ]
+      "id": "billing",
+      "title": "Billing and renewal",
+      "body": "Subscriptions (Pro and Studio) run monthly or yearly, whichever you chose, and auto-renew at the start of each billing period at the then-standard rate for that plan: Pro monthly is US$2 for your first month as a new customer, then US$7.50 a month; Pro yearly is US$90 a year; Studio is US$19 a month or US$190 a year. The first-month price applies once, to new customers, and the renewal after it is at the regular monthly rate. One-time purchases (Credit Pack, US$9, and Lifetime, US$99) are charged once and never renew."
+    },
+    {
+      "id": "cancelling",
+      "title": "Cancelling a subscription",
+      "body": "You can cancel Pro or Studio at any time from your account page, and cancelling stops the next charge: your plan stays active until the end of the period you have already paid for, and your remaining cloud analyses stay usable until then. Cancelling a plan never limits the free analyzer."
+    },
+    {
+      "id": "refunds",
+      "title": "Refunds",
+      "body": "If a paid plan does not work for you, ask within 14 days of the charge and we refund it. Lifetime and Credit Pack purchases are refundable within 14 days of purchase while they are unused. The [refund policy](/refund-policy/) carries the full wording — how to ask, and what happens to the analyses on a refunded purchase — and is the version that governs."
+    },
+    {
+      "id": "price-changes",
+      "title": "Price changes",
+      "body": "If we change a plan's price, the new rate applies from your next renewal and never to a period you have already paid for. We post the new rate on the pricing page and on this page, and note it to active subscribers by email, before the renewal date it takes effect on — so you can cancel before the change and keep your current rate to the end of the period you paid for."
+    },
+    {
+      "id": "results",
+      "title": "Results",
+      "body": "Tempo, key and Camelot detection is an estimate: heavy tempo changes, very short files and dense mixes can lower the confidence score. Results are analysis aids, not certified data, and you use them at your own judgement."
+    },
+    {
+      "id": "independence",
+      "title": "Independence",
+      "body": "BPM Finder is an independent site run by its owner. It is not affiliated with, endorsed by or sponsored by any DJ software, streaming service or music platform named anywhere on this site; those names identify products, not partnerships."
     },
     {
       "id": "liability",
-      "title": "Limitation of liability",
-      "body": "The site is provided as is, without warranties of any kind. To the fullest extent the law allows, the owner is not liable for losses arising from use of the site or reliance on its results.",
-      "items": [
-        {
-          "title": "Changes",
-          "body": "These terms may be updated. Continued use after a change means acceptance of it. The date of the current version is shown on this page."
-        }
-      ]
+      "title": "Liability and changes",
+      "body": "The site is provided as it stands. To the extent the law allows, we are not liable for losses caused by results you act on, or by the site being unavailable. We may change the plans or these terms; material changes are posted on this page before they take effect."
     }
   ],
   "schema": {
     "@context": "https://schema.org",
-    "@graph": [
-      {
-        "@type": "WebPage",
-        "name": "Terms of Use",
-        "url": "https://bpmfindertool.com/terms/",
-        "publisher": {
-          "@type": "Organization",
-          "name": "BPM Finder"
-        }
-      }
-    ]
+    "@type": "WebPage",
+    "@id": "https://bpmfindertool.com/terms/#webpage",
+    "url": "https://bpmfindertool.com/terms/",
+    "name": "Terms of Service – BPM Finder",
+    "publisher": {
+      "@type": "Organization",
+      "name": "BPM Finder"
+    }
   }
 }

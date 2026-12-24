@@ -578,12 +578,15 @@ export function BpmAnalyzer({ strings, heading, tapStrip, resultActions, variant
     }
   }, [patchTrack, strings]);
 
-  useEffect(() => {
+  // The start stays in the visitor's hands: files stage in the drop zone and the
+  // solid primary ("Find BPM & key") runs them — the comp's two-step, no auto-run.
+  const hasWaiting = tracks.some((t) => t.status === "waiting" && !t.aborted && t.isAudio);
+  const anyWorking = state === "working";
+  const startJob = useCallback(() => {
     if (busyRef.current) return;
-    if (tracks.some((t) => t.status === "waiting" && !t.aborted && t.isAudio)) {
-      void runQueue();
-    }
-  }, [tracks, runQueue]);
+    if (!tracksRef.current.some((t) => t.status === "waiting" && !t.aborted && t.isAudio)) return;
+    void runQueue();
+  }, [runQueue]);
 
   const addFiles = useCallback((list: FileList | File[]) => {
     jobDone("another");
@@ -831,7 +834,7 @@ export function BpmAnalyzer({ strings, heading, tapStrip, resultActions, variant
     <div className="tool-card">
       <div
         className={variant === "key" ? "tool-analyzer key-variant" : "tool-analyzer"}
-        data-capability="bpm-analyzer"
+        data-capability="bpm-key-analyzer"
         data-operation="tool-spec"
         data-state={state}
         data-error={state === "error" ? errorReason : undefined}
@@ -1206,6 +1209,27 @@ export function BpmAnalyzer({ strings, heading, tapStrip, resultActions, variant
       </div>
 
       </div>
+      <div className="tool-actions">
+        <button
+          type="button"
+          className="btn btn-primary tool-start"
+          data-notready={hasWaiting || anyWorking ? undefined : "true"}
+          aria-disabled={hasWaiting || anyWorking ? undefined : "true"}
+          data-tool-start={hasWaiting && !anyWorking ? "" : undefined}
+          onClick={() => {
+            if (hasWaiting && !anyWorking) {
+              startJob();
+              return;
+            }
+            if (anyWorking) return;
+            setHint(true);
+            inputRef.current?.click();
+          }}
+        >
+          {hasWaiting || anyWorking ? strings.findBpmCta : strings.addAudioCta}
+        </button>
+      </div>
+
       {tapStrip}
 
       <p className="engine-line">{countLabel ?? strings.engineLineShort}</p>

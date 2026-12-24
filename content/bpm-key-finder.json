@@ -1,200 +1,130 @@
 {
-  "title": "BPM & Key Finder — Tempo and Key of Any Audio File",
-  "description": "Drop an mp3 or wav and get the BPM with tempo candidates, the musical key and its Camelot code, detected in your browser. Nothing is uploaded.",
-  "h1": "BPM & Key Finder",
-  "heroText": "One drop gives you both numbers a DJ mix needs: the BPM and key finder detects each track's tempo, its musical key and the Camelot code, with half-time and double-time candidates and a confidence score so you can judge the reading. The analysis runs on your device, so your audio never leaves it.",
-  "ledeAnchor": "what-you-get",
+  "title": "BPM and Key Finder – Tempo, Key and Camelot in One Pass",
+  "description": "Analyze a song once and get its BPM, musical key and Camelot code together, with a half tempo candidate and a confidence score. Free and local in your browser.",
+  "h1": "BPM and Key Finder",
+  "heroText": "One pass, both numbers. Drop in a track and this BPM and key finder returns its tempo with a confidence score, a half-time candidate, and the key with its Camelot code, so you can build a harmonically compatible playlist without running two tools. The analysis runs on your device and the file stays there. It is free, no sign-up.",
   "ctas": [
     {
-      "label": "Analyze an audio file",
+      "label": "Analyze a track now",
       "href": "/bpm-key-finder/",
       "primary": true
     },
     {
-      "label": "Check the key by itself",
+      "label": "Find a song's key only",
       "href": "/song-key-finder/",
       "primary": false
     }
   ],
   "sections": [
     {
-      "id": "read-tempo-and-key",
-      "title": "How to read tempo and key together",
-      "body": "A reading is only useful when you take both numbers as one pair. Say the analyzer returns 128 BPM with the key A minor, written 8A on the Camelot wheel:",
-      "ledeParts": [
-        {
-          "label": "128 BPM — the tempo",
-          "body": "The 128 decides how the next track's pulse has to line up: a 126 BPM track bends up less than 2% to meet it, and the beatmatch holds."
-        },
-        {
-          "label": "8A — the key",
-          "body": "The 8A decides what can share the frequency floor: a neighbour such as 9A or the same number's major side, 8B, blends cleanly, while a track in 3A fights the bassline no matter how tight the beatmatch is."
-        }
-      ],
-      "ledeOutro": "The tempo and key finder reports both numbers from one drop, so read them as a pair before a track enters your queue.",
-      "table": {
-        "caption": "A key mixes cleanly with its neighbours on the wheel",
-        "columns": [
-          "Camelot code",
-          "Key",
-          "Mixes cleanly with"
-        ],
-        "rows": [
-          {
-            "cells": [
-              "8A",
-              "A minor",
-              "7A, 9A, 8B"
-            ],
-            "status": "working",
-            "recordKey": "camelot-8a",
-            "observedAt": "2026-12-14"
-          },
-          {
-            "cells": [
-              "8B",
-              "C major",
-              "7B, 9B, 8A"
-            ],
-            "status": "working",
-            "recordKey": "camelot-8b",
-            "observedAt": "2026-12-14"
-          },
-          {
-            "cells": [
-              "9A",
-              "E minor",
-              "8A, 10A, 9B"
-            ],
-            "status": "working",
-            "recordKey": "camelot-9a",
-            "observedAt": "2026-12-14"
-          }
-        ]
-      },
-      "items": [
-        {
-          "title": "Judging half-time and double-time",
-          "body": "Beat detection locks onto the strongest pulse it hears, so a slow ballad can come back at 128 and a 170 BPM drum-and-bass roller at 85. Both are the same grid counted differently, which is why the result lists the half-time and double-time candidates beside the main reading. Play the track over the built-in metronome: when the beats sit on the click at the rate you intend to mix at, that is the reading to trust — 128 is right for blending into house, the 64 candidate for letting the track sit under a slower groove.",
-          "table": {
-            "caption": "How the tempo candidates relate",
-            "columns": ["Candidate", "On a 170 BPM drum-and-bass track", "What it fits"],
-            "rows": [
-              { "cells": ["Main reading", "170", "The tempo you count along to and mix at"] },
-              { "cells": ["Half-time", "85", "The slower groove the track's drums sit under"] },
-              { "cells": ["Double-time", "340", "Rarely a mix tempo — usually a misread to discard"] }
-            ],
-            "lastCheckedAt": "2026-12-14"
-          }
-        },
-        {
-          "title": "What a code like 8A means",
-          "anchor": "camelot-wheel",
-          "body": "The Camelot wheel gives every key a number from 1 to 12, minor keys on the inner row and their relative majors outside: 8A is A minor and 8B is C major, two scales that share the same notes. Compatibility becomes arithmetic — the neighbours 7A and 9A, the same number's other row 8B, and a one-step move as a planned energy shift all mix cleanly. The notation was popularised by [Mixed In Key](https://mixedinkey.com/) (read 2026-12-14), and this finder reports the same codes, so a reading here lines up with one from any other key and BPM finder."
-        },
-        {
-          "title": "The confidence score",
-          "body": "A percentage that says how sure the detection is. Every BPM detector misses sometimes — jazz brushes, live drum fills, rubato intros — so a low score there is the cue to weigh the candidates and confirm by ear, while a high score on a clean four-on-the-floor track is usually safe to build on before you commit a set to the number."
-        }
-      ]
-    },
-    {
-      "id": "for-dj-mixing",
-      "title": "A workflow for DJs and producers, on the tool above",
-      "body": "The tempo and key finder at the top of this page is the whole loop — drop, read, confirm, queue — and it runs in your browser, so a folder of unreleased files gets exactly the same treatment as a commercial one. It is the same [BPM and key finder](/) the home page runs. Run it in this order and a pre-listen stops being guesswork.",
+      "id": "how-it-works",
+      "title": "From file to Camelot code",
+      "body": "Three steps, a few seconds each once the file is loaded.",
       "steps": [
         {
-          "title": "Load a track",
-          "body": "Drag an mp3 or wav onto the drop zone. The example track is there if you want to see a full result first."
+          "title": "Load the track",
+          "body": "Drop an audio file into the page. Nothing is uploaded on the free path; the analysis happens in your browser."
         },
         {
-          "title": "Read the tempo, then the candidates",
-          "body": "Take the main BPM first, then glance at the half-time and double-time numbers beside it. The one that matches how you count the track is your number."
+          "title": "Read the result",
+          "body": "You get the tempo in BPM with a confidence score, a half tempo candidate, and the key with its Camelot code. A low confidence score is your cue to cross-check the reading."
         },
         {
-          "title": "Confirm the pulse by ear",
-          "anchor": "verify-by-ear",
-          "body": "Switch the metronome on and play the track over the click — ten seconds settles what no number can. Away from a file, [tap tempo](/tap-tempo/) does the same job from your keyboard; run it as a quick BPM checker before you commit a set to any reading."
-        },
-        {
-          "title": "Queue the next track by key",
-          "body": "Read the Camelot code under the key, then reach for a neighbour from the table above: 8A flows into 7A, 9A or 8B straight away. Picking by key alone, the [song key finder](/song-key-finder/) goes deeper."
-        },
-        {
-          "title": "Take the readings with you",
-          "body": "Copy or export the run as CSV before you close the tab: BPM, key and Camelot code per file, ready for your crate software."
+          "title": "Pick compatible keys",
+          "body": "The tool shows the keys that mix harmonically with the detected one, so you can sequence your set by the wheel instead of trial and error. Need the tempo by hand too? The [tempo calculator](/tempo-calculator/) converts any reading into beat and bar lengths."
         }
       ]
     },
     {
-      "id": "genre-tempo-key",
-      "title": "Common genre tempo and key combinations",
-      "body": "Genre gives you a first guess for the tempo and warns you which way a detection is likely to lean. The table below collects the ranges that come up most in mixing work — treat them as starting points, not rules, and let the reading plus your ears settle it.",
+      "id": "manual-key-method",
+      "title": "Checking a key by ear",
+      "body": "When a result looks wrong, or you only have a phone speaker, a quick ear check settles it.",
       "items": [
         {
-          "title": "Drum and bass is the classic trap",
-          "body": "It lives at 170–176 BPM ([reference](https://en.wikipedia.org/wiki/Drum_and_bass), read 2026-12-14), but much of its drumming is written to be felt at 85, so the half-time candidate is often the number you actually mix with."
+          "title": "Find the tonic",
+          "body": "Play single notes against the track. The note that sounds settled and at home, the one the melody could end on, is the tonic and names the key."
         },
         {
-          "title": "Counting beats and a stopwatch",
-          "body": "If your count comes from beats and a stopwatch instead of a drop, the [BPM calculator](/bpm-calculator/) turns it into the same tempo this finder reports."
+          "title": "Major or minor",
+          "body": "A track that sounds bright and resolved is major; a track that sounds tense or moody is minor. Dance music sits in minor keys most of the time."
+        },
+        {
+          "title": "Convert to Camelot",
+          "body": "C major is 8B, A minor is 8A. Neighbours on the wheel (one number up or down, or the same number across A and B) mix smoothly. The tool does this conversion for you; the [song key finder](/song-key-finder/) runs the key-only analysis free."
+        },
+        {
+          "title": "Trust your ears over the score",
+          "body": "Key detection struggles with short samples and atonal intros. If the detected key clashes with what you hear, re-analyze the fuller track or go with your ear."
         }
-      ],
-      "table": {
-        "caption": "Typical tempo ranges and the misreads to expect, by genre",
-        "columns": [
-          "Genre",
-          "Typical BPM",
-          "The half-or-double trap",
-          "Key habits"
-        ],
-        "rows": [
-          { "cells": ["House", "120–128", "Seldom misread — the four-on-the-floor pulse is dominant", "Every code appears; no house-wide favourite"] },
-          { "cells": ["Techno", "130–140", "Rarely misread at club tempos", "Minor codes dominate the darker styles"] },
-          { "cells": ["Trance", "135–140", "Rarely misread", "Long breakdowns; major codes are common"] },
-          { "cells": ["Hip-hop", "80–95", "Trap-era beats often arrive as their double", "Sample-based keys, frequent flats"] },
-          { "cells": ["Drum and bass", "170–176", "A half-time reading near 85 is common and valid", "Dark minor codes over rolling basslines"] },
-          { "cells": ["Dubstep", "140", "Feels like 70 — both readings are useful", "Sparse arrangements, minor-heavy"] },
-          { "cells": ["Pop and disco", "100–120", "Ballads may read at double", "Major codes dominate"] },
-          { "cells": ["Ambient and downtempo", "60–90", "Slow pulses often read at double", "Key is less central; texture leads"] }
-        ],
-        "lastCheckedAt": "2026-12-14"
-      }
+      ]
+    },
+    {
+      "id": "faq",
+      "title": "BPM and key finder FAQ",
+      "body": "Quick answers on reading the combined tempo and key result, the Camelot code and what the confidence score tells you."
     }
   ],
   "faq": [
     {
-      "question": "Which audio formats does it read?",
-      "answer": "Common formats such as mp3 and wav, among others your browser can decode. Because the analysis runs on your device, whatever your browser plays, the finder can read."
+      "question": "Why get BPM and key in one pass?",
+      "answer": "Because a set needs both. Two tracks at the same tempo still clash if their keys are incompatible, so checking both at once tells you whether a track can go next in the mix, not just how fast it is."
     },
     {
-      "question": "Is my audio uploaded anywhere?",
-      "anchor": "how-it-compares",
-      "answer": "No. The detection runs entirely in your browser, so the file stays on your machine and nothing is sent to a server."
+      "question": "What is a half tempo candidate?",
+      "answer": "Many drum patterns read at twice or half the speed the track feels. The tool lists that alternate reading beside the main one, so a 174 BPM drum-and-bass track can be confirmed at 87 BPM when you mix it at half time."
     },
     {
-      "question": "Why did it report 160 BPM when the song feels like 80?",
-      "answer": "It read every second beat — the double-time candidate. Check the candidates next to the main reading and pick the one that matches the pulse you hear, then confirm with the metronome. [How to find the BPM of a song](/how-to-find-the-bpm-of-a-song/) walks through counting the beats by hand, so you can check any automatic reading yourself."
+      "question": "What does the confidence score mean?",
+      "answer": "It is the tool's own certainty about the tempo reading. A high score means a clear, steady beat. A low score usually means an unusual groove, a live drummer or a short sample, and calls for a manual check."
     },
     {
-      "question": "Is there a limit on file size or number of files?",
-      "answer": "The site's home page states how the free tool works and any limits; the detection itself takes a few seconds per file and runs locally, so to find BPM across a whole crate you drop the files one after another and export the readings as CSV."
+      "question": "What is a Camelot code?",
+      "answer": "A two-character code, like 8A or 8B, that places a key on the Camelot wheel. Keys next to each other on the wheel mix harmonically. The tool names the detected key's code and its compatible neighbours."
+    },
+    {
+      "question": "Does this work on my phone?",
+      "answer": "Yes. The analysis runs in a current browser on any device. Very large files process faster on a desktop, and cloud analysis on a paid plan handles big batches server-side."
+    },
+    {
+      "question": "What methods does the detection use?",
+      "answer": "The tempo side follows the standard approach documented in [open-source audio analysis guides](https://raw.githubusercontent.com/librosa/librosa/main/librosa/beat.py): it reads the beat pulse from the audio and derives the tempo from it. The key side reads the tonal content of the track."
     }
   ],
   "schema": {
     "@context": "https://schema.org",
     "@graph": [
       {
-        "@type": "SoftwareApplication",
-        "name": "BPM & Key Finder",
-        "applicationCategory": "MultimediaApplication",
-        "operatingSystem": "Web",
+        "@type": "WebApplication",
+        "name": "BPM and Key Finder",
         "url": "https://bpmfindertool.com/bpm-key-finder/",
+        "applicationCategory": "MultimediaApplication",
+        "operatingSystem": "Any",
         "offers": {
           "@type": "Offer",
           "price": "0",
           "priceCurrency": "USD"
         }
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "What is a half tempo candidate?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Many drum patterns read at twice or half the speed the track feels. The tool lists that alternate reading beside the main one."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "What is a Camelot code?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "A two-character code, like 8A or 8B, that places a key on the Camelot wheel. Keys next to each other on the wheel mix harmonically."
+            }
+          }
+        ]
       }
     ]
   }

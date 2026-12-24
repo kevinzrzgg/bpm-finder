@@ -1,88 +1,131 @@
 {
-  "title": "BPM Calculator — Turn Beats and Time into BPM",
-  "description": "A free BPM calculator that turns a beat count and the time it takes into a tempo in BPM. Tap the beat instead of counting. Runs in your browser.",
+  "title": "BPM Calculator – Count the Beats to Get the Tempo | BPM Finder",
+  "description": "Count a known number of beats, time it, and get the tempo in BPM. A free browser beat counter with a worked example and a beat-length table.",
   "h1": "BPM Calculator",
-  "heroText": "This bpm calculator turns two numbers into a tempo: count the beats in a part of a song, time how long that part runs, and get the beats per minute right away. No audio file needed, nothing to install, and the whole calculation runs in your browser.",
+  "heroText": "Count the beats, time the count, and this BPM calculator turns both numbers into the tempo. It is a beat counter that runs in your browser: free, no file to drop and no sign-up. When the beat is easy to hear, the [tap tempo](/tap-tempo/) page is the faster route; counting wins when the beat is too fast or uneven to tap along to.",
   "ctas": [
     {
-      "label": "Calculate a tempo now",
+      "label": "Count my beats",
       "href": "/bpm-calculator/",
       "primary": true
-    },
-    {
-      "label": "Tap the tempo instead",
-      "href": "/tap-tempo/",
-      "primary": false
     }
   ],
   "sections": [
     {
       "id": "how-it-works",
-      "title": "How the conversion works",
-      "body": "The formula is simple: divide the beats by the seconds, then multiply by 60.",
+      "title": "Three steps to the tempo",
+      "body": "The method is one division: beats divided by seconds, times sixty. The care goes into the counting, not the math.",
       "steps": [
         {
-          "title": "Count the beats",
-          "lead": "Pick a clear, steady part of the song and count each beat you hear.",
-          "body": "Musicians call this [counting](https://en.wikipedia.org/wiki/Counting_%28music%29), and grouping the beats in fours keeps the count honest over long stretches. Sixteen or thirty-two beats is enough for a reliable answer; the longer the count, the steadier the result."
+          "title": "Count a fixed number of beats",
+          "body": "Pick a round number such as 32 or 48 and count along with the track. Missing one beat in 48 shifts the result by about two percent, so the bigger the count, the smaller the error."
         },
         {
-          "title": "Time that stretch",
-          "lead": "Start a stopwatch on the first beat and stop it exactly on the last one.",
-          "body": "Round to the nearest second or half second — small timing errors move the final number by only a beat or two per minute."
+          "title": "Time the count with a stopwatch",
+          "body": "Start the clock exactly on beat one and stop it exactly on the last counted beat. Reaching for the button late is the usual mistake; counting a section that starts on a downbeat makes it easier."
         },
         {
-          "title": "Read your BPM",
-          "lead": "Enter the beats and the time, and the page shows the tempo in BPM.",
-          "body": "If the number looks odd, double the count or halve it: counting every second beat instead of every one gives the same tempo at a different scale."
+          "title": "Enter both numbers",
+          "body": "A worked example: 48 beats in 24 seconds gives 48 divided by 24, times 60, which is 120 BPM. Check the result against the beat: at 120 BPM you should count two beats every second."
         }
       ]
     },
     {
-      "id": "worked-example",
-      "title": "A worked example",
-      "body": "Say you count 32 beats and the stopwatch reads 16 seconds. That is 2 beats per second, so 120 BPM. Count 30 beats in 45 seconds instead and you get 40 BPM — the same song at half the pulse, because you counted every other beat. The page shows the number you measured; doubling or halving is your judgment call, guided by which value fits the groove."
+      "id": "beat-lengths",
+      "title": "What your result means in time",
+      "body": "Once the calculator gives the tempo, these are the lengths a metronome, an editor or a delay unit needs. Bar time assumes 4/4.",
+      "table": {
+        "caption": "BPM to beat length and bar time",
+        "columns": [
+          "Tempo",
+          "Beat length",
+          "Bar time (4/4)"
+        ],
+        "rows": [
+          {
+            "cells": [
+              "60 BPM",
+              "1000 ms",
+              "4.00 s"
+            ],
+            "status": "working",
+            "recordKey": "calc-60",
+            "observedAt": "2026-12-20"
+          },
+          {
+            "cells": [
+              "90 BPM",
+              "667 ms",
+              "2.67 s"
+            ],
+            "status": "working",
+            "recordKey": "calc-90",
+            "observedAt": "2026-12-20"
+          },
+          {
+            "cells": [
+              "120 BPM",
+              "500 ms",
+              "2.00 s"
+            ],
+            "status": "working",
+            "recordKey": "calc-120",
+            "observedAt": "2026-12-20"
+          },
+          {
+            "cells": [
+              "150 BPM",
+              "400 ms",
+              "1.60 s"
+            ],
+            "status": "working",
+            "recordKey": "calc-150",
+            "observedAt": "2026-12-20"
+          },
+          {
+            "cells": [
+              "174 BPM",
+              "345 ms",
+              "1.38 s"
+            ],
+            "status": "working",
+            "recordKey": "calc-174",
+            "observedAt": "2026-12-20"
+          }
+        ],
+        "lastCheckedAt": "2026-12-20"
+      }
     },
     {
-      "id": "when-to-use",
-      "title": "When this beats an automatic finder",
-      "body": "An automatic tool like the [BPM and key finder](/bpm-key-finder/) on this site analyzes a whole audio file and works fast. Counting by hand wins in three cases: the song is very slow or rubato, the file is a live recording where the machine hesitates, or you already know the section you care about. If you would rather tap than count, the [tap tempo page](/tap-tempo/) does the timing for you."
-    },
-    {
-      "id": "next-steps",
-      "title": "From tempo to the rest of the track",
-      "body": "Tempo is one of the two numbers DJs and producers match first; [Wikipedia's tempo article](https://en.wikipedia.org/wiki/Tempo) covers what the number describes and where each style's range sits. For the other one, the [guide to finding a song's BPM](/how-to-find-the-bpm-of-a-song/) walks through five ways to measure a tempo, including this one. And once you have the tempo, the [tempo calculator](/tempo-calculator/) turns it into beat, bar and delay times in milliseconds."
+      "id": "when-counting-wins",
+      "title": "When counting beats wins",
+      "body": "Counting beats works on material a tap cannot follow: a fast drum roll, a rubato intro that drifts, a section where the pulse doubles. Measure one steady section at a time and expect one number per section rather than one number per song. If you already know the tempo and want bar or delay times instead, the [tempo calculator](/tempo-calculator/) takes over from here."
     }
   ],
   "faq": [
     {
-      "question": "Do I need to upload an audio file?",
-      "answer": "No. The calculator works from two numbers you type in, so there is no file to upload and no processing to wait for. It runs entirely on the page."
+      "question": "How many beats should I count?",
+      "answer": "At least 32, and more when the tempo is uncertain. The error shrinks in proportion to the count: one miscounted beat in 32 is about three percent off, while one in 64 is half that."
     },
     {
-      "question": "Can I tap the beat instead of counting?",
-      "answer": "Yes. If counting feels awkward, open the tap tempo tool and press a key in time with the music; it averages your taps into a tempo in BPM for you."
+      "question": "What about tracks that speed up or slow down?",
+      "answer": "Live recordings and rubato passages drift, so one number cannot describe them. Count the intro, the chorus and the outro separately, and you will often find each section holds a steady tempo."
     },
     {
-      "question": "What if my result is exactly half or double the number I expected?",
-      "answer": "You probably counted every second beat, or every subdivision. The true tempo is the one that matches how you would nod your head to the track; double or halve your measured number accordingly."
+      "question": "Where does a counted tempo help in practice?",
+      "answer": "Syncing a metronome to a song for practice, matching a sample to a project, or writing down a tempo for a band arrangement. The [guide to finding a song's BPM](/how-to-find-the-bpm-of-a-song/) puts this method alongside three others."
     }
   ],
   "schema": {
     "@context": "https://schema.org",
-    "@graph": [
-      {
-        "@type": "SoftwareApplication",
-        "name": "BPM Calculator",
-        "applicationCategory": "MusicApplication",
-        "operatingSystem": "Web",
-        "url": "https://bpmfindertool.com/bpm-calculator/",
-        "offers": {
-          "@type": "Offer",
-          "price": "0",
-          "priceCurrency": "USD"
-        }
-      }
-    ]
+    "@type": "SoftwareApplication",
+    "name": "BPM Calculator",
+    "applicationCategory": "MusicApplication",
+    "operatingSystem": "Web",
+    "offers": {
+      "@type": "Offer",
+      "price": "0",
+      "priceCurrency": "USD"
+    }
   }
 }

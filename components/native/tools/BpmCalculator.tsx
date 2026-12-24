@@ -100,7 +100,7 @@ export function BpmCalculator({ strings }: Props) {
   return (
     <div
       className="calc-tool"
-      data-capability="bpm-calculator"
+      data-capability="bpm-calculator-tool"
       data-operation="tool-spec"
       data-state={state}
     >
@@ -185,7 +185,7 @@ export function BpmCalculator({ strings }: Props) {
         </button>
         <p className="tap-state" aria-live="polite">
           {taps === 0
-            ? strings.calcTapStart
+            ? strings.tapToStart
             : strings.calcTapCount.replace("{n}", String(taps)).replace("{s}", tapSecondsShown)}
         </p>
         <button type="button" className="link-quiet" onClick={resetTaps}>
