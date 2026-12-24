@@ -1,6 +1,6 @@
 {
   "title": "Terms of Service – BPM Finder",
-  "description": "The terms for using BPM Finder: the free on-device tool, paid cloud analyses, subscriptions and one-time plans, acceptable use and our liability limits.",
+  "description": "The terms for using BPM Finder: the free on-device analyzer and the optional paid plans — what each plan provides, billing and renewal, cancellation, the 14-day refund, and our liability limits.",
   "h1": "Terms of service",
   "heroText": "",
   "ctas": [],
@@ -8,12 +8,32 @@
     {
       "id": "using",
       "title": "Using the site",
-      "body": "The free tool analyses the audio files you choose, on your device, at no charge. You may use it for any audio you have the right to analyse. The plans buy cloud analyses on the terms shown on the [pricing page](/pricing/)."
+      "body": "BPM Finder has two parts. The analyzer on the home page is free: it analyses the audio files you choose, on your own device, at no charge and without an account, and you may use it for any audio you have the right to analyse. The paid plans are optional: they add cloud analyses on the terms below and the rates shown on the [pricing page](/pricing/). Buying a plan is never required to keep using the free analyzer."
     },
     {
       "id": "plans",
-      "title": "Plans and billing",
-      "body": "Subscriptions (Pro and Studio) renew at the start of each billing period at the current price and can be cancelled any time from your account; access runs to the end of the paid period. One-time plans (Credit Pack and Lifetime) are a single charge for analyses that never expire. Pro's first-month price applies once, to new customers, and renews at the regular monthly price. Payments are processed by Waffo."
+      "title": "What the paid plans provide",
+      "body": "Every paid plan buys cloud analyses — one file, one analysis, sent to our server and returned as the same result set the free analyzer gives: tempo with a confidence score, half and double-time candidates, the key and its Camelot code. Pro gives 500 cloud analyses a month; Studio gives 2,500 a month for heavy batch work; a Credit Pack gives 400 cloud analyses that never expire; Lifetime gives 5,000 cloud analyses that never expire. Payments are processed by Waffo."
+    },
+    {
+      "id": "billing",
+      "title": "Billing and renewal",
+      "body": "Subscriptions (Pro and Studio) run monthly or yearly, whichever you chose, and auto-renew at the start of each billing period at the then-standard rate for that plan: Pro monthly is US$2 for your first month as a new customer, then US$7.50 a month; Pro yearly is US$90 a year; Studio is US$19 a month or US$190 a year. The first-month price applies once, to new customers, and the renewal after it is at the regular monthly rate. One-time purchases (Credit Pack, US$9, and Lifetime, US$99) are charged once and never renew."
+    },
+    {
+      "id": "cancelling",
+      "title": "Cancelling a subscription",
+      "body": "You can cancel Pro or Studio at any time from your account page, and cancelling stops the next charge: your plan stays active until the end of the period you have already paid for, and your remaining cloud analyses stay usable until then. Cancelling a plan never limits the free analyzer."
+    },
+    {
+      "id": "refunds",
+      "title": "Refunds",
+      "body": "If a paid plan does not work for you, ask within 14 days of the charge and we refund it. Lifetime and Credit Pack purchases are refundable within 14 days of purchase while they are unused. The [refund policy](/refund-policy/) carries the full wording — how to ask, and what happens to the analyses on a refunded purchase — and is the version that governs."
+    },
+    {
+      "id": "price-changes",
+      "title": "Price changes",
+      "body": "If we change a plan's price, the new rate applies from your next renewal and never to a period you have already paid for. We post the new rate on the pricing page and on this page, and note it to active subscribers by email, before the renewal date it takes effect on — so you can cancel before the change and keep your current rate to the end of the period you paid for."
     },
     {
       "id": "results",

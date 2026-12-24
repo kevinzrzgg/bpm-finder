@@ -1,6 +1,6 @@
 {
   "title": "Refund Policy – BPM Finder",
-  "description": "Cancelling a BPM Finder plan stops future charges immediately; this page explains refunds for wrong charges, one-time packs and the first-month offer.",
+  "description": "BPM Finder's refund terms for the paid plans: cancel any time to stop the next renewal, a 14-day refund on a charge if the plan does not work, and how to request one.",
   "h1": "Refund policy",
   "heroText": "",
   "ctas": [],
@@ -8,22 +8,27 @@
     {
       "id": "cancelling",
       "title": "Cancelling a subscription",
-      "body": "You can cancel Pro or Studio at any time from your account page, and cancelling takes effect immediately: no further charges are made. Your plan stays active until the end of the period you already paid for, and your remaining cloud analyses stay usable until then."
+      "body": "You can cancel Pro or Studio at any time from your account page, and cancelling stops the next renewal: no further charges are made after you cancel. Your plan stays active until the end of the period you already paid for, and your remaining cloud analyses stay usable until then."
+    },
+    {
+      "id": "what-you-are-charged",
+      "title": "What you are charged",
+      "body": "Pro monthly costs US$2 for the first month as a new customer, then renews automatically at the standard monthly rate (US$7.50 a month) until you cancel. Pro yearly costs US$90 a year and auto-renews every year until you cancel. Studio renews monthly (US$19) or yearly (US$190) by the billing period you chose at checkout. Lifetime is a US$99 one-time purchase and a Credit Pack is a US$9 one-time purchase — neither ever renews, so there is nothing to cancel. The [pricing page](/pricing/) shows every current rate before you buy."
     },
     {
       "id": "refunds",
-      "title": "When we refund",
-      "body": "We refund charges made in error — a duplicate payment, a renewal after a cancellation that didn't register, a plan bought by mistake. Write through the [contact form](/contact/) with the plan name and the receipt from Waffo, and we refund to the original payment method."
+      "title": "The 14-day refund",
+      "body": "If a paid plan does not work for you, write to us within 14 days of the charge and we refund it — a first month, a renewal, a yearly plan, a Lifetime licence or a Credit Pack. Lifetime and Credit Pack purchases are refundable within 14 days of purchase while they are unused; once their cloud analyses have been spent, the purchase stands. After 14 days a billing period you have started runs to its end rather than being refunded, unless the charge was made in error — a duplicate payment, a renewal after a cancellation that didn't register, or a plan bought by mistake, which we refund whenever they happen."
     },
     {
-      "id": "no-refunds",
-      "title": "What is not refunded",
-      "body": "A subscription cancelled mid-period keeps its access to the end of that period rather than a partial refund, unless the charge was in error. One-time plans (Credit Pack and Lifetime) are refundable only for a wrong or duplicate charge, since their analyses never expire."
+      "id": "how-to-request",
+      "title": "How to request a refund",
+      "body": "Write through the [contact form](/contact/) or email hello@bpmfindertool.com. Include the plan you bought, roughly when you were charged, and the receipt from Waffo. We reply by email and refund to the original payment method."
     },
     {
-      "id": "first-month",
-      "title": "The first-month offer",
-      "body": "Pro's intro price applies to your first month as a new customer. From the second month the regular price renews, which the [pricing page](/pricing/) states on the plan card before you buy. Cancelling during the first month ends the subscription at that period's end."
+      "id": "third-party-charges",
+      "title": "Third-party charges",
+      "body": "Payments on this site are processed by Waffo, our payment provider; the name on your statement and on your receipt is theirs. A refund is returned through the same processor to the card or account you paid with, and a bank or card issuer can take a few days to show it. Charges made outside this site — by another seller, or for a different product — are not covered by this policy; contact that seller directly."
     }
   ],
   "schema": {
