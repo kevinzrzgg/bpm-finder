@@ -1,6 +1,6 @@
 {
   "title": "Pricing – BPM Finder",
-  "description": "Free tempo and key analysis on your device, plus paid cloud analyses when you need more. Compare Free, Pro, Studio, Credit Pack and Lifetime plans.",
+  "description": "Free tempo and key analysis on your device, plus paid cloud analyses when you need more. Compare Free, Pro, Studio and Credit Pack plans.",
   "h1": "Pricing",
   "heroText": "",
   "ctas": [],
@@ -38,10 +38,6 @@
         {
           "title": "Credit Pack",
           "body": "$9 once. 400 cloud analyses that never expire. About $0.022 per analysis, and no subscription to cancel."
-        },
-        {
-          "title": "Lifetime",
-          "body": "$99 once. 5,000 cloud analyses that never expire. Pay once, keep the allowance for good."
         }
       ]
     },
@@ -69,7 +65,7 @@
             ],
             "status": "working",
             "recordKey": "plan-free",
-            "observedAt": "2026-12-23",
+            "observedAt": "2026-12-24",
             "sourceUrl": "https://bpmfindertool.com/"
           },
           {
@@ -82,7 +78,7 @@
             ],
             "status": "working",
             "recordKey": "plan-pro",
-            "observedAt": "2026-12-23",
+            "observedAt": "2026-12-24",
             "sourceUrl": "https://bpmfindertool.com/pricing/"
           },
           {
@@ -95,7 +91,7 @@
             ],
             "status": "working",
             "recordKey": "plan-pro-yearly",
-            "observedAt": "2026-12-23",
+            "observedAt": "2026-12-24",
             "sourceUrl": "https://bpmfindertool.com/pricing/"
           },
           {
@@ -108,7 +104,7 @@
             ],
             "status": "working",
             "recordKey": "plan-studio",
-            "observedAt": "2026-12-23",
+            "observedAt": "2026-12-24",
             "sourceUrl": "https://bpmfindertool.com/pricing/"
           },
           {
@@ -121,24 +117,11 @@
             ],
             "status": "working",
             "recordKey": "plan-credit-pack",
-            "observedAt": "2026-12-23",
-            "sourceUrl": "https://bpmfindertool.com/pricing/"
-          },
-          {
-            "cells": [
-              "Lifetime",
-              "5,000 once",
-              "Never",
-              "One-time",
-              "Long-term without a subscription"
-            ],
-            "status": "working",
-            "recordKey": "plan-lifetime",
-            "observedAt": "2026-12-23",
+            "observedAt": "2026-12-24",
             "sourceUrl": "https://bpmfindertool.com/pricing/"
           }
         ],
-        "lastCheckedAt": "2026-12-23"
+        "lastCheckedAt": "2026-12-24"
       }
     },
     {
@@ -154,7 +137,7 @@
     },
     {
       "question": "Do unused cloud analyses roll over?",
-      "answer": "On Pro and Studio the monthly allowance resets at the start of each billing cycle; what you don't use doesn't carry into the next one. Credit Pack and Lifetime analyses never expire, so leftover credits simply wait until your next project."
+      "answer": "On Pro and Studio the monthly allowance resets at the start of each billing cycle; what you don't use doesn't carry into the next one. Credit Pack analyses never expire, so leftover credits simply wait until your next project."
     },
     {
       "question": "How do I cancel a subscription?",
@@ -198,7 +181,7 @@
             "name": "Do unused cloud analyses roll over?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "On Pro and Studio the monthly allowance resets at the start of each billing cycle; what you don't use doesn't carry into the next one. Credit Pack and Lifetime analyses never expire, so leftover credits simply wait until your next project."
+              "text": "On Pro and Studio the monthly allowance resets at the start of each billing cycle; what you don't use doesn't carry into the next one. Credit Pack analyses never expire, so leftover credits simply wait until your next project."
             }
           },
           {

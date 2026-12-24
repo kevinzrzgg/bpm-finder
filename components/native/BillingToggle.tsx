@@ -3,32 +3,24 @@
 import { useState, type ReactNode } from "react";
 import type { UiStrings } from "../../lib/ui-strings";
 
-// Monthly/annual switch for the Pro plan card. Both price sets are rendered
-// into the HTML; this toggle only switches which one is visible. While
-// checkout is not connected the card shows a coming-soon note instead of
-// buy buttons; the buttons come back when sign-in and payments land.
-export function BillingToggle({ strings, children }: { strings: UiStrings; children: ReactNode }) {
-  const [billing, setBilling] = useState<"month" | "annual">("month");
+// Figure-two style per-card Annual switch (owner request): each paid card
+// carries its own toggle in the card's top-right corner — off shows the
+// monthly price, on the yearly one. Both price sets stay rendered in the
+// HTML; the switch only changes which one the card shows, so no reload and
+// no dependency beyond React state.
+export function PlanBilling({ strings, children }: { strings: UiStrings; children: ReactNode }) {
+  const [annual, setAnnual] = useState(false);
   return (
-    <div className="billing" data-billing={billing}>
-      <div className="billing-toggle" role="group" aria-label={strings.billingLabel}>
-        <button
-          type="button"
-          className="deck-pill"
-          aria-pressed={billing === "month"}
-          onClick={() => setBilling("month")}
-        >
-          {strings.billingMonthly}
-        </button>
-        <button
-          type="button"
-          className="deck-pill"
-          aria-pressed={billing === "annual"}
-          onClick={() => setBilling("annual")}
-        >
-          {strings.billingAnnual}
-        </button>
-      </div>
+    <div className="billing card-billing" data-billing={annual ? "annual" : "month"}>
+      <label className="billing-switch">
+        <input
+          type="checkbox"
+          role="switch"
+          checked={annual}
+          onChange={(e) => setAnnual(e.target.checked)}
+        />
+        <span>{strings.billingAnnual}</span>
+      </label>
       {children}
     </div>
   );

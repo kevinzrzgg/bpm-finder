@@ -13,12 +13,12 @@
     {
       "id": "plans",
       "title": "What the paid plans provide",
-      "body": "Every paid plan buys cloud analyses — one file, one analysis, sent to our server and returned as the same result set the free analyzer gives: tempo with a confidence score, half and double-time candidates, the key and its Camelot code. Pro gives 500 cloud analyses a month; Studio gives 2,500 a month for heavy batch work; a Credit Pack gives 400 cloud analyses that never expire; Lifetime gives 5,000 cloud analyses that never expire. Payments are processed by Waffo."
+      "body": "Every paid plan buys cloud analyses — one file, one analysis, sent to our server and returned as the same result set the free analyzer gives: tempo with a confidence score, half and double-time candidates, the key and its Camelot code. Pro gives 500 cloud analyses a month; Studio gives 2,500 a month for heavy batch work; a Credit Pack gives 400 cloud analyses that never expire. Payments are processed by Waffo."
     },
     {
       "id": "billing",
       "title": "Billing and renewal",
-      "body": "Subscriptions (Pro and Studio) run monthly or yearly, whichever you chose, and auto-renew at the start of each billing period at the then-standard rate for that plan: Pro monthly is US$2 for your first month as a new customer, then US$7.50 a month; Pro yearly is US$90 a year; Studio is US$19 a month or US$190 a year. The first-month price applies once, to new customers, and the renewal after it is at the regular monthly rate. One-time purchases (Credit Pack, US$9, and Lifetime, US$99) are charged once and never renew."
+      "body": "Subscriptions (Pro and Studio) run monthly or yearly, whichever you chose, and auto-renew at the start of each billing period at the then-standard rate for that plan: Pro monthly is US$2 for your first month as a new customer, then US$7.50 a month; Pro yearly is US$90 a year; Studio is US$19 a month or US$190 a year. The first-month price applies once, to new customers, and the renewal after it is at the regular monthly rate. One-time purchases (Credit Pack, US$9) are charged once and never renew."
     },
     {
       "id": "cancelling",
@@ -28,7 +28,7 @@
     {
       "id": "refunds",
       "title": "Refunds",
-      "body": "If a paid plan does not work for you, ask within 14 days of the charge and we refund it. Lifetime and Credit Pack purchases are refundable within 14 days of purchase while they are unused. The [refund policy](/refund-policy/) carries the full wording — how to ask, and what happens to the analyses on a refunded purchase — and is the version that governs."
+      "body": "If a paid plan does not work for you, ask within 14 days of the charge and we refund it. A Credit Pack purchase is refundable within 14 days of purchase while it is unused. The [refund policy](/refund-policy/) carries the full wording — how to ask, and what happens to the analyses on a refunded purchase — and is the version that governs."
     },
     {
       "id": "price-changes",

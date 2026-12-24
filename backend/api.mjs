@@ -112,9 +112,6 @@ const PLANS = [
   { id: "credit-pack", label: "Credit Pack", storage: "credit_pack", price_usd: 9, billing: "once", price_var: "WAFFO_PRODUCT_CREDIT_PACK",
     limits: { synced_tracks_per_library: 0, bulk_fix_tracks_per_batch: 1, saved_analysis_settings: false, priority_email_support: false, cloud_analyses_per_month: 0, cloud_credits_once: 400 },
     benefits: ["400 cloud analyses that never expire", "One payment, no subscription to cancel", "About $0.022 per analysis"] },
-  { id: "pro-lifetime", label: "Pro Lifetime", storage: "pro_lifetime", price_usd: 99, billing: "once", price_var: "WAFFO_PRODUCT_PRO_LIFETIME",
-    limits: { synced_tracks_per_library: 1000, bulk_fix_tracks_per_batch: 500, saved_analysis_settings: true, priority_email_support: true, cloud_analyses_per_month: 0, cloud_credits_once: 5000 },
-    benefits: ["One payment, Pro for good — no renewal, ever", "5,000 cloud analyses that never expire", "Library sync up to 1,000 tracks", "Bulk octave fix and saved settings, like Pro"] },
 ];
 
 // The checkout link's ?plan= takes a tier id; the older storage ids still work.
@@ -1014,9 +1011,14 @@ async function payWebhook(request, env) {
 }
 
 async function payPortal(request, env, url) {
-  // The billing portal manages a paid subscription; this version sells none,
-  // so a visitor who opens the link gets a readable page, not a raw error.
-  return payHtmlPage("Nothing to manage here", "BPM Finder is free — there is no subscription to manage. Write to us through the contact page if you have a billing question.", 404);
+  // Sales are live: this page must say the same thing the pricing page says
+  // ("Cancels anytime", "14-day refund") — not that there is nothing to manage.
+  return payHtmlPage(
+    "Manage or cancel your plan",
+    "Pro and Studio subscriptions can be cancelled any time: sign in with the email you paid with, or write to us through the contact page and we will cancel within 1 business day. Refunds within 14 days of a charge per our refund policy.",
+    200,
+    `<p><a href="/refund-policy/">Read the refund &amp; cancellation policy</a> · <a href="/contact/">Contact us</a> · <a href="/pricing/">Back to pricing</a></p>`,
+  );
 }
 
 // ---- router ----

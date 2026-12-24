@@ -4,10 +4,10 @@ import { uiStringsFor, type UiStrings } from "../../lib/ui-strings";
 import { SiteFooter, SiteHeader, TaskEventObserver } from "../site/SiteChrome";
 import { CopyText } from "../copy/CopyText";
 import { PricingExtras } from "./PricingExtras";
-import { BillingToggle } from "./BillingToggle";
+import { PlanBilling } from "./BillingToggle";
 import { PlanBuy } from "./PlanBuy";
 import { RecoveryOffer } from "./RecoveryOffer";
-import { RefundLine, RefundLineLifetime, WeeklyResults } from "./RefundNote";
+import { RefundLine, WeeklyResults } from "./RefundNote";
 
 type Props = { content: PageContent; config: SiteConfig };
 
@@ -79,7 +79,6 @@ function PlansSection({
   const proYearly = byTitle("Pro yearly");
   const studioYearly = byTitle("Studio yearly");
   const pack = byTitle("Credit Pack");
-  const lifetime = byTitle("Lifetime");
   const buy = (links: { plan: string; label: string; className?: string }[]) => (
     <PlanBuy salesAllowed={salesAllowed} comingSoon="Coming soon" links={links} />
   );
@@ -88,8 +87,7 @@ function PlansSection({
       <h2>{section.title}</h2>
       <p className="section-lede">{section.body ? <CopyText text={section.body} /> : null}</p>
       <RecoveryOffer strings={strings} path="/pricing/" />
-      <BillingToggle strings={strings}>
-        <div className="plans-grid">
+      <div className="plans-grid">
           {free ? (
             <article className="plan-card">
               <h3>{free.title}</h3>
@@ -107,53 +105,55 @@ function PlansSection({
           ) : null}
           {pro ? (
             <article className="plan-card plan-featured">
+              <PlanBilling strings={strings}>
               <h3>{pro.title}</h3>
               <div className="price only-monthly">
                 <span className="amount">$2</span>
-                <span className="per">first month</span>
-                <span className="price-note"><del>$7.50/mo</del> then $7.50/mo</span>
+                <span className="per">for the first month</span>
+                <span className="plan-badge">First-month offer</span>
+                <span className="price-note">Then renews at $7.50 / month</span>
               </div>
               <div className="price only-annual">
-                <span className="amount">$7.50</span>
-                <span className="per">/mo</span>
-                <span className="price-note">billed $90 yearly</span>
+                <span className="amount">$90</span>
+                <span className="per">/ year</span>
+                <span className="price-note">Equals $7.50 / month, billed once a year</span>
               </div>
               <div className="only-monthly"><PlanSpecs body={pro.body} /></div>
               <div className="only-annual">{proYearly ? <PlanSpecs body={proYearly.body} /> : null}</div>
               <div className="plan-cta">
                 {buy([
                   { plan: "pro", label: "Get Pro — $2 first month", className: "btn btn-primary only-monthly" },
-                  { plan: "pro-annual", label: "Get Pro yearly — $90/year", className: "btn btn-primary only-annual" },
+                  { plan: "pro-annual", label: "Get Pro — $90/year", className: "btn btn-primary only-annual" },
                 ])}
                 <p className="plan-save only-monthly">Save $5.50 on your first month.</p>
-                <p className="plan-save only-annual">No difference compared to monthly.</p>
                 <RefundLine />
               </div>
+              </PlanBilling>
             </article>
           ) : null}
           {studio ? (
             <article className="plan-card">
+              <PlanBilling strings={strings}>
               <h3>{studio.title}</h3>
               <div className="price only-monthly">
                 <span className="amount">$19</span>
-                <span className="per">/mo</span>
+                <span className="per">/ month</span>
               </div>
               <div className="price only-annual">
-                <span className="amount">$15.83</span>
-                <span className="per">/mo</span>
-                <span className="price-note">billed $190 yearly — save 17% against monthly</span>
+                <span className="amount">$190</span>
+                <span className="per">/ year</span>
+                <span className="price-note">Equals $15.83 / month — save 17%</span>
               </div>
               <div className="only-monthly"><PlanSpecs body={studio.body} /></div>
               <div className="only-annual">{studioYearly ? <PlanSpecs body={studioYearly.body} /> : null}</div>
               <div className="plan-cta">
                 {buy([
                   { plan: "studio", label: "Get Studio — $19/month", className: "btn btn-secondary only-monthly" },
-                  { plan: "studio-annual", label: "Get Studio yearly — $190/year", className: "btn btn-secondary only-annual" },
+                  { plan: "studio-annual", label: "Get Studio — $190/year", className: "btn btn-secondary only-annual" },
                 ])}
-                <p className="plan-save only-monthly">No difference compared to monthly.</p>
-                <p className="plan-save only-annual">Save $38 a year compared to monthly.</p>
                 <RefundLine />
               </div>
+              </PlanBilling>
             </article>
           ) : null}
           {pack ? (
@@ -166,30 +166,11 @@ function PlansSection({
               <PlanSpecs body={pack.body} />
               <div className="plan-cta">
                 {buy([{ plan: "credit-pack", label: "Buy Credit Pack — $9", className: "btn btn-secondary" }])}
-                <p className="refund-line">
-                  <RefundLineLifetime />
-                </p>
-              </div>
-            </article>
-          ) : null}
-          {lifetime ? (
-            <article className="plan-card plan-card--wide">
-              <h3>{lifetime.title}</h3>
-              <div className="price">
-                <span className="amount">$99</span>
-                <span className="per">once</span>
-              </div>
-              <PlanSpecs body={lifetime.body} />
-              <div className="plan-cta">
-                {buy([{ plan: "pro-lifetime", label: "Get Lifetime — $99", className: "btn btn-secondary" }])}
-                <p className="refund-line">
-                  <RefundLineLifetime />
-                </p>
+                <RefundLine />
               </div>
             </article>
           ) : null}
         </div>
-      </BillingToggle>
       {salesAllowed ? (
         <p className="guest-recover">
           {strings.guestRecover}{" "}

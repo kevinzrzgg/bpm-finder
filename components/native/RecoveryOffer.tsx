@@ -14,8 +14,7 @@ type Offer = {
 // identically on every paid control (intro price stays consistent).
 const RECOVERY_CTAS: Record<string, string> = {
   pro: "Get Pro — $2 first month",
-  "pro-annual": "Get Pro yearly — $90/year",
-  "pro-lifetime": "Get Lifetime — $99",
+  "pro-annual": "Get Pro — $90/year",
 };
 
 // Conversion step 8 (abandoned-checkout recovery): a visitor who opened a

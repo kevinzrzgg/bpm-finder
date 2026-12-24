@@ -8,26 +8,12 @@ import Link from "next/link";
 export const REFUND_LINE =
   "Cancel Pro any time to stop the next charge; if Pro does not work for you, request a refund within 14 days of the charge.";
 
-// Pro Lifetime is a one-time payment: there is no renewal to cancel (the same
-// 14-day refund window is stated once, on the Pro card, and in the policy).
-export const REFUND_LINE_LIFETIME =
-  "Pro Lifetime is one payment with no renewals — nothing to cancel or manage later.";
-
 export function RefundLine() {
   return (
     <p className="refund-line">
       {REFUND_LINE}{" "}
       <Link href="/refund-policy/">Refund &amp; cancellation policy</Link>
     </p>
-  );
-}
-
-export function RefundLineLifetime() {
-  return (
-    <>
-      {REFUND_LINE_LIFETIME}{" "}
-      <Link href="/refund-policy/">Refund &amp; cancellation policy</Link>
-    </>
   );
 }
 

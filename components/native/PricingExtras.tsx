@@ -30,7 +30,7 @@ export function PricingExtras({ strings, salesAllowed }: { strings: UiStrings; s
       ) : null}{" "}
       {salesAllowed ? (
         <a className="link-quiet" href="/api/pay/portal" data-shipsite-billing-portal>
-          {strings.managePlan}
+          {strings.managePlanPolicy}
         </a>
       ) : null}
     </p>

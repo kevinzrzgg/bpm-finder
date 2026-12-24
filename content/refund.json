@@ -1,6 +1,6 @@
 {
   "title": "Billing Help – Refunds and Cancellations – BPM Finder",
-  "description": "How to cancel a BPM Finder subscription, when a refund is possible, and what happens to credit packs and lifetime purchases. Write to us with your order details.",
+  "description": "How to cancel a BPM Finder subscription, when a refund is possible, and what happens to credit pack purchases. Write to us with your order details.",
   "h1": "Refunds and cancellations",
   "heroText": "Bought a plan and changed your mind? This page explains how to cancel, when a refund is possible, and what happens to one-time purchases. The legal wording lives in the refund policy.",
   "ctas": [
@@ -42,7 +42,7 @@
         },
         {
           "title": "One-time purchases",
-          "body": "Credit packs and the lifetime licence are refundable while most of their analyses are unused. Once you have spent most of a pack, the purchase stands."
+          "body": "A credit pack is refundable while most of its analyses are unused. Once you have spent most of a pack, the purchase stands."
         },
         {
           "title": "Duplicate or wrong charge",
@@ -58,7 +58,7 @@
     {
       "id": "credits-after-a-refund",
       "title": "What happens to your analyses after a refund",
-      "body": "A refunded subscription ends the plan's allowance at once. A refunded credit pack or lifetime licence removes the analyses it came with. We confirm what was removed in our reply, so there is no guessing."
+      "body": "A refunded subscription ends the plan's allowance at once. A refunded credit pack removes the analyses it came with. We confirm what was removed in our reply, so there is no guessing."
     }
   ],
   "schema": {
