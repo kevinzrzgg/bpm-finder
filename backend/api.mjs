@@ -1,4 +1,5 @@
 // The site's own API surface (contract: .shipsite/plan/backend-contract.md).
+import { recordTrialTask, deriveTrialTask } from "./trial-task.mjs";
 // Everything here runs inside this Worker against the D1 database bound as DB
 // (wrangler.toml: [env.preview] / [env.production]). Audio never reaches this
 // Worker: the analyzer runs in the visitor's browser, and only its summary
@@ -699,7 +700,7 @@ async function events(request, env, url, method) {
   try { body = await request.json(); } catch { body = {}; }
   const isEvent = body?.type === "task" || body?.type === "event";
   const candidates = isEvent
-    ? [String(body?.event ?? "task")]
+    ? [String(body?.event ?? "task"), typeof body?.metric === "string" ? body.metric : ""].filter(Boolean)
     : [body?.metric, body?.name, body?.type].filter((v) => typeof v === "string").map(String);
   if (!candidates.length) candidates.push("event");
   const metric = sanitizeMetric(candidates[0]);
@@ -707,6 +708,11 @@ async function events(request, env, url, method) {
   // The checkout and purchase events are the payment flow's to record, with its own amounts.
   if (candidates.some((c) => /^checkout_(started|completed)$|^plan_(purchased|cancelled)$|^purchase$|^refund$/.test(sanitizeMetric(c) ?? ""))) {
     return json({ error: "checkout_events_come_from_the_webhook" }, 400);
+  }
+  // trial_task rows are the server's own settlement (below); a page may never
+  // write one, so a posted metric of that name is refused outright.
+  if (candidates.some((c) => sanitizeMetric(c) === "trial_task")) {
+    return json({ error: "trial_task_is_server_only" }, 400);
   }
   if (metric === "task_error") {
     const reason = taskErrorReason(body?.props);
@@ -734,10 +740,51 @@ async function events(request, env, url, method) {
         `INSERT OR IGNORE INTO shipsite_events (id, name, path, props, occurred_at, sid) VALUES (?1, 'first_paid_use', NULL, ?2, ?3, NULL)`,
       ).bind(`first_paid_use_${user.id}`, JSON.stringify({ plan: tierOfStorage(user.plan) }), new Date().toISOString()).run();
     }
+    // trial_task settlement: one server-only row per logical analysis job,
+    // written here at the job's final settlement. Device work reuses the
+    // page's existing completion events as the server receipt (`result` for a
+    // usable delivery, `task_error` for a failure) — the row's facts come from
+    // the session's own entitlement (packs included) and the metric, never
+    // from page claims, lane, price or plan copy. On-device analysis has no
+    // metered cost, so cost_micros stays null; the free plan has no 30-day
+    // limit, so allowance is null and hit 0. covered_from marks where this
+    // policy's continuous measurement starts (first settled job onward).
+    // recordTrialTask writes nothing outside production, and a QA visit or
+    // probe never settles; replaying the same job keeps one row (INSERT OR
+    // IGNORE on the evs_ hash id).
+    if (metric === "result" || metric === "task_error") {
+      const jobId = body?.props && typeof body.props.jobId === "string" ? body.props.jobId : "";
+      // deriveTrialTask re-validates the shape; this gate only spares the
+      // policy marker a write for events that carry no job id at all.
+      if (/^[A-Za-z0-9_-]{8,64}$/.test(jobId)) {
+        const now = new Date().toISOString();
+        await env.DB.prepare(
+          `INSERT OR IGNORE INTO shipsite_funnel_events (id, name, props, created_at) VALUES ('trial_task_policy_start', 'trial_task_policy', '{}', ?1)`,
+        ).bind(now).run();
+        const marker = await env.DB.prepare(
+          `SELECT created_at FROM shipsite_funnel_events WHERE id = 'trial_task_policy_start'`,
+        ).first();
+        const settled = deriveTrialTask({
+          metric,
+          jobId,
+          projectId: env.SHIPSITE_PROJECT_ID,
+          production: payMode(env) === "live",
+          probe: Boolean(request.headers.get("x-shipsite-qa-visit")),
+          visitor: request.headers.get("cf-connecting-ip") || "anon",
+          plan: user && user.plan ? tierOfStorage(user.plan) : null,
+          sample: body?.props?.sample === true,
+          coveredFrom: marker && typeof marker.created_at === "string" ? marker.created_at : null,
+          completedAt: now,
+        });
+        if (settled) await recordTrialTask(env.DB, settled);
+      }
+    }
   } catch {}
   if (Math.random() < 0.05) {
     await env.DB.prepare(
-      `DELETE FROM shipsite_events WHERE occurred_at < ?1`,
+      // trial_task rows are the usage ledger continuous measurement is judged
+      // on; the 90-day prune never takes them.
+      `DELETE FROM shipsite_events WHERE occurred_at < ?1 AND name != 'trial_task'`,
     ).bind(new Date(Date.now() - 90 * 24 * 60 * 60 * 1000).toISOString()).run();
   }
   const row = await env.DB.prepare(`SELECT COUNT(*) AS n FROM shipsite_events WHERE name = ?1`).bind(metric).first();

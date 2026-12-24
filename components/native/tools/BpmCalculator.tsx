@@ -149,13 +149,12 @@ export function BpmCalculator({ strings }: Props) {
         {ready ? strings.calcCalculate : strings.calcNotReady}
       </button>
 
-      {error ? (
-        <p className="form-error" role="alert">
-          {error === "zero" ? strings.calcErrZero : strings.calcErrBeats}
-        </p>
-      ) : null}
-
       <div className="calc-readout" data-tool-output="" data-state={state} aria-live="polite">
+        {error ? (
+          <p className="form-error" role="alert">
+            {error === "zero" ? strings.calcErrZero : strings.calcErrBeats}
+          </p>
+        ) : null}
         {result ? (
           <div className="calc-result">
             <p className="calc-readout-value">

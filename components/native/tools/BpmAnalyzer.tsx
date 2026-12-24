@@ -79,6 +79,9 @@ void isAudioName;
 type TrackStatus = "waiting" | "working" | "done" | "error";
 type Track = {
   id: string;
+  // A bundled example track: its completions are sample work, excluded from
+  // the usage ledger's settlement (sample: true on its own receipt).
+  sample?: boolean;
   file: File;
   name: string;
   size: number;
@@ -199,6 +202,14 @@ export function BpmAnalyzer({ strings, heading, tapStrip, resultActions, variant
     if (exampleError && tracks.every((t) => t.status !== "working" && t.status !== "done")) return "example_unavailable";
     return undefined;
   }, [tracks, exampleError]);
+
+  // The failing track's job id, the settlement key for a real failed job. A
+  // failed example fetch never ran a job, so it carries none, and a bundled
+  // example that failed analysis is sample work — it must not settle either.
+  const errorJobId = useMemo(() => {
+    const failed = tracks.find((t) => t.status === "error" && t.reason && t.sample !== true);
+    return failed ? failed.id : undefined;
+  }, [tracks]);
 
   const overallProgress = useMemo(() => {
     if (!tracks.length) return 0;
@@ -544,7 +555,7 @@ export function BpmAnalyzer({ strings, heading, tapStrip, resultActions, variant
             headers: { "content-type": "application/json" },
             body: JSON.stringify({
               name: "result",
-              props: { format: ext, seconds: Math.round(result.durationSec) },
+              props: { format: ext, seconds: Math.round(result.durationSec), jobId: next.id, sample: next.sample === true },
             }),
             keepalive: true,
           }).catch(() => {});
@@ -588,7 +599,7 @@ export function BpmAnalyzer({ strings, heading, tapStrip, resultActions, variant
     void runQueue();
   }, [runQueue]);
 
-  const addFiles = useCallback((list: FileList | File[]) => {
+  const addFiles = useCallback((list: FileList | File[], opts?: { sample?: boolean }) => {
     jobDone("another");
     const incoming = Array.from(list);
     if (!incoming.length) return;
@@ -622,6 +633,7 @@ export function BpmAnalyzer({ strings, heading, tapStrip, resultActions, variant
         octave: 1,
         candidate: null,
         aborted: false,
+        sample: opts?.sample === true,
       });
     }
     const withErrors = built.map((t) =>
@@ -822,7 +834,7 @@ export function BpmAnalyzer({ strings, heading, tapStrip, resultActions, variant
       const res = await fetch(EXAMPLE_URL);
       if (!res.ok) throw new Error(`example fetch failed: ${res.status}`);
       const bytes = await res.arrayBuffer();
-      addFiles([new File([bytes], "kevin-macleod-electrodoodle.mp3", { type: "audio/mpeg" })]);
+      addFiles([new File([bytes], "kevin-macleod-electrodoodle.mp3", { type: "audio/mpeg" })], { sample: true });
     } catch {
       setExampleError(true);
     } finally {
@@ -839,6 +851,7 @@ export function BpmAnalyzer({ strings, heading, tapStrip, resultActions, variant
         data-state={state}
         data-error={state === "error" ? errorReason : undefined}
         data-task-reason={state === "error" ? errorReason : undefined}
+        data-job-id={state === "error" ? errorJobId : undefined}
       >
       {heading}
 
@@ -861,7 +874,7 @@ export function BpmAnalyzer({ strings, heading, tapStrip, resultActions, variant
           ref={inputRef}
           id="bpm-tracks-file"
           type="file"
-          data-tool-input="tracks"
+          data-tool-input="audio"
           multiple
           accept="audio/*,.mp3,.wav,.m4a,.flac,.aac,.ogg,.oga,.opus,.aif,.aiff,.webm"
           className="visually-hidden-file"

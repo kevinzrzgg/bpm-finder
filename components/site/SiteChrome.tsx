@@ -254,7 +254,14 @@ export function TaskEventObserver() {
       if (st.errored.has(el)) return;
       st.errored.add(el);
       pending.delete(el);
-      send({ event: "task_error", capability: el.getAttribute("data-capability"), props: { reason } });
+      // The tool names the failing job in data-job-id; it is the server's
+      // settlement key for a real failed job (an example fetch has none).
+      const jobId = (el.getAttribute("data-job-id") || "").trim();
+      send({
+        event: "task_error",
+        capability: el.getAttribute("data-capability"),
+        props: jobId ? { reason, jobId } : { reason },
+      });
     };
     const send = (payload: Record<string, unknown>) => {
       try {

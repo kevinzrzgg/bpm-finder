@@ -1474,6 +1474,7 @@
             "beats": "32",
             "seconds": "0"
           },
+          "expectedState": "error",
           "expect": [
             {
               "kind": "contains",
