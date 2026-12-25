@@ -216,6 +216,8 @@ export function HomePage({ content, config }: { content: PageContent; config: Si
   const ctas = content.ctas ?? [];
   const faq = content.faq ?? [];
   const photo = (id: string) => PHOTOS[id];
+  const updated = config.routes.find((r) => r.path === "/")?.lastModified
+    ?? content.dateModified;
 
   const renderSection = (section: Section): ReactNode => {
     if (section.id === "faq") {
@@ -366,9 +368,9 @@ export function HomePage({ content, config }: { content: PageContent; config: Si
             ))}
           </div>
         </div>
-      {content.dateModified ? (
+      {updated ? (
         <p className="page-updated">
-          <time dateTime={content.dateModified}>{formatUpdated(content.dateModified)}</time>
+          <time dateTime={updated}>{formatUpdated(updated)}</time>
         </p>
       ) : null}
       </main>
