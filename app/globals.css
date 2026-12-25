@@ -1686,7 +1686,10 @@ main .prose-col p + p, main .intro-band p + p { margin-top: 12px; }
 /* one section rhythm site-wide: every page's sections use --space-section (as /pricing/ does) */
 .plan-buy{display:contents}
 .plan-buy-pending{display:block;min-height:44px}
-.guest-recover{margin-top:var(--space-4);margin-bottom:var(--space-4);max-width:62ch}
+/* The frame's --space-s token (clamp 1rem–1.125rem) sits in a stylesheet the
+   static export only preloads, so the declaration needs a scale fallback or
+   the paragraph spacing collapses to 0. */
+.guest-recover{margin-top:var(--space-s, 1rem);margin-bottom:var(--space-s, 1rem);max-width:62ch}
 /* Abandoned-checkout recovery (conversion step 8): one slim card inside the
    page's own container, never a modal and never a blocker. */
 .recovery-offer{display:flex;align-items:center;gap:16px;flex-wrap:wrap;margin:0 auto 16px;padding:12px 16px;border:1px solid var(--edge-strong);border-radius:var(--radius-medium);background:var(--surface-raised);max-width:var(--measure-wide, 100%)}

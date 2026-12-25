@@ -2,12 +2,14 @@ import type { PageContent, SiteConfig } from "../../lib/content";
 import { uiStringsFor } from "../../lib/ui-strings";
 import { SiteFooter, SiteHeader, TaskEventObserver } from "../site/SiteChrome";
 import { CopyText } from "../copy/CopyText";
+import { formatUpdated } from "../../lib/content";
 
 // Shared document layout for the four legal pages. Each page is its own
 // registered component; they are one kind of page (a policy document), so they
 // share this one reading-column shell and differ only in their approved copy.
 export function LegalDoc({ route, content, config }: { route: string; content: PageContent; config: SiteConfig }) {
   const strings = uiStringsFor(config.language ?? "en");
+  const updated = config.routes.find((r) => r.path === route)?.lastModified;
   return (
     <>
       <SiteHeader config={config} path={route} strings={strings} />
@@ -46,6 +48,11 @@ export function LegalDoc({ route, content, config }: { route: string; content: P
             ))}
           </div>
         </div>
+        {updated ? (
+          <p className="page-updated">
+            <time dateTime={updated}>{formatUpdated(updated)}</time>
+          </p>
+        ) : null}
       </main>
       <SiteFooter config={config} strings={strings} />
     </>

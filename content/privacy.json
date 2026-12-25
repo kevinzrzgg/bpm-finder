@@ -55,6 +55,7 @@
     "@context": "https://schema.org",
     "@type": "WebPage",
     "@id": "https://bpmfindertool.com/privacy/#webpage",
+    "dateModified": "2026-12-23",
     "url": "https://bpmfindertool.com/privacy/",
     "name": "Privacy Policy – BPM Finder",
     "publisher": {

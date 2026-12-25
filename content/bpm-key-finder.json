@@ -19,7 +19,7 @@
     {
       "id": "how-it-works",
       "title": "From file to Camelot code",
-      "body": "Three steps, a few seconds each once the file is loaded.",
+      "body": "Three steps, a few seconds each once the file is loaded; the bpm key finder runs all three in one pass.",
       "steps": [
         {
           "title": "Load the track",
@@ -38,7 +38,7 @@
     {
       "id": "manual-key-method",
       "title": "Checking a key by ear",
-      "body": "When a result looks wrong, or you only have a phone speaker, a quick ear check settles it.",
+      "body": "When a result looks wrong, or you only have a phone speaker, a quick ear check settles it — the bpm key finder re-runs a fuller file in seconds.",
       "items": [
         {
           "title": "Find the tonic",
@@ -67,7 +67,7 @@
   "faq": [
     {
       "question": "Why get BPM and key in one pass?",
-      "answer": "Because a set needs both. Two tracks at the same tempo still clash if their keys are incompatible, so checking both at once tells you whether a track can go next in the mix, not just how fast it is."
+      "answer": "Because a set needs both. Two tracks at the same tempo still clash if their keys are incompatible, so checking both at once tells you whether a track can go next in the mix, not just how fast it is. That is the one-pass job this bpm key finder does, instead of sending you between a tempo tool and a key tool."
     },
     {
       "question": "What is a half tempo candidate?",

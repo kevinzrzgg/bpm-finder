@@ -244,7 +244,7 @@ export function HomePage({ content, config }: { content: PageContent; config: Si
             </figure>
             <div className="hand-back">
                 <p>
-                  <strong>{strings.handBackTitle}</strong> {strings.handBackBody}
+                  <strong>{strings.handBackTitle}</strong>
                 </p>
                 <a className="btn btn-primary" href="#analyzer">
                   {strings.handBackCta}

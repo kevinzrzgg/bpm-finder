@@ -20,7 +20,8 @@ function SectionBlock({ section }: { section: PageSection }) {
           {section.steps.map((step) => (
             <li key={step.title} id={step.anchor}>
               <strong>{step.title}</strong>
-              <p><CopyText text={step.body} /></p>
+              {step.lead ? <p className="step-lead"><CopyText text={step.lead} /></p> : null}
+              <p className="step-detail"><CopyText text={step.body} /></p>
             </li>
           ))}
         </ol>

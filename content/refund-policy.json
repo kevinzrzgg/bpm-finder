@@ -21,6 +21,16 @@
       "body": "If a paid plan does not work for you, write to us within 14 days of the charge and we refund it — a first month, a renewal, a yearly plan or a Credit Pack. A Credit Pack purchase is refundable within 14 days of purchase while it is unused; once their cloud analyses have been spent, the purchase stands. After 14 days a billing period you have started runs to its end rather than being refunded, unless the charge was made in error — a duplicate payment, a renewal after a cancellation that didn't register, or a plan bought by mistake, which we refund whenever they happen."
     },
     {
+      "id": "no-refunds",
+      "title": "What is not refunded",
+      "body": "A subscription cancelled mid-period keeps its access to the end of the period you already paid for rather than being refunded in part; the exceptions are the billing errors covered in The 14-day refund above. A Credit Pack is only refundable while it is unused: once its cloud analyses have been spent, the purchase stands. Charges made outside this site — by another seller, or for a different product — are not covered either."
+    },
+    {
+      "id": "first-month",
+      "title": "The first-month offer",
+      "body": "Pro's intro price applies to your first month as a new customer. From the second month the plan renews at the standard US$7.50 monthly rate, which the [pricing page](/pricing/) states on the plan card before you buy. Cancelling during the first month stops the next renewal, and the 14-day refund above still covers that first charge."
+    },
+    {
       "id": "how-to-request",
       "title": "How to request a refund",
       "body": "Write through the [contact form](/contact/) or email hello@bpmfindertool.com. Include the plan you bought, roughly when you were charged, and the receipt from Waffo. We reply by email and refund to the original payment method."

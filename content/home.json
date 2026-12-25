@@ -2,7 +2,7 @@
   "title": "BPM Finder – Find the BPM and Key of Any Song Online",
   "description": "Drop in an audio file and get its BPM, key and Camelot code in seconds. This free online BPM calculator runs in your browser, nothing is uploaded. Tap tempo and beat calculator included.",
   "h1": "BPM Finder",
-  "heroText": "Drop in a song and BPM Finder reads its tempo and key right on your device in a few seconds. You get the tempo in BPM with a confidence score, a half-time or double-time candidate, and the key with its Camelot code for mixing. Nothing is uploaded: the free analysis runs in your browser. Cloud analysis for large batches is sold on the paid plans only. Not sure of the number? Cross-check it with [Tap Tempo](/tap-tempo/) or read [how to find the BPM of a song](/how-to-find-the-bpm-of-a-song/) four ways.",
+  "heroText": "Drop in a song and BPM Finder reads its tempo and key right on your device in a few seconds. You get the tempo in BPM with a confidence score, a half-time or double-time candidate, and the key with its Camelot code for mixing. Nothing is uploaded: the free analysis runs in your browser. Not sure of the number? Cross-check it with [Tap Tempo](/tap-tempo/) or read [how to find the BPM of a song](/how-to-find-the-bpm-of-a-song/) four ways.",
   "ctas": [
     {
       "label": "Drop an audio file to analyze",
@@ -48,11 +48,11 @@
   "faq": [
     {
       "question": "Is this BPM finder really free?",
-      "answer": "Yes. The analysis runs on your own device in the browser, so a free use costs nothing and needs no account or sign-in. Cloud analysis, which sends your file to a server, is sold on the paid plans for large batches."
+      "answer": "Yes. The analysis runs on your own device in the browser, so a free use costs nothing and needs no account or sign-in. Every tool on the site — tap tempo, the calculators, the key finders — is free to use as often as you like."
     },
     {
       "question": "What do I get from one analysis?",
-      "answer": "The tempo in BPM with a confidence score, a half tempo or double-time candidate, and the musical key with its Camelot code. You can also see which keys mix harmonically with the detected key."
+      "answer": "One result card you can take with you: Copy puts the figures into your notes, Export CSV adds the reading to your library list, and beside the main numbers you see which keys mix harmonically with the detected key."
     },
     {
       "question": "Is my file uploaded anywhere?",
@@ -98,7 +98,7 @@
             "name": "Is this BPM finder really free?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "Yes. The analysis runs on your own device in the browser, so a free use costs nothing and needs no account or sign-in. Cloud analysis is sold on the paid plans for large batches."
+              "text": "Yes. The analysis runs on your own device in the browser, so a free use costs nothing and needs no account or sign-in. Every tool on the site — tap tempo, the calculators, the key finders — is free to use as often as you like."
             }
           },
           {
@@ -106,7 +106,7 @@
             "name": "What do I get from one analysis?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "The tempo in BPM with a confidence score, a half tempo or double-time candidate, and the musical key with its Camelot code."
+              "text": "One result card you can take with you: Copy puts the figures into your notes, Export CSV adds the reading to your library list, and beside the main numbers you see which keys mix harmonically with the detected key."
             }
           },
           {

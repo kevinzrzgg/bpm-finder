@@ -33,19 +33,23 @@
       "steps": [
         {
           "title": "Play the track and find the pulse",
-          "body": "Listen for the beat a drummer keeps, not the melody. The snare or the kick is the line to follow."
+          "lead": "Listen for the beat a drummer keeps, not the melody.",
+          "body": "The snare or the kick is the line to follow."
         },
         {
           "title": "Tap along four or more times",
-          "body": "Hit the tap area on every beat. The tool measures the gaps between your taps and averages them into one reading."
+          "lead": "Hit the tap area on every beat.",
+          "body": "The tool measures the gaps between your taps and averages them into one reading."
         },
         {
           "title": "Steady the number",
-          "body": "If it wanders, start over and tap for a longer stretch. Three calm seconds beat ten rushed ones."
+          "lead": "If it wanders, start over and tap for a longer stretch.",
+          "body": "Three calm seconds beat ten rushed ones."
         },
         {
           "title": "Test on a known tempo",
-          "body": "A metronome app set to a fixed value is a good first target. If your tap lands on it, trust the same taps on music."
+          "lead": "A metronome app set to a fixed value is a good first target.",
+          "body": "If your tap lands on it, trust the same taps on music."
         }
       ]
     },
