@@ -12,6 +12,21 @@
   ],
   "sections": [
     {
+      "id": "bpm-tap-means",
+      "title": "What a BPM tap means",
+      "body": "A BPM tap, also called tap tempo, is a hand count of the pulse. You tap once on each beat you hear. The tool averages the gaps between those taps and turns that average into beats per minute: divide 60,000 by the average gap in milliseconds. Four steady taps 500 milliseconds apart are 120 BPM. Nothing is uploaded, and the number is only as steady as your taps."
+    },
+    {
+      "id": "tap-timeline",
+      "title": "A tap timeline you can recompute",
+      "body": "Try this timeline on the tap area above, or check it against the 120 BPM example already on this page. Taps land at 0 ms, 500 ms, 1,000 ms, 1,500 ms and 2,000 ms. Every gap is 500 ms, so BPM is 60,000 ÷ 500 = 120, and one beat lasts 500 milliseconds. A 4/4 bar of four beats lasts 2,000 ms, or two seconds. If your own taps land near those gaps, the reading should sit on 120. The [tempo calculator](/tempo-calculator/) turns any other BPM into the same beat and bar times."
+    },
+    {
+      "id": "taps-disagree",
+      "title": "When taps disagree, analyze the file",
+      "body": "Two calm tap runs should agree within about two BPM. If they do not, or you keep landing on half or double the number you expected, stop tapping and analyze the file. The [BPM and key finder](/bpm-key-finder/) reads tempo, musical key, Camelot code and a confidence score from the audio itself, in one pass in the browser. Use the tap when you only have the speakers; use the file when the taps will not settle."
+    },
+    {
       "id": "usage",
       "title": "How to use it",
       "body": "Tap in a steady rhythm and the reading settles within a few beats. Two or three calm seconds are usually enough. If the beat is hard to isolate, tap every other beat and double the number: tapping what feels like half tempo at 60 means the track sits at 120 BPM.",

@@ -70,7 +70,7 @@
       ],
       "copyContractRef": "copy:9a1480d10fd764d63e8255120044aa56da11ba48f9f00218af59b681584f1e7b",
       "verdict": "not_applicable",
-      "lastModified": "2026-12-23"
+      "lastModified": "2026-12-25"
     },
     {
       "path": "/song-key-finder/",
@@ -2305,6 +2305,7 @@
     }
   ],
   "footerNote": "BPM Finder is an independent site and is not affiliated with Tunebat, Spotify or any streaming service. Free analysis runs on your own device; paid cloud analyses are charged as shown at checkout.",
+  "attribution": false,
   "analyticsTags": {
     "ga4": "G-WGEX634PTX",
     "clarity": "znqyh2zfot",
