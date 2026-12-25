@@ -71,6 +71,9 @@ export type PageSection = {
   video?: PageVideo;
   table?: PageTable;
   steps?: { title: string; body: string; /** One scannable lead sentence; the body carries the supporting detail. */ lead?: string; image?: PageImage; /** Optional visible anchor id for in-page jump links. */ anchor?: string }[];
+  /** Worked examples that load straight into the page's calculator: each is a
+   *  real, editable example (the values fill the tool's own inputs). */
+  examples?: { beats: string; seconds: string; label: string }[];
 };
 
 export type PageContent = {
@@ -79,6 +82,8 @@ export type PageContent = {
   eyebrow?: string;
   h1: string;
   heroText: string;
+  /** One short hint rendered directly after the H1, before the tool. */
+  heroHint?: string;
   /** Optional anchor id rendered on the lede paragraph (in-page jump target). */
   ledeAnchor?: string;
   /** ISO date the page's facts were last checked; renders as a visible time marker. */

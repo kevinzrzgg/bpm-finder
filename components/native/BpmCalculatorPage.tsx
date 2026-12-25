@@ -3,6 +3,7 @@ import { uiStringsFor } from "../../lib/ui-strings";
 import { SiteFooter, SiteHeader, TaskEventObserver } from "../site/SiteChrome";
 import { CopyText } from "../copy/CopyText";
 import { BpmCalculator } from "./tools/BpmCalculator";
+import { CalcExamples } from "./tools/CalcExamples";
 
 type Props = { content: PageContent; config: SiteConfig };
 type FaqEntry = { question: string; answer: string };
@@ -32,6 +33,30 @@ function TextSection({ section }: { section: PageSection }) {
     <section id={section.id} className="section">
       <h2>{section.title}</h2>
       {section.body ? <p className="section-lede"><CopyText text={section.body} /></p> : null}
+      {section.table ? (
+        <div className="ss-scroll">
+          <table className="data-table fact-table">
+            <caption className="visually-hidden">{section.table.caption}</caption>
+            <thead>
+              <tr>
+                {section.table.columns.map((c) => (
+                  <th key={c} scope="col">{c}</th>
+                ))}
+              </tr>
+            </thead>
+            <tbody>
+              {section.table.rows.map((row) => (
+                <tr key={row.cells[0] ?? undefined}>
+                  {row.cells.map((cell, i) => (
+                    <td key={i} data-label={section.table?.columns[i]}>{cell}</td>
+                  ))}
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      ) : null}
+      {section.examples?.length ? <CalcExamples examples={section.examples} /> : null}
       {section.items?.length ? (
         <div className="item-grid">
           {section.items.map((item) => (
@@ -77,6 +102,7 @@ export function BpmCalculatorPage({ content, config }: Props) {
         <div className="container-site calculator-page">
           <header className="page-head calculator-head">
             <h1>{content.h1}</h1>
+            {content.heroHint ? <p className="lede">{content.heroHint}</p> : null}
           </header>
           <div className="tool-card calculator-tool" id="calculator">
             <BpmCalculator strings={strings} />

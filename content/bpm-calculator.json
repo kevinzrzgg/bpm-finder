@@ -2,6 +2,7 @@
   "title": "BPM Calculator – Count the Beats to Get the Tempo | BPM Finder",
   "description": "Count a known number of beats, time it, and get the tempo in BPM. A free browser beat counter with a worked example and a beat-length table.",
   "h1": "BPM Calculator",
+  "heroHint": "Enter the beats you counted and the seconds you timed below — the tempo appears instantly.",
   "heroText": "Count the beats, time the count, and this BPM calculator turns both numbers into the tempo. It is a beat counter that runs in your browser: free, no file to drop and no sign-up. When the beat is easy to hear, the [tap tempo](/tap-tempo/) page is the faster route; counting wins when the beat is too fast or uneven to tap along to.",
   "ctas": [
     {
@@ -11,6 +12,102 @@
     }
   ],
   "sections": [
+    {
+      "id": "bpm-formula",
+      "title": "The BPM formula: beats ÷ seconds × 60",
+      "body": "The whole method is one formula: BPM = beats ÷ seconds × 60. Count how many beats pass, time them in seconds, divide the beats by the seconds and multiply by 60 to scale the count up to a full minute. Thirty-two beats counted in 15 seconds give 32 ÷ 15 × 60 = 128 BPM. A longer count forgives a wobble: one miscounted beat shifts a 64-beat count by half as much as it shifts a 32-beat count. Count the pulse you would tap a foot to — tempo is measured against the beat unit, not against the fastest note you hear in the track ([tempo and beat units](https://en.wikipedia.org/wiki/Tempo#Measuring_tempo))."
+    },
+    {
+      "id": "bpm-reverse",
+      "title": "The reverse: seconds per beat = 60 ÷ BPM",
+      "body": "Run the same arithmetic backwards when you know the tempo and want the time: seconds per beat = 60 ÷ BPM. At 120 BPM a beat lasts 0.5 seconds; at 128 BPM it lasts 60 ÷ 128, about 0.47 seconds. Multiply by the beats in a bar for bar time: a 4/4 bar at 120 BPM runs 0.5 × 4 = 2 seconds. The reverse also checks a counted result — if the gap between the beats you feel is close to 60 ÷ BPM, the number is right."
+    },
+    {
+      "id": "bpm-worked-examples",
+      "title": "Worked examples: 32 beats in 15 s, 64 in 28 s",
+      "body": "Two examples you can load straight into the calculator above, then edit to your own count.",
+      "examples": [
+        { "label": "Try 32 beats in 15 s", "beats": "32", "seconds": "15" },
+        { "label": "Try 64 beats in 28 s", "beats": "64", "seconds": "28" }
+      ],
+      "items": [
+        {
+          "title": "32 beats in 15 s = 128 BPM",
+          "body": "32 ÷ 15 × 60 = 128 BPM. A steady house or techno track sits close to this, and 32 beats is a comfortable window at any tempo near 120."
+        },
+        {
+          "title": "64 beats in 28 s = 137.1 BPM",
+          "body": "64 ÷ 28 × 60 ≈ 137.1 BPM. Doubling the count halves the damage of one wobbly beat, so the longer window suits a faster or less steady track."
+        }
+      ]
+    },
+    {
+      "id": "bpm-count-table",
+      "title": "Count-and-time lookup table",
+      "body": "Read a result straight off the table, or use it to pick a count and a window before you start the stopwatch.",
+      "table": {
+        "caption": "Beats counted and seconds timed, with the BPM each returns",
+        "columns": ["Beats counted", "Seconds timed", "BPM"],
+        "rows": [
+          { "cells": ["16", "15.0", "64.0"] },
+          { "cells": ["32", "15.0", "128.0"] },
+          { "cells": ["32", "24.0", "80.0"] },
+          { "cells": ["48", "24.0", "120.0"] },
+          { "cells": ["64", "28.0", "137.1"] },
+          { "cells": ["64", "30.0", "128.0"] }
+        ]
+      }
+    },
+    {
+      "id": "bpm-double-half",
+      "title": "When your count lands at double or half the tempo",
+      "body": "If the result feels wrong, check which pulse you counted before you distrust the math. Counting every other beat halves the number: on a track that truly sits at 128 BPM, 16 beats counted in 15 seconds return 64 BPM, and doubling that recovers 128. Counting subdivisions does the opposite — tapping along with the eighth notes instead of the beat doubles the reading, so halve it. Both numbers describe the same music: producers list half-time, drummers feel double-time, but a number you can nod to is the one that mixes well. The check is quick: 60 ÷ BPM should come out near the gap between the beats you actually feel."
+    },
+    {
+      "id": "bpm-time-signatures",
+      "title": "Counting in 4/4, 3/4 and 6/8",
+      "items": [
+        {
+          "title": "4/4 — four beats to the bar",
+          "body": "The common time most pop, rock and house tracks live in. Count 1-2-3-4 on the kick or snare; 32 beats is exactly eight bars, which makes it the easiest window to time."
+        },
+        {
+          "title": "3/4 — three beats to the bar",
+          "body": "The waltz feel. Bars are shorter, so bar boundaries arrive more often: count by bars (eight bars is 24 beats) and enter 24 with the seconds you timed."
+        },
+        {
+          "title": "6/8 — two felt pulses per bar",
+          "body": "Six eighth notes to the bar, but the music usually pulses in two dotted-quarter beats. Count the two felt pulses per bar for the tempo you would mix at; count all six only when you need the notated eighth-note speed."
+        }
+      ]
+    },
+    {
+      "id": "bpm-miscounts",
+      "title": "Fixing common miscounts",
+      "items": [
+        {
+          "title": "Counting the bars, not the beats",
+          "body": "One bar is not one beat. If you counted eight passes of the 1 and got a tiny number, multiply by the beats per bar — four in 4/4 — and enter that instead."
+        },
+        {
+          "title": "Starting the clock late",
+          "body": "Start the stopwatch exactly on beat one and stop it exactly on the last counted beat. Half a second late on a 15-second window reads about three percent slow; count a section that starts on a downbeat to make the timing easy."
+        },
+        {
+          "title": "Counting the subdivisions",
+          "body": "Sixteenth-note hi-hats and strumming patterns run faster than the beat. If the result sits far above anything the track could be — 250 BPM and up on a pop song — you probably counted subdivisions; halve the count and measure again."
+        },
+        {
+          "title": "Losing the count mid-way",
+          "body": "Numbers above 48 are hard to hold in your head. Count in groups of eight with a finger for each group, or count only every second beat and double the total — the division forgives it as long as the seconds match what you counted."
+        }
+      ]
+    },
+    {
+      "id": "bpm-next-tool",
+      "title": "From count to tool: tap tempo or analyze the file",
+      "body": "Counting is one of three routes to the same number. When the beat is steady and easy to hear, [tap tempo](/tap-tempo/) turns your taps into a reading with no counting at all. When the track is fast, uneven, or you want the key alongside the tempo, drop the file into the [BPM and key finder](/) — it reads BPM, musical key and Camelot code from the audio itself, in one pass in the browser. Use the count for a quick verified number, the tap for speed, and the file when one number is not enough."
+    },
     {
       "id": "how-it-works",
       "title": "Three steps to the tempo",

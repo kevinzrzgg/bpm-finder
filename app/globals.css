@@ -1573,6 +1573,7 @@ button:not(:disabled){cursor:pointer}
 .calc-readout-value{font-family:"Unbounded","Familjen Grotesk",sans-serif;font-weight:600;font-size:clamp(40px,4vw,64px);line-height:1.1;letter-spacing:-0.01em;color:var(--accent);margin:0}
 .calc-readout-value .calc-unit{font-size:18px;font-weight:600}
 .calc-readout-sub{margin:8px 0 10px;font-size:15px;line-height:1.55;color:var(--text-dim);max-width:52ch}
+.calc-examples{display:flex;flex-wrap:wrap;gap:12px;margin-top:16px}
 .calc-tool .form-error{margin:10px 0 0;font-size:15px;line-height:1.5;color:var(--accent);font-weight:600}
 .calc-notes{margin:16px 0 0;padding:14px 18px;background:var(--surface-alt);border-radius:12px;display:flex;flex-direction:column;gap:7px;max-width:440px}
 .calc-note{display:flex;justify-content:space-between;align-items:baseline;gap:24px}

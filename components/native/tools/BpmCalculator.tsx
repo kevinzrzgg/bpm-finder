@@ -10,7 +10,7 @@
 // task events through lib/shipsite-events (start in the handler, outcome at
 // the end of it).
 
-import { useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { track } from "../../../lib/shipsite-events";
 import type { UiStrings } from "../../../lib/ui-strings";
 
@@ -33,6 +33,23 @@ export function BpmCalculator({ strings }: Props) {
   const hasSeconds = Number.isFinite(secondsNum) && secondsNum >= 0;
   const ready = hasBeats && hasSeconds && beats !== "" && seconds !== "";
   const state = error ? "error" : result ? "result" : "idle";
+
+  // Worked-example buttons below the tool load a real example into these same
+  // editable inputs, so the visitor starts from it and edits their own count.
+  useEffect(() => {
+    function onExample(event: Event) {
+      const detail = (event as CustomEvent<{ beats?: string; seconds?: string }>).detail;
+      if (!detail?.beats || !detail?.seconds) return;
+      setBeats(detail.beats);
+      setSeconds(detail.seconds);
+      setResult(null);
+      setError(null);
+      document.getElementById("calculator")?.scrollIntoView({ behavior: "smooth", block: "start" });
+      document.getElementById("calc-beats")?.focus({ preventScroll: true });
+    }
+    window.addEventListener("bpmcalc:example", onExample);
+    return () => window.removeEventListener("bpmcalc:example", onExample);
+  }, []);
 
   function fill(beats: string, seconds: string) {
     setBeats(beats);
