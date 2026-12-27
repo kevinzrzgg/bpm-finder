@@ -131,8 +131,8 @@
     {
       "path": "/bpm-key-finder/",
       "contentKey": "bpm-key-finder",
-      "title": "BPM and Key Finder – Tempo, Key and Camelot in One Pass",
-      "description": "Analyze a song once and get its BPM, musical key and Camelot code together, with a half tempo candidate and a confidence score. Free and local in your browser.",
+      "title": "Key Finder – BPM, Musical Key and Camelot in One Pass",
+      "description": "Use this key finder on a song file and get its musical key, Camelot code and BPM together, with a half-tempo candidate and a confidence score. Free, in your browser.",
       "index": true,
       "canonical": "/bpm-key-finder/",
       "navLabel": "BPM & Key Finder",
