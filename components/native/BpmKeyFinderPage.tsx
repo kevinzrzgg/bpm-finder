@@ -240,9 +240,11 @@ function ItemTable({ table }: { table: PageTable }) {
   );
 }
 
-function FaqSection({ faq, strings }: { faq: { question: string; answer: string; anchor?: string }[]; strings: UiStrings }) {
+function FaqSection({ faq, section, strings }: { faq: { question: string; answer: string; anchor?: string }[]; section?: PageSection; strings: UiStrings }) {
   return (
     <section id="faq" className="section">
+      {section ? <h2>{section.title}</h2> : null}
+      {section?.body ? <p className="section-lede"><CopyText text={section.body} /></p> : null}
       <div className="faq-list">
         <dl className="faq-dl">
           {faq.map((entry) => (
@@ -287,7 +289,6 @@ export function BpmKeyFinderPage({ content, config }: Props) {
               {content.sections.map((s) => (
                 <li key={s.id}><a href={`#${s.id}`}>{s.title}</a></li>
               ))}
-              <li><a href="#faq">Questions</a></li>
             </ol>
           </nav>
           <div id="bpm-key-tool" className="tool-card workbench-tool">
@@ -309,6 +310,7 @@ export function BpmKeyFinderPage({ content, config }: Props) {
           ) : null}
           {content.sections.map((s) => {
             if (s.id === "read-tempo-and-key") return <CamelotSection key={s.id} section={s} />;
+            if (s.id === "faq") return null;
             return (
               <section key={s.id} id={s.id} className="section">
                 <h2>{s.title}</h2>
@@ -338,7 +340,7 @@ export function BpmKeyFinderPage({ content, config }: Props) {
               </section>
             );
           })}
-          <FaqSection faq={faq} strings={strings} />
+          <FaqSection faq={faq} section={content.sections.find((s) => s.id === "faq")} strings={strings} />
         </div>
         {updated ? (
           <p className="page-updated">

@@ -1,6 +1,6 @@
 {
-  "title": "BPM and Key Finder – Tempo, Key and Camelot in One Pass",
-  "description": "Analyze a song once and get its BPM, musical key and Camelot code together, with a half tempo candidate and a confidence score. Free and local in your browser.",
+  "title": "Key Finder – BPM, Musical Key and Camelot in One Pass",
+  "description": "Use this key finder on a song file and get its musical key, Camelot code and BPM together, with a half-tempo candidate and a confidence score. Free, in your browser.",
   "h1": "BPM and Key Finder",
   "heroText": "One pass, both numbers. Drop in a track and this BPM and key finder returns its tempo with a confidence score, a half-time candidate, and the key with its Camelot code, so you can build a harmonically compatible playlist without running two tools. The analysis runs on your device and the file stays there. It is free, no sign-up.",
   "ctas": [
@@ -68,6 +68,10 @@
     {
       "question": "Why get BPM and key in one pass?",
       "answer": "Because a set needs both. Two tracks at the same tempo still clash if their keys are incompatible, so checking both at once tells you whether a track can go next in the mix, not just how fast it is. That is the one-pass job this bpm key finder does, instead of sending you between a tempo tool and a key tool."
+    },
+    {
+      "question": "Can I use this as a key finder?",
+      "answer": "Yes. This key finder reads the musical key from the audio file and names it with a Camelot code, in the same pass as the tempo. Drop the file, read the key, then use the compatible keys listed beside it to pick the next track. If you only want the key, the song key finder page runs that check on its own."
     },
     {
       "question": "What is a half tempo candidate?",
