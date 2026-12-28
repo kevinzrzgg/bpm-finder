@@ -37,9 +37,10 @@ _(none yet)_
 - 2026-12-02 · Tap Tempo must display the rolling-average BPM and tap count from the first taps at any interval, including slow (≥2 s) taps; an implausible tempo may show with an honest warning but the pad must never sit silent on "Kee — why: QA run_7181dcbb-d25-infra-qa: 5 clicks at 3–16 s spacing produced no output ever, while ~440 ms clicks rendered "137 BPM · 4 taps"; the platform's own slow-tap scenario timed out at 270 s/263 s. A visitor tapping a slow song gets no number without this rule. (from run_7181dcbb-d25-infra-qa)
 
 ## Open issues
-- 2026-12-27 · 巡检（2026-12-25 10:11 新加坡 PC）：访客点「Manage billing」后回首页、进 /pricing 点 Studio 无后续。已实测：正式站 Studio 结账链接真实跳转到 Waffo 收银台（pancake.waffo.ai）并显示 $19.00/month，流程正常。该会话发生在销售开关修复确认之前，判断为旧问题，无需改代码。 — why: 避免重复排查同一巡检项；Studio 结账链路已有实测通过证据。 (from dijiang:turn_63a3a41750a1415f8c8e)
+_(none yet)_
 
 ## Lessons
+- 2026-12-28 · 2026-12-28 第10次跟进确认：销售开关修复彻底完成——lib/site-config.json 第1591行 "publicSalesAllowed": true 持久化，正式站 /pricing 四档无 Coming soon、无 Lifetime、按钮直达结账，此前9次跟进告一段落 — why: 避免后续跟进重复排查已修复的销售开关 (from dijiang:turn_cb2b3d4430044f3389dc)
 - 2026-12-25 · 销售开关修复已于 2026-12-25 确认完成并上线：lib/site-config.json "publicSalesAllowed": true 已持久化（第 1591 行），正式站 /pricing 核验为四档 Free / Pro（首月 $2、月付 $7.50、年付 $90）/ Studio（$19/$190）/ Credit Pack $9，无 Coming soon、无 Lifetime。此前 9 次跟进告一段落，无需再重 — why: 第 10 次自动跟进首次拿到三重核验（运行结束、源码持久化、正式站页面）全部通过，应停止重复检查。 (from dijiang:turn_67507ca8f06d4c2c94d4)
 - 2026-12-23 · components 组件规格必须作为英文小节出现在 prose 里（"components: primary button, …" 关键词 + 每条规格带英文名）才会被校验器/QA 识别为控件表。 — why: 纯中文组件说明在 t2.6/t2.8 的 changes 中不被识别，改写为英文关键词小节后通过。 (from run_92866c6f-6d4-design)
 - 2026-12-23 · check_design 整份重发时最常见断裂点是 information_architecture：footer_groups 数组的逗号/引号写坏会让校验器在 footer_note 处报 "Expected ',' or ']'"，且无法用 changes 恢复——重发整份前先本地 JSON.parse 验证一遍。 — why: run_90014056 连续 3 轮 check_design 因同一处 JSON 断裂失败，重写整份后才通过。 (from run_92866c6f-6d4-design)

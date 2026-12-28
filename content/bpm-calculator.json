@@ -1,6 +1,6 @@
 {
-  "title": "BPM Calculator – Count the Beats to Get the Tempo | BPM Finder",
-  "description": "Count a known number of beats, time it, and get the tempo in BPM. A free browser beat counter with a worked example and a beat-length table.",
+  "title": "BPM Calculator – Free BPM Tool to Count the Beats | BPM Finder",
+  "description": "Count beats and seconds to get the tempo, or use it as a free bpm tool in your browser: no upload, no sign-up, with worked examples.",
   "h1": "BPM Calculator",
   "heroHint": "Enter the beats you counted and the seconds you timed below — the tempo appears instantly.",
   "heroText": "Count the beats, time the count, and this BPM calculator turns both numbers into the tempo. It is a beat counter that runs in your browser: free, no file to drop and no sign-up. When the beat is easy to hear, the [tap tempo](/tap-tempo/) page is the faster route; counting wins when the beat is too fast or uneven to tap along to.",
@@ -119,7 +119,7 @@
         },
         {
           "title": "Time the count with a stopwatch",
-          "body": "Start the clock exactly on beat one and stop it exactly on the last counted beat. Reaching for the button late is the usual mistake; counting a section that starts on a downbeat makes it easier."
+          "body": "Use the stopwatch on your phone — it reads to a hundredth of a second, far finer than the count needs. If your reaction time worries you, start on the beat before beat one and stop on the beat after the last, then count those two extra beats in: beats and seconds stay matched, and the edge wobble cancels out."
         },
         {
           "title": "Enter both numbers",
