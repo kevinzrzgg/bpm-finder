@@ -103,8 +103,8 @@
     {
       "path": "/bpm-calculator/",
       "contentKey": "bpm-calculator",
-      "title": "BPM Calculator – Count the Beats to Get the Tempo | BPM Finder",
-      "description": "Count a known number of beats, time it, and get the tempo in BPM. A free browser beat counter with a worked example and a beat-length table.",
+      "title": "BPM Calculator – Free BPM Tool to Count the Beats | BPM Finder",
+      "description": "Count beats and seconds to get the tempo, or use it as a free bpm tool in your browser: no upload, no sign-up, with worked examples.",
       "index": true,
       "canonical": "/bpm-calculator/",
       "navLabel": "BPM Calculator",
