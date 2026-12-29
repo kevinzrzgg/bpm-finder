@@ -17,6 +17,29 @@
   ],
   "sections": [
     {
+      "id": "what-is-bpm",
+      "title": "What is BPM?",
+      "body": "BPM (beats per minute) measures how many steady beats a song has in one minute. A 120 BPM track has exactly 2 beats per second, so 0.5 s passes between one beat and the next — the worked example: ms per beat = 60000 / BPM, and at 120 BPM that is 60000 / 120 = 500 ms. Not near a file? [Tap tempo](/tap-tempo/) counts the beats as you tap along, and the [tempo calculator](/tempo-calculator/) turns a beat count and its duration into a tempo. Want the number for your own file? Drop it into the analyzer above — it runs in your browser and never uploads your audio.",
+      "items": [
+        {
+          "title": "Hip-hop",
+          "body": "60–100 BPM"
+        },
+        {
+          "title": "Pop",
+          "body": "100–130 BPM"
+        },
+        {
+          "title": "House / EDM",
+          "body": "120–130 BPM"
+        },
+        {
+          "title": "Drum & bass",
+          "body": "160–180 BPM"
+        }
+      ]
+    },
+    {
       "id": "methodology",
       "title": "How the tempo detection works",
       "body": "The tool estimates tempo and key from the audio itself, then hands you three checks so you can trust the number before you build a set around it.",
