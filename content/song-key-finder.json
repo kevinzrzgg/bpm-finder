@@ -1,8 +1,8 @@
 {
   "title": "Song Key Finder – Find the Key of Any Song Free",
-  "description": "Drop in a song and get its key and Camelot code free, on your device, plus the harmonically compatible keys for your next mix. Nothing is uploaded.",
+  "description": "A free music key finder: drop in a track and get its key, Camelot code and compatible keys on your device. Nothing is uploaded.",
   "h1": "Song Key Finder",
-  "heroText": "Find a song's key in seconds, free. Drop in an audio file and this song key finder names the key with its Camelot code and lists the compatible keys for your next mix. The analysis runs on your device, nothing is uploaded, no account needed. Want the tempo too? The [BPM and key finder](/bpm-key-finder/) gives both in one pass.",
+  "heroText": "Find a song's key in seconds, free. Drop in an audio file and this key finder names the key with its Camelot code and lists the compatible keys for your next mix. The analysis runs on your device, nothing is uploaded, no account needed. Want the tempo too? The [BPM and key finder](/bpm-key-finder/) gives both in one pass.",
   "ctas": [
     {
       "label": "Find my song's key",
@@ -16,6 +16,26 @@
     }
   ],
   "sections": [
+    {
+      "id": "how-detection",
+      "title": "How key detection reads a track",
+      "body": "This music key finder reads the pitch content of the audio on your device, the same chroma approach documented in the spectral features of [open-source music analysis libraries](https://raw.githubusercontent.com/librosa/librosa/main/librosa/feature/spectral.py). It maps the strongest pitches to a key name and a Camelot code. It does not look up a streaming catalogue, and it does not upload the file. A keyfinder result is an estimate: short clips, heavy effects and atonal passages lower the match, so the page also shows a confidence figure you can check by ear."
+    },
+    {
+      "id": "worked-example",
+      "title": "Worked example: the sample track",
+      "body": "The page's Load the example track button uses \"Electrodoodle\" by Kevin MacLeod (incompetech.com), licensed CC BY. On this site, that file (about 1:18) reads 120.0 BPM and A major, Camelot 11B, with confidence 90, beat clarity 81, key match 23 and first beat at 0.49 seconds. That is the reproducible check: load the same licensed sample, run Find BPM & key, and compare those figures. An earlier outline called this sample C major; the live reading is A major, so the page uses the observed result, not the outline."
+    },
+    {
+      "id": "confidence",
+      "title": "Confidence and when to re-check",
+      "body": "Confidence and key match are separate. A high tempo confidence does not prove the key. Re-run on the full track when the clip is an intro, a breakdown or heavily effected. If the reading still disagrees with your ear, use the manual method on the [BPM and key finder](/bpm-key-finder/) page, or count the beat on [tap tempo](/tap-tempo/) and decide the key by the note the track settles on."
+    },
+    {
+      "id": "compatible-mix",
+      "title": "Compatible keys for your mix",
+      "body": "Camelot neighbours mix smoothly: one number up or down, or the same number across A and B. For the sample's A major (11B), the smooth next keys are G major (10B), B major (12B) and F-sharp minor (11A). The tool lists the neighbours for whatever key it detects, so you do not have to memorise the wheel. Find key for your own file with the analyzer above; for tempo and key together, use the [BPM and key finder](/bpm-key-finder/)."
+    },
     {
       "id": "compatible-keys",
       "title": "What the result gives you",
