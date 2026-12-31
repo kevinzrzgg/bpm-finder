@@ -791,9 +791,20 @@ async function events(request, env, url, method) {
 // ---- pay ----
 
 function payStatus(env) {
+  // Waffo issues the hosted checkoutUrl from the same integration the keys
+  // belong to (store + merchant key pair), so the host itself proves which
+  // integration opened the page: checkout-sandbox.waffo.ai is the test
+  // environment's hosted checkout page — Waffo's own sandbox, not another
+  // provider; live checkouts open on pancake.waffo.ai (the SDK README's
+  // https://pancake.waffo.ai/store/{slug}/checkout/{sessionId} pattern).
+  const checkoutHost = payMode(env) === "live" ? "pancake.waffo.ai" : "checkout-sandbox.waffo.ai";
+  const merchantId = payMerchantId(env);
   return json({
     keysBound: payEnabled(env),
     mode: payMode(env),
+    provider: "waffo",
+    checkoutHost,
+    merchantIdPrefix: merchantId ? merchantId.slice(0, 6) : "",
     project: String(env.SHIPSITE_PROJECT_ID ?? ""),
     products: productsAnswer(env),
   });
@@ -911,7 +922,11 @@ async function payCheckout(request, env, url) {
     await recordEvent(env, "checkout_error", { path: url.pathname, error: "checkout_failed", tier: plan.id });
     return payHtmlPage("The checkout could not start", "The payment page did not open just now. Nothing was charged. Try the plan's button again in a moment, or write to us through the contact page.", 502);
   }
-  await recordPayEvent(env, "checkout_started", { plan_id: plan.id, offer_id: meta.shipsite_offer ?? null, variant: meta.shipsite_variant ?? null, moment: moment || null, ref: ref || null, session_id: data.sessionId ?? null });
+  await recordPayEvent(env, "checkout_started", { plan_id: plan.id, offer_id: meta.shipsite_offer ?? null, variant: meta.shipsite_variant ?? null, moment: moment || null, ref: ref || null, session_id: data.sessionId ?? null,
+    // The host Waffo actually issued: on record for the session a real buyer
+    // opened, so the sandbox host of the issuing integration is verifiable
+    // after the fact too.
+    checkout_host: new URL(data.checkoutUrl).hostname });
   // Hosted page is about to open. Count every open so the gap between a buy
   // click and a payment is visible (conversion check step 7).
   await recordEvent(env, "checkout_open", {
