@@ -111,8 +111,9 @@ export function inline(node: ReactNode): ReactNode {
 }
 
 /** A string is prose (a paragraph per blank-line block, its links live); anything else is the site's own markup. */
+const paragraphBreak = /\r?\n(?:[ \t]*\r?\n)+/;
 const paragraph = (node: ReactNode) => (typeof node === "string" || typeof node === "number"
-  ? <>{String(node).split(/\n{2,}/).filter((text) => text.trim()).map((text, index) => <p key={index}>{inline(text)}</p>)}</>
+  ? <>{String(node).split(paragraphBreak).filter((text) => text.trim()).map((text, index) => <p key={index}>{inline(text)}</p>)}</>
   : node);
 
 // A component or fragment may return its own paragraphs. A surrounding
@@ -280,7 +281,10 @@ function framed(child: ReactNode, index: number): ReactNode {
 
 /** One section of the page: the heading on top, the parts below it, the system's spacing between and around them. */
 export function Section({ id, title, lead, aside, band, level = 2, className, children }: SectionProps) {
-  const Lead = plainSlot(lead) ? "p" : "div";
+  // A lead may carry several authored paragraphs. Preserve their boundaries
+  // without wrapping an element supplied by the site in another paragraph.
+  const paragraphs = typeof lead === "string" && paragraphBreak.test(lead);
+  const Lead = !paragraphs && plainSlot(lead) ? "p" : "div";
   const Heading = `h${level}` as "h1" | "h2" | "h3";
   const titleId = id && title ? `${id}-title` : undefined;
   const body = Children.toArray(children);
@@ -297,7 +301,9 @@ export function Section({ id, title, lead, aside, band, level = 2, className, ch
         {title || lead ? (
           <div className="ss-head">
             {title ? <Heading id={titleId}>{headingContent(title, id)}</Heading> : null}
-            {lead ? <Lead className="ss-lead lead">{inline(lead)}</Lead> : null}
+            {lead ? <Lead className={join("ss-lead lead", paragraphs && "ss-flow")}>
+              {paragraphs ? paragraph(lead) : inline(lead)}
+            </Lead> : null}
           </div>
         ) : null}
         {body.length || aside ? (
@@ -312,7 +318,30 @@ export function Section({ id, title, lead, aside, band, level = 2, className, ch
   );
 }
 
-export type Point = { title?: ReactNode; text?: ReactNode; key?: string };
+export type Point = { title?: ReactNode; text?: ReactNode; body?: unknown; key?: string };
+
+// Older native pages pass a section step through as { title, body }.
+// Explicit text (including empty or null) wins. Some records also carry
+// unrelated data in body, so only accept prose or a rendered element.
+function pointCopy({ text, body }: Point): ReactNode {
+  if (text !== undefined) return text;
+  return typeof body === "string" || isValidElement(body) ? body : null;
+}
+
+// Keep rendered components, links and zero. Empty slots must not take a
+// column or consume a number in an ordered list.
+function hasPointContent(value: ReactNode): boolean {
+  if (typeof value === "string") return value.trim().length > 0;
+  if (Array.isArray(value)) return value.some(hasPointContent);
+  return value != null && typeof value !== "boolean";
+}
+
+function pointDescription(item: Point) {
+  const copy = pointCopy(item);
+  if (!hasPointContent(copy)) return null;
+  if (item.text !== undefined) return <span>{inline(copy)}</span>;
+  return <div className="ss-flow">{paragraph(copy)}</div>;
+}
 
 /** Columns `count` points take at full width: two or four in two, three or more in three. */
 export function pointColumns(count: number): number {
@@ -325,9 +354,9 @@ export function pointColumns(count: number): number {
 // Count the visible label of an inline link, never its URL.
 function pointTrio(items: readonly Point[]) {
   if (items.length !== 3) return undefined;
-  const lengths = items.map(({ title, text }) => {
-    if (!textOf(title).trim()) return 0;
-    return textOf(inline(text)).trim().replace(/\s+/g, " ").replace(/[\u3040-\u30ff\u3400-\u9fff\uac00-\ud7af]/g, "xx").length;
+  const lengths = items.map((item) => {
+    if (!textOf(item.title).trim()) return 0;
+    return textOf(inline(pointCopy(item))).trim().replace(/\s+/g, " ").replace(/[\u3040-\u30ff\u3400-\u9fff\uac00-\ud7af]/g, "xx").length;
   });
   const shortest = Math.min(...lengths);
   const longest = Math.max(...lengths);
@@ -336,7 +365,8 @@ function pointTrio(items: readonly Point[]) {
 }
 
 /** A list whose markers sit on their item's first line. */
-export function Points({ items, ordered, className }: { items: readonly Point[]; ordered?: boolean; className?: string }) {
+export function Points({ items: supplied, ordered, className }: { items: readonly Point[]; ordered?: boolean; className?: string }) {
+  const items = supplied.filter((item) => hasPointContent(item.title) || hasPointContent(pointCopy(item)));
   if (!items.length) return null;
   const List = ordered ? "ol" : "ul";
   return (
@@ -345,8 +375,8 @@ export function Points({ items, ordered, className }: { items: readonly Point[];
         {items.map((item, index) => (
           <li key={item.key ?? index}>
             <div className="ss-point">
-              {item.title ? <strong className="ss-point-title">{inline(item.title)}</strong> : null}
-              {item.text ? <span>{inline(item.text)}</span> : null}
+              {hasPointContent(item.title) ? <strong className="ss-point-title">{inline(item.title)}</strong> : null}
+              {pointDescription(item)}
             </div>
           </li>
         ))}

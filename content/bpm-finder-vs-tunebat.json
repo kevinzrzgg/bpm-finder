@@ -1,8 +1,8 @@
 {
-  "title": "BPM Finder vs Tunebat: Database Lookup or File Analysis",
-  "description": "Tunebat searches a database by track name; BPM Finder analyzes your own audio file in the browser. Where each approach fits, and when to use both.",
-  "h1": "BPM Finder vs Tunebat",
-  "heroText": "Both answer the same question, how fast is this track, but they get there differently. Tunebat is a database you search by track or artist name; BPM Finder analyzes the audio file you drop in, on your own device. The right choice depends on which of those two things you have.",
+  "title": "Tunebat BPM vs File Analysis: When a Database Number Is Not Your File",
+  "description": "Searching Tunebat BPM looks up a released track by name. BPM Finder reads the audio file in your browser. See which number matches the file you will actually play.",
+  "h1": "Tunebat BPM or the BPM of your file",
+  "heroText": "People searching Tunebat BPM usually want the tempo of a known release. Tunebat's catalog search returns key, Camelot and BPM for tracks it already lists, and it also offers an upload analyzer. BPM Finder only reads the audio file you drop in, on your device, so the number describes that file even when no catalog has it.",
   "ctas": [
     {
       "label": "Analyze my file",
@@ -14,81 +14,33 @@
     {
       "id": "quick-answer",
       "title": "The short answer",
-      "body": "If the track is popular and you only need a number to note down, a database lookup is fast and done. If the track is an edit, a dub, a bootleg or anything a database may not hold, analyzing the file is the only route that works.",
-      "table": {
-        "caption": "The two approaches side by side",
-        "columns": [
-          "",
-          "BPM Finder",
-          "Tunebat"
-        ],
-        "rows": [
-          {
-            "cells": [
-              "Input",
-              "The audio file itself",
-              "A track name you type"
-            ],
-            "status": "unconfirmed",
-            "recordKey": "vs-input",
-            "observedAt": "2026-12-20",
-            "sourceUrl": "https://tunebat.com/"
-          },
-          {
-            "cells": [
-              "Also returns",
-              "Musical key with Camelot code, confidence score, half- or double-time candidate",
-              "BPM and key listed for the track, from its database"
-            ],
-            "status": "unconfirmed",
-            "recordKey": "vs-returns",
-            "observedAt": "2026-12-20",
-            "sourceUrl": "https://tunebat.com/"
-          },
-          {
-            "cells": [
-              "Track not in the database",
-              "Still works: it analyzes your file",
-              "No entry, no answer"
-            ],
-            "status": "working",
-            "recordKey": "vs-missing",
-            "observedAt": "2026-12-20"
-          },
-          {
-            "cells": [
-              "Where it runs",
-              "In your browser on your device; the file never uploads",
-              "On Tunebat's site, from its stored data"
-            ],
-            "status": "working",
-            "recordKey": "vs-runs",
-            "observedAt": "2026-12-20"
-          }
-        ],
-        "lastCheckedAt": "2026-12-20"
-      }
+      "body": "If you have a well-known release name and only need the catalog number, a Tunebat BPM lookup is the fast path. If you have an edit, a dub, a rip or any file the catalog may not list, analyze that file. The two numbers can disagree: a catalog value describes the release it stored, not necessarily the file in your crate."
+    },
+    {
+      "id": "what-tunebat-bpm-means",
+      "title": "What a Tunebat BPM search returns",
+      "body": "Tunebat's own analyzer page says its database key and BPM values come from Spotify's estimation, and that its finder can also analyze an uploaded file in the browser (read 31 Dec 2026 at https://tunebat.com/Analyzer). A separate write-up of the product describes the catalog as a search by BPM, musical key and Camelot for commercially released songs, with the upload finder as a different path (RouteNote Radar, 17 Aug 2026, https://routenote.com/radar/what-is-tunebat-and-vizfly-music-tools-for-djs-producers-and-artists/). So \"Tunebat BPM\" is a lookup of a listed release, not a guarantee about your copy."
     },
     {
       "id": "when-a-database-fits",
       "title": "When a database fits",
-      "body": "Databases are strongest on well-known releases, where an entry already exists and lookup takes seconds. Other lookup-first sites work the same way by title: [bpmfinder.net](https://bpmfinder.net/) (read 20 Dec 2026) and [SongBPM](https://songbpm.com/) (read 20 Dec 2026) are examples of the category. For a DJ set of chart tracks, a database may cover the whole playlist."
+      "body": "Databases are strongest on well-known releases, where an entry already exists and lookup takes seconds. Other lookup-first sites work the same way by title: [bpmfinder.net](https://bpmfinder.net/) (read 20 Dec 2026) and [SongBPM](https://songbpm.com/) (read 20 Dec 2026). For a DJ set of chart tracks, a catalog may cover the playlist. It still cannot see a re-edit, a pitch shift or a radio rip of that same title."
     },
     {
       "id": "when-analysis-fits",
       "title": "When analyzing the file fits",
-      "body": "Analysis wins on the long tail: festival edits, extended dubs, radio rips and live recordings that no database indexes. It is also the only way to be sure the number describes the exact file you will play rather than the album version, and the [song key finder](/song-key-finder/) on this site gives that same file-level certainty for key."
+      "body": "Analysis wins on the long tail: festival edits, extended dubs, radio rips and live recordings that no database indexes. It is also the only way to be sure the number describes the exact file you will play rather than the album version. The [song key finder](/song-key-finder/) gives that same file-level reading for key, and the [BPM and key finder](/bpm-key-finder/) is the tool this comparison sends you to."
     },
     {
       "id": "use-both",
       "title": "Using both",
-      "body": "The honest answer is that they complement each other. Look up the well-known track and analyze the obscure one. When a database disagrees with your ears, run the file through the home [bpm key finder](/bpm-key-finder/) and trust the result you can hear; the [guide to finding a song's BPM](/how-to-find-the-bpm-of-a-song/) covers every method in between."
+      "body": "Look up the well-known track, then analyze the file you will actually play if the two might differ. When a catalog BPM disagrees with your ears, run the file on the home [BPM finder](/) and trust the result you can hear."
     }
   ],
   "faq": [
     {
       "question": "Is Tunebat free to use?",
-      "answer": "This page does not track Tunebat's pricing or limits; its site was not reachable when this page was last checked on 20 Dec 2026, so we leave its current terms to its own site. The comparison here is about method, not price."
+      "answer": "This page does not track Tunebat's pricing or limits; we leave its current terms to its own site. The comparison here is about method, not price."
     },
     {
       "question": "Which is more accurate?",
@@ -102,7 +54,7 @@
   "schema": {
     "@context": "https://schema.org",
     "@type": "Article",
-    "headline": "BPM Finder vs Tunebat",
+    "headline": "Tunebat BPM vs File Analysis: When a Database Number Is Not Your File",
     "author": {
       "@type": "Organization",
       "name": "BPM Finder"
