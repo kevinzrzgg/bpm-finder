@@ -17,6 +17,25 @@
       "body": "If you have a well-known release name and only need the catalog number, a Tunebat BPM lookup is the fast path. If you have an edit, a dub, a rip or any file the catalog may not list, analyze that file. The two numbers can disagree: a catalog value describes the release it stored, not necessarily the file in your crate."
     },
     {
+      "id": "lookup-or-analyzer",
+      "title": "Is Tunebat a library lookup or a file analyzer?",
+      "body": "The direct answer: Tunebat is primarily a library lookup. Its database stores BPM, key and Camelot values for commercially released tracks, so searching a title returns a number the catalog already holds for that release, and those values are estimates sourced from Spotify rather than a reading of your audio. Tunebat also offers a separate upload analyzer on its Analyzer page, but that is a second, distinct path — the database search itself never opens your file. BPM Finder is the opposite kind of tool: it is only a file analyzer and reads the audio you drop in, so it answers for your exact file even when no library has ever heard of it. So if you searched Tunebat BPM for a known release, you were using a library lookup; if the number has to describe your own edit, rip or export, only a file analyzer can give it."
+    },
+    {
+      "id": "check-the-number-by-hand",
+      "title": "Check any BPM by hand: the 120 BPM example",
+      "body": "No displayed BPM — Tunebat's, ours or anyone's — is above a stopwatch check, and the arithmetic is one line: BPM = beats ÷ seconds × 60. Take a steady track you expect to run at 120 BPM and count or tap the beats while a stopwatch runs. If 30 beats take 15 seconds, the track plays at 30 ÷ 15 × 60 = 120 BPM, and the hand count agrees with the number on screen. The table shows three counts of the same 120 BPM track that each land on the answer by hand — the same calculation the [BPM calculator](/bpm-calculator/) runs for you once you enter beats and seconds.",
+    "table": {
+      "caption": "Three hand counts of the same 120 BPM track",
+      "columns": ["Beats counted", "Seconds timed", "BPM = beats ÷ seconds × 60"],
+      "rows": [
+        { "cells": ["30 beats", "15 seconds", "30 ÷ 15 × 60 = 120 BPM"] },
+        { "cells": ["60 beats", "30 seconds", "60 ÷ 30 × 60 = 120 BPM"] },
+        { "cells": ["20 beats", "10 seconds", "20 ÷ 10 × 60 = 120 BPM"] }
+      ]
+    }
+    },
+    {
       "id": "what-tunebat-bpm-means",
       "title": "What a Tunebat BPM search returns",
       "body": "Tunebat's own analyzer page says its database key and BPM values come from Spotify's estimation, and that its finder can also analyze an uploaded file in the browser (read 31 Dec 2026 at https://tunebat.com/Analyzer). A separate write-up of the product describes the catalog as a search by BPM, musical key and Camelot for commercially released songs, with the upload finder as a different path (RouteNote Radar, 17 Aug 2026, https://routenote.com/radar/what-is-tunebat-and-vizfly-music-tools-for-djs-producers-and-artists/). So \"Tunebat BPM\" is a lookup of a listed release, not a guarantee about your copy."
