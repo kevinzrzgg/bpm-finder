@@ -20,15 +20,23 @@
     {
       "id": "bpm-reverse",
       "title": "The reverse: seconds per beat = 60 ÷ BPM",
-      "body": "Run the same arithmetic backwards when you know the tempo and want the time: seconds per beat = 60 ÷ BPM. At 120 BPM a beat lasts 0.5 seconds; at 128 BPM it lasts 60 ÷ 128, about 0.47 seconds. Multiply by the beats in a bar for bar time: a 4/4 bar at 120 BPM runs 0.5 × 4 = 2 seconds. The reverse also checks a counted result — if the gap between the beats you feel is close to 60 ÷ BPM, the number is right."
+      "body": "Run the same arithmetic backwards when you know the tempo and want the time: seconds per beat = 60 ÷ BPM. At 120 BPM a beat lasts 0.5 seconds; at 128 BPM it lasts 60 ÷ 128, about 0.47 seconds. Multiply by the beats in a bar for bar time: a 4/4 bar at 120 BPM runs 0.5 × 4 = 2 seconds. The reverse also checks a counted result — if the gap between the beats you feel is close to 60 ÷ BPM, the number is right. The same conversion is on the [bpm to seconds](/tempo-calculator/) page, which also returns bar length and delay times."
     },
     {
       "id": "bpm-worked-examples",
       "title": "Worked examples: 32 beats in 15 s, 64 in 28 s",
       "body": "Two examples you can load straight into the calculator above, then edit to your own count.",
       "examples": [
-        { "label": "Try 32 beats in 15 s", "beats": "32", "seconds": "15" },
-        { "label": "Try 64 beats in 28 s", "beats": "64", "seconds": "28" }
+        {
+          "label": "Try 32 beats in 15 s",
+          "beats": "32",
+          "seconds": "15"
+        },
+        {
+          "label": "Try 64 beats in 28 s",
+          "beats": "64",
+          "seconds": "28"
+        }
       ],
       "items": [
         {
@@ -47,14 +55,54 @@
       "body": "Read a result straight off the table, or use it to pick a count and a window before you start the stopwatch.",
       "table": {
         "caption": "Beats counted and seconds timed, with the BPM each returns",
-        "columns": ["Beats counted", "Seconds timed", "BPM"],
+        "columns": [
+          "Beats counted",
+          "Seconds timed",
+          "BPM"
+        ],
         "rows": [
-          { "cells": ["16", "15.0", "64.0"] },
-          { "cells": ["32", "15.0", "128.0"] },
-          { "cells": ["32", "24.0", "80.0"] },
-          { "cells": ["48", "24.0", "120.0"] },
-          { "cells": ["64", "28.0", "137.1"] },
-          { "cells": ["64", "30.0", "128.0"] }
+          {
+            "cells": [
+              "16",
+              "15.0",
+              "64.0"
+            ]
+          },
+          {
+            "cells": [
+              "32",
+              "15.0",
+              "128.0"
+            ]
+          },
+          {
+            "cells": [
+              "32",
+              "24.0",
+              "80.0"
+            ]
+          },
+          {
+            "cells": [
+              "48",
+              "24.0",
+              "120.0"
+            ]
+          },
+          {
+            "cells": [
+              "64",
+              "28.0",
+              "137.1"
+            ]
+          },
+          {
+            "cells": [
+              "64",
+              "30.0",
+              "128.0"
+            ]
+          }
         ]
       }
     },
