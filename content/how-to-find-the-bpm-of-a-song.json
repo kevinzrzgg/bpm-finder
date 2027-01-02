@@ -26,7 +26,7 @@
         },
         {
           "title": "Note the key and the Camelot position",
-          "body": "The same pass returns the musical key with its Camelot code. On the Camelot wheel, neighboring codes are the harmonically compatible keys, which is what you need for harmonic mixing, not just a tempo."
+          "body": "The same pass returns the musical key with its Camelot code — the [BPM and key finder](/bpm-key-finder/) is built for exactly that. On the Camelot wheel, neighboring codes are the harmonically compatible keys, which is what you need for harmonic mixing, not just a tempo."
         }
       ]
     },

@@ -154,7 +154,7 @@
     {
       "id": "bpm-next-tool",
       "title": "From count to tool: tap tempo or analyze the file",
-      "body": "Counting is one of three routes to the same number. When the beat is steady and easy to hear, [tap tempo](/tap-tempo/) turns your taps into a reading with no counting at all. When the track is fast, uneven, or you want the key alongside the tempo, drop the file into the [BPM and key finder](/) — it reads BPM, musical key and Camelot code from the audio itself, in one pass in the browser. Use the count for a quick verified number, the tap for speed, and the file when one number is not enough."
+      "body": "Counting is one of three routes to the same number. When the beat is steady and easy to hear, [tap tempo](/tap-tempo/) turns your taps into a reading with no counting at all. When the track is fast, uneven, or you want the key alongside the tempo, drop the file into the [BPM and key finder](/bpm-key-finder/) — it reads BPM, musical key and Camelot code from the audio itself, in one pass in the browser. Use the count for a quick verified number, the tap for speed, and the file when one number is not enough."
     },
     {
       "id": "how-it-works",
